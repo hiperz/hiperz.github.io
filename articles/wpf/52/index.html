@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in"><link rel="canonical" href="https://hiperz.github.io/articles/wpf/52/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법"><meta property="og:description" content="CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in"><meta property="og:url" content="https://hiperz.github.io/articles/wpf/52/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png"><meta property="og:image:alt" content="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법"><meta property="article:published_time" content="2025-02-04T12:27:35.492Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="MVVM pattern"><meta property="article:tag" content="ViewModel"><meta property="article:tag" content="Data Binding"><meta property="article:tag" content="CommunityToolkit.Mvvm"><meta property="article:tag" content="WeakReferenceMessenger"><meta property="article:tag" content="WPF"><meta property="article:tag" content="Visual Studio"><meta property="article:tag" content="메시지 전달"><meta property="article:tag" content="Pub/Sub"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법"><meta name="twitter:description" content="CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" aria-current="location" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법","datePublished":"2025-02-04T12:27:35.492Z","mainEntityOfPage":"https://hiperz.github.io/articles/wpf/52/","dateModified":"2026-12-25T00:00:00.000Z","description":"CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in","image":"https://hiperz.github.io/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/wpf">WPF</a></div><header class="article-header"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span>16 min read</span><span><b data-post-views="/articles/wpf/52">—</b> reads</span></div><h1 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법" data-en="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger">[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법</h1><p class="deck" data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger" data-en="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법">[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger</p><div class="article-tags"><span>MVVM pattern</span><span>ViewModel</span><span>Data Binding</span><span>CommunityToolkit.Mvvm</span><span>WeakReferenceMessenger</span><span>WPF</span><span>Visual Studio</span><span>메시지 전달</span><span>Pub/Sub</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#section1-ko">메시지 클래스 만들기</a></li>
+    <li><a href="#section2-ko">View에서 메시지 수신 등록하기</a></li>
+    <li><a href="#section3-ko">View에 Button과 TextBox 컨트롤 추가하기</a></li>
+</ul>
+
+<p id="section1-ko">&nbsp;MVVM 패턴으로 개발하다 보면 한 ViewModel에서 다른 ViewModel로, 또는 ViewModel에서 View로 1:1이나 1:N 방식으로 이벤트를 전달해야 하는 경우가 많습니다. 이 경우 전역에서 접근할 수 있는 정적 클래스를 만들어 이벤트를 처리하거나, 의존성 주입을 통해 여러 ViewModel에서 접근할 수 있는 서비스 클래스를 만들어 이벤트 변수를 처리할 수 있습니다. 하지만 CommunityToolkit에서 제공하는 WeakReferenceMessenger 클래스를 사용하면 Pub/Sub 스타일의 이벤트 큐를 쉽게 구현할 수 있습니다.</p>
+<p>&nbsp;사용하기 간단하고 편리하지만, 실제로는 이벤트 스트림에 디바운스 시간을 적용하거나 이벤트 버퍼를 링 버퍼로 사용해야 하는 경우가 많은데 WeakReferenceMessenger로는 불가능해 조금 아쉽습니다.</p>
+<p>&nbsp;간단한 사용법을 이해하기 위해 이전 글에서 작성한 코드를 기준으로 설명하겠습니다.</p>
+<p>&nbsp;목표: View에서 버튼을 클릭하면 WeakReferenceMessenger를 사용해 MainWindowViewModel에서 MainWindowView로 메시지를 보내 TextBox 컨트롤에 "Hello World"를 표시합니다.</p>
+<p>&nbsp;바인딩을 통해 View에서 ViewModel로 이벤트를 처리하기는 쉽지만, ViewModel에서 임의의 이벤트를 발생시켜 View가 특정 동작을 수행하게 하기는 쉽지 않으므로 WeakReferenceMessenger를 이용해 구현하겠습니다.</p>
+<br>
+
+<h2 id="section1-ko"><b>1. 메시지 클래스 만들기</b></h2>
+<p>프로젝트에 Messages 폴더를 만들고 TestMessage 클래스 파일을 만드세요.</p>
+<p>
+    <img class="w-[300px]" src="/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png" alt="Messages 폴더와 TestMessage 클래스 파일">
+</p>
+<pre id="code_1679055381567-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.Messaging.Messages;
+
+namespace MyTestApp.Messages
+{
+    public class TestMessage : ValueChangedMessage&lt;string&gt;
+    {
+        public TestMessage(string text) : base(text)
+        {
+        }
+    }
+}</code></pre>
+<br>
+
+<h2 id="section2-ko"><b>2. View에서 메시지 수신 등록하기</b></h2>
+<p>MainWindow.xaml.cs</p>
+<pre id="code_1679055479924-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.Messaging;
+using MyTestApp.Messages;
+using System.Windows;
+
+namespace MyTestApp
+{
+    /// &lt;summary&gt;
+    /// Interaction logic for MainWindow.xaml
+    /// &lt;/summary&gt;
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            WeakReferenceMessenger.Default.Register&lt;TestMessage&gt;(this, (r, m) =&gt;
+            {
+                ctlTextBox.Text = m.Value;
+            });
+        }
+    }
+}</code></pre>
+<br>
+
+<!-- Section 4 -->
+<h2 id="section3-ko"><b>3. View에 Button과 TextBox 컨트롤 추가하기</b></h2>
+<p>MainWindowViewModel.cs</p>
+<pre id="code_1679055912361-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using MyTestApp.Messages;
+
+namespace MyTestApp.ViewModels
+{
+    public partial class MainWindowViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        private string title;
+
+        public MainWindowViewModel()
+        {
+            Title = "Initial Value";
+        }
+
+        [RelayCommand]
+        private void SendMessage()
+        {
+            WeakReferenceMessenger.Default.Send(new TestMessage("Hello World"));
+        }
+    }
+}</code></pre>
+<p>MainWindow.xaml</p>
+<pre id="code_1679055969536-ko" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Window x:Class="MyTestApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MyTestApp"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="450"
+        Width="800"
+        DataContext="{Binding Source={StaticResource VmLocator}, Path=MainWindowVM}"&gt;
+    &lt;Grid&gt;
+        &lt;StackPanel Orientation="Vertical"&gt;
+            &lt;TextBox Text="{Binding Title}" /&gt;
+            &lt;Button Content="Click Here"
+                    Command="{Binding SendMessageCommand}" /&gt;
+            &lt;TextBox x:Name="ctlTextBox" /&gt;
+        &lt;/StackPanel&gt;
+    &lt;/Grid&gt;
+&lt;/Window&gt;</code></pre>
+<p>이제 컴파일하고 실행한 뒤 버튼을 클릭하면 TextBox에 "Hello World"가 표시되는 것을 확인할 수 있습니다.</p>
+<p>
+    <img class="w-[600px] border" src="/assets/images/articles/wpf/52/2QMz6_btr4tPg6juO_YZY2tvpje02rUvzORnLHs0_img.png" alt="버튼 클릭 후 TextBox에 Hello World가 표시된 실행 화면">
+</p>
+<p>&nbsp;</p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#section1">Create Message Class</a></li>
+    <li><a href="#section2">Register to Receive Messages in the View</a></li>
+    <li><a href="#section3">Add Button and TextBox Controls to the View</a></li>
+</ul>
+
+<p id="section1">&nbsp;When developing with the MVVM pattern, there are many cases where you need to deliver events from one ViewModel to another or from a ViewModel to a View in a 1:1 or 1:N manner. In this case, you can create a static class to handle events accessible globally, or create a service class to handle event variables accessible from multiple ViewModels through dependency injection. However, using the WeakReferenceMessenger class provided by CommunityToolkit, you can easily implement a Pub/Sub style event queue.</p>
+<p>&nbsp;Although it is simple and convenient to use, in practice, there are many cases where you need to apply debounce time to the event stream or use the event buffer as a ring buffer, which is not possible with WeakReferenceMessenger, so it is a bit disappointing.</p>
+<p>&nbsp;To understand the simple usage, I will explain based on the code written in the previous article.</p>
+<p>&nbsp;Goal: When a button is clicked in the View, use WeakReferenceMessenger to send a message from MainWindowViewModel to MainWindowView to display "Hello World" in the TextBox control.</p>
+<p>&nbsp;It is easy to handle events from View to ViewModel through binding, but it is not easy to make the View perform a specific action by triggering an arbitrary event from the ViewModel, so we will implement this using WeakReferenceMessenger.</p>
+<br>
+
+<h2 id="section1"><b>1. Create Message Class</b></h2>
+<p>Create a Messages folder in the project and create a TestMessage class file.</p>
+<p>
+    <img class="w-[300px]" src="/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png" alt="Messages folder and TestMessage class file">
+</p>
+<pre id="code_1679055381567" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.Messaging.Messages;
+
+namespace MyTestApp.Messages
+{
+    public class TestMessage : ValueChangedMessage&lt;string&gt;
+    {
+        public TestMessage(string text) : base(text)
+        {
+        }
+    }
+}</code></pre>
+<br>
+
+<h2 id="section2"><b>2. Register to Receive Messages in the View</b></h2>
+<p>MainWindow.xaml.cs</p>
+<pre id="code_1679055479924" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.Messaging;
+using MyTestApp.Messages;
+using System.Windows;
+
+namespace MyTestApp
+{
+    /// &lt;summary&gt;
+    /// Interaction logic for MainWindow.xaml
+    /// &lt;/summary&gt;
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            WeakReferenceMessenger.Default.Register&lt;TestMessage&gt;(this, (r, m) =&gt;
+            {
+                ctlTextBox.Text = m.Value;
+            });
+        }
+    }
+}</code></pre>
+<br>
+
+<!-- Section 4 -->
+<h2 id="section3"><b>3. Add Button and TextBox Controls to the View</b></h2>
+<p>MainWindowViewModel.cs</p>
+<pre id="code_1679055912361" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using MyTestApp.Messages;
+
+namespace MyTestApp.ViewModels
+{
+    public partial class MainWindowViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        private string title;
+
+        public MainWindowViewModel()
+        {
+            Title = "Initial Value";
+        }
+
+        [RelayCommand]
+        private void SendMessage()
+        {
+            WeakReferenceMessenger.Default.Send(new TestMessage("Hello World"));
+        }
+    }
+}</code></pre>
+<p>MainWindow.xaml</p>
+<pre id="code_1679055969536" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Window x:Class="MyTestApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MyTestApp"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="450"
+        Width="800"
+        DataContext="{Binding Source={StaticResource VmLocator}, Path=MainWindowVM}"&gt;
+    &lt;Grid&gt;
+        &lt;StackPanel Orientation="Vertical"&gt;
+            &lt;TextBox Text="{Binding Title}" /&gt;
+            &lt;Button Content="Click Here"
+                    Command="{Binding SendMessageCommand}" /&gt;
+            &lt;TextBox x:Name="ctlTextBox" /&gt;
+        &lt;/StackPanel&gt;
+    &lt;/Grid&gt;
+&lt;/Window&gt;</code></pre>
+<p>Now, after compiling and running, you can see "Hello World" displayed in the TextBox when you click the button.</p>
+<p>
+    <img class="w-[600px] border" src="/assets/images/articles/wpf/52/2QMz6_btr4tPg6juO_YZY2tvpje02rUvzORnLHs0_img.png" alt="Running window showing Hello World in the TextBox after clicking the button">
+</p>
+<p>&nbsp;</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 3. observableproperty의 변경 이벤트 콜백 [wpf/communitytoolkit.mvvm] 3. observableproperty change event callbacks mvvm pattern viewmodel data binding observableproperty callbacks wpf visual studio 변경 이벤트 콜백 propertychanged wpf"><a class="card-link" href="/articles/wpf/90"><div class="card-image"><img src="/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.493Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/90">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백" data-en="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks">[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백</h2><p>ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기 [wpf/communitytoolkit.mvvm] 1. write boilerplate code after creating the project visual studio wpf project nuget packages mvvm pattern dependency injection viewmodel viewmodel locator datacontext binding wpf 프로젝트 의존성 주입 보일러플레이트 wpf"><a class="card-link" href="/articles/wpf/35"><div class="card-image"><img src="/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/35">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기" data-en="[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project">[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기</h2><p>Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 2. viewmodel을 만들고 멤버 변수를 view에 바인딩하기 [wpf/communitytoolkit.mvvm] 2. create a viewmodel and bind its member variables to the view mvvm pattern viewmodel data binding communitytoolkit.mvvm wpf visual studio 데이터 바인딩 멤버 변수 observableproperty wpf"><a class="card-link" href="/articles/wpf/44"><div class="card-image"><img src="/assets/images/articles/wpf/44/bNdLnZ_btr0JBk4UNZ_MmYZK5kjckFZYzn9uM3Ho1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/44">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기" data-en="[WPF/CommunityToolkit.Mvvm] 2. Create a ViewModel and bind its member variables to the View">[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기</h2><p>CommunityToolkit.Mvvm의 ObservableProperty 특성으로 ViewModel 멤버 변수를 간결하게 선언하고 TextBox 컨트롤에 바인딩하는 방법을 정리했습니다. English version included: creating a Vie</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

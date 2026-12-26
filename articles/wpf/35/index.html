@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English"><link rel="canonical" href="https://hiperz.github.io/articles/wpf/35/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기"><meta property="og:description" content="Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English"><meta property="og:url" content="https://hiperz.github.io/articles/wpf/35/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png"><meta property="og:image:alt" content="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기"><meta property="article:published_time" content="2025-02-04T12:27:35.492Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="Visual Studio"><meta property="article:tag" content="WPF project"><meta property="article:tag" content="NuGet Packages"><meta property="article:tag" content="MVVM pattern"><meta property="article:tag" content="Dependency Injection"><meta property="article:tag" content="ViewModel"><meta property="article:tag" content="ViewModel Locator"><meta property="article:tag" content="DataContext binding"><meta property="article:tag" content="WPF 프로젝트"><meta property="article:tag" content="의존성 주입"><meta property="article:tag" content="보일러플레이트"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기"><meta name="twitter:description" content="Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" aria-current="location" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기","datePublished":"2025-02-04T12:27:35.492Z","mainEntityOfPage":"https://hiperz.github.io/articles/wpf/35/","dateModified":"2026-12-25T00:00:00.000Z","description":"Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English","image":"https://hiperz.github.io/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/wpf">WPF</a></div><header class="article-header"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span>20 min read</span><span><b data-post-views="/articles/wpf/35">—</b> reads</span></div><h1 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기" data-en="[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project">[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기</h1><p class="deck" data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project" data-en="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기">[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project</p><div class="article-tags"><span>Visual Studio</span><span>WPF project</span><span>NuGet Packages</span><span>MVVM pattern</span><span>Dependency Injection</span><span>ViewModel</span><span>ViewModel Locator</span><span>DataContext binding</span><span>WPF 프로젝트</span><span>의존성 주입</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#section1-ko">Visual Studio를 열고 새 WPF 프로젝트 만들기</a></li>
+    <li><a href="#section2-ko">NuGet 패키지 설치</a></li>
+    <li><a href="#section3-ko">폴더와 MainWindowViewModel 만들기</a></li>
+    <li><a href="#section4-ko">ViewModel Locator 클래스 만들기</a></li>
+    <li><a href="#section5-ko">ViewModel을 View에 바인딩하기</a></li>
+</ul>
+
+<h2 id="section1-ko"><b>1. Visual Studio를 열고 새 WPF 프로젝트 만들기</b></h2>
+<p>※. 이 스크린샷은 Visual Studio 2022 기준입니다.</p>
+<p>WPF를 검색하고 WPF Application 프로젝트 템플릿을 선택하세요.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png" alt="Visual Studio에서 WPF Application 프로젝트 템플릿 선택 화면">
+</p>
+<p>프로젝트 경로, 솔루션 이름, 프로젝트 이름을 지정하세요.</p>
+<p>
+    <img class="w-[700px]" src="/assets/images/articles/wpf/35/DA6XA_btrYrmYB9nD_KyJcVO6Svh70neIvwRTbE0_img.png" alt="프로젝트 경로와 솔루션 이름, 프로젝트 이름 지정 화면">
+</p>
+<p>이 설명은 .NET 6.0 이상을 기준으로 하므로 6.0을 선택하세요.</p>
+<p>
+    <img class="w-[700px]" src="/assets/images/articles/wpf/35/Mt23t_btrYtxLWmVB_43bmNdFQGQFcd6tVdjsUck_img.png" alt="대상 프레임워크로 .NET 6.0 선택 화면">
+</p>
+<p>프로젝트가 생성되면 아래와 같이 솔루션 탐색기에서 솔루션과 프로젝트 파일을 확인하세요.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/5Qj6D_btrYrm5oBFJ_JNdqNQCWcTK83vptnCS9F1_img.png" alt="솔루션 탐색기에 표시된 솔루션과 프로젝트 파일">
+</p>
+<br>
+
+<h2 id="section2-ko"><b>2. NuGet 패키지 설치</b></h2>
+<p>NuGet 패키지 관리자에서 다음 패키지를 설치하거나, 솔루션 탐색기에서 프로젝트(MyTestApp)를 더블클릭해 프로젝트 파일을 열고 다음 PackageReference 태그를 직접 추가한 뒤 저장하세요.</p>
+<pre id="code_1675820933085-ko" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="CommunityToolkit.Mvvm" Version="8.1.0" /&gt;
+    &lt;PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" /&gt;
+    &lt;/ItemGroup&gt;</code></pre>
+<p>※. 저는 개인적으로 Nullable 옵션을 사용하지 않아 제거했습니다.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/5phz4_btrYrjnoWEc_2kDBKAX7T7glKmyHHyfxzk_img.png" alt="Nullable 옵션을 제거한 프로젝트 파일 화면">
+</p>
+<br>
+
+<h2 id="section3-ko"><b>3. 폴더와 MainWindowViewModel 만들기</b></h2>
+<p>프로젝트에 Views와 ViewModels라는 두 폴더를 만든 뒤 MainWindow.xaml 파일을 Views 폴더로 이동하세요. 폴더 이름은 개인 취향이므로 원하는 대로 지으면 됩니다.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/bvGIAt_btrYrUOtYEf_wXrshuzzbIje5jKcAbB3c0_img.png" alt="Views와 ViewModels 폴더를 만든 프로젝트 구조">
+</p>
+<p>MainWindow.xaml 파일을 Views 폴더로 이동했으므로 App.xaml의 StartupUri를 다음과 같이 수정하세요.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/UTt3R_btrYriIMzz7_ffs3KylhMNrhHharALeE20_img.png" alt="App.xaml의 StartupUri 수정 화면">
+</p>
+<p>ViewModels 폴더에 MainWindowViewModel.cs라는 새 클래스 파일을 만드세요.</p>
+<p>MVVM 툴킷의 코드 생성 기능을 사용하려면 partial 키워드를 추가하고 다음과 같이 ObservableObject를 상속받는 클래스로 정의하세요.</p>
+<pre id="code_1675821808551-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace MyTestApp.ViewModels
+{
+        public partial class MainWindowViewModel : ObservableObject
+        {
+        }
+}</code></pre>
+<p>C#은 다중 상속을 지원하지 않으므로, ViewModel이 특정 클래스를 상속받아야 한다면 ObservableObject를 상속받는 대신 다음과 같이 INotifyPropertyChanged 특성을 선언하세요.</p>
+<pre id="code_1675822057724-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace MyTestApp.ViewModels
+{
+        public class MyBaseClass
+        {
+        }
+
+        [INotifyPropertyChanged]
+        public partial class MainWindowViewModel : MyBaseClass
+        {
+                public MainWindowViewModel()
+                {
+                }
+        }
+}</code></pre>
+<br>
+
+<h2 id="section4-ko"><b>4. ViewModel Locator 클래스 만들기</b></h2>
+<p>프로젝트에 VmLocator.cs 파일을 만드세요.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/AwX2k_btrYqvhQRG3_GYdgAh1N0I8KEgEnes5kq0_img.png" alt="VmLocator.cs 파일이 추가된 프로젝트 구조">
+</p>
+<p>ViewModel에서 의존성 주입(Dependency Injection)을 사용하려면 이 파일에 다음과 같이 의존성을 정의하세요.</p>
+<pre id="code_1675822475503-ko" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using Microsoft.Extensions.DependencyInjection;
+using MyTestApp.ViewModels;
+using System;
+
+namespace MyTestApp
+{
+        public class VmLocator
+        {
+                public IServiceProvider Services { get; }
+
+                public VmLocator()
+                {
+                        var services = new ServiceCollection();
+
+                        services.AddTransient&lt;MainWindowViewModel&gt;();
+
+                        Services = services.BuildServiceProvider();
+                }
+
+                public MainWindowViewModel MainWindowVM =&gt; Services.GetService&lt;MainWindowViewModel&gt;();
+        }
+}</code></pre>
+<p>&nbsp;</p>
+<p>이제 앱이 실행될 때 VmLocator 인스턴스를 생성하도록 App.xaml에 태그를 추가하세요.</p>
+<pre id="code_1675822744263-ko" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Application x:Class="MyTestApp.App"
+                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:local="clr-namespace:MyTestApp"
+                         StartupUri="Views/MainWindow.xaml"&gt;
+        &lt;Application.Resources&gt;
+                &lt;ResourceDictionary&gt;
+                        &lt;local:VmLocator x:Key="VmLocator" /&gt;
+                &lt;/ResourceDictionary&gt;
+        &lt;/Application.Resources&gt;
+&lt;/Application&gt;</code></pre>
+<br>
+
+<h2 id="section5-ko"><b>5. ViewModel을 View에 바인딩하기</b></h2>
+<p>MainWindow.xaml 파일의 DataContext를 다음과 같이 MainWindowVM에 바인딩하세요.</p>
+<pre id="code_1675822930992-ko" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Window x:Class="MyTestApp.MainWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:local="clr-namespace:MyTestApp"
+                mc:Ignorable="d"
+                Title="MainWindow" Height="450" Width="800"
+                DataContext="{Binding Source={StaticResource VmLocator}, Path=MainWindowVM}"&gt;
+        &lt;Grid&gt;
+
+        &lt;/Grid&gt;
+&lt;/Window&gt;</code></pre>
+<p>이것이 MVVM 패턴으로 WPF 앱을 개발하기 위한 보일러플레이트 코드입니다. Views 폴더에 새 View를, ViewModels 폴더에 대응하는 ViewModel을 추가하세요. 그런 다음 의존성 주입 서비스가 생성하도록 VmLocator에 ViewModel 인스턴스를 선언하고, MainWindowVM과 같은 방식으로 View의 DataContext에 바인딩하세요.</p>
+<p>&nbsp;</p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#section1">Open Visual Studio and create a new WPF project</a></li>
+    <li><a href="#section2">Install NuGet Packages</a></li>
+    <li><a href="#section3">Create Folders and MainWindowViewModel</a></li>
+    <li><a href="#section4">Create ViewModel Locator Class</a></li>
+    <li><a href="#section5">Bind ViewModel to View</a></li>
+</ul>
+
+<h2 id="section1"><b>1. Open Visual Studio and create a new WPF project</b></h2>
+<p>※. This screenshot is based on Visual Studio 2022.</p>
+<p>Search for WPF and select the WPF Application project template.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png" alt="Selecting the WPF Application project template in Visual Studio">
+</p>
+<p>Specify the project path, solution name, and project name.</p>
+<p>
+    <img class="w-[700px]" src="/assets/images/articles/wpf/35/DA6XA_btrYrmYB9nD_KyJcVO6Svh70neIvwRTbE0_img.png" alt="Specifying the project path, solution name, and project name">
+</p>
+<p>Since this explanation is based on .Net 6.0 or higher, select 6.0.</p>
+<p>
+    <img class="w-[700px]" src="/assets/images/articles/wpf/35/Mt23t_btrYtxLWmVB_43bmNdFQGQFcd6tVdjsUck_img.png" alt="Selecting .NET 6.0 as the target framework">
+</p>
+<p>Once the project is created, check the solution and files in the project in Solution Explorer as shown below.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/5Qj6D_btrYrm5oBFJ_JNdqNQCWcTK83vptnCS9F1_img.png" alt="Solution and project files shown in Solution Explorer">
+</p>
+<br>
+
+<h2 id="section2"><b>2. Install NuGet Packages</b></h2>
+<p>Install the following packages from the NuGet Package Manager or open the project file by double-clicking the project (MyTestApp) in Solution Explorer and add the following PackageReference tags directly and save.</p>
+<pre id="code_1675820933085" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>  &lt;ItemGroup&gt;
+    &lt;PackageReference Include="CommunityToolkit.Mvvm" Version="8.1.0" /&gt;
+    &lt;PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="7.0.0" /&gt;
+    &lt;/ItemGroup&gt;</code></pre>
+<p>※. I personally do not use the Nullable option, so I removed it.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/5phz4_btrYrjnoWEc_2kDBKAX7T7glKmyHHyfxzk_img.png" alt="Project file with the Nullable option removed">
+</p>
+<br>
+
+<h2 id="section3"><b>3. Create Folders and MainWindowViewModel</b></h2>
+<p>Create two folders named Views and ViewModels in the project, then move the MainWindow.xaml file to the Views folder. The folder names are personal preferences, so you can name them as you like.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/bvGIAt_btrYrUOtYEf_wXrshuzzbIje5jKcAbB3c0_img.png" alt="Project structure with Views and ViewModels folders">
+</p>
+<p>Since the MainWindow.xaml file has been moved to the Views folder, modify the StartupUri in App.xaml as follows.</p>
+<p>
+    <img class="w-[800px]" src="/assets/images/articles/wpf/35/UTt3R_btrYriIMzz7_ffs3KylhMNrhHharALeE20_img.png" alt="Modifying StartupUri in App.xaml">
+</p>
+<p>Create a new class file named MainWindowViewModel.cs in the ViewModels folder.</p>
+<p>To use the code generation feature of the MVVM toolkit, add the partial keyword and define the class as inheriting from ObservableObject as follows.</p>
+<pre id="code_1675821808551" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace MyTestApp.ViewModels
+{
+        public partial class MainWindowViewModel : ObservableObject
+        {
+        }
+}</code></pre>
+<p>Since C# does not support multiple inheritance, if the ViewModel needs to inherit from a specific class, declare the INotifyPropertyChanged attribute instead of inheriting from ObservableObject as follows.</p>
+<pre id="code_1675822057724" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace MyTestApp.ViewModels
+{
+        public class MyBaseClass
+        {
+        }
+
+        [INotifyPropertyChanged]
+        public partial class MainWindowViewModel : MyBaseClass
+        {
+                public MainWindowViewModel()
+                {
+                }
+        }
+}</code></pre>
+<br>
+
+<h2 id="section4"><b>4. Create ViewModel Locator Class</b></h2>
+<p>Create a VmLocator.cs file in the project.</p>
+<p>
+    <img src="/assets/images/articles/wpf/35/AwX2k_btrYqvhQRG3_GYdgAh1N0I8KEgEnes5kq0_img.png" alt="Project structure with the VmLocator.cs file added">
+</p>
+<p>To use Dependency Injection in the ViewModel, define the dependencies in this file as follows.</p>
+<pre id="code_1675822475503" class="csharp" data-ke-language="csharp" data-ke-type="codeblock"><code>using Microsoft.Extensions.DependencyInjection;
+using MyTestApp.ViewModels;
+using System;
+
+namespace MyTestApp
+{
+        public class VmLocator
+        {
+                public IServiceProvider Services { get; }
+
+                public VmLocator()
+                {
+                        var services = new ServiceCollection();
+
+                        services.AddTransient&lt;MainWindowViewModel&gt;();
+
+                        Services = services.BuildServiceProvider();
+                }
+
+                public MainWindowViewModel MainWindowVM =&gt; Services.GetService&lt;MainWindowViewModel&gt;();
+        }
+}</code></pre>
+<p>&nbsp;</p>
+<p>Now, add a tag in App.xaml to create an instance of VmLocator when the app runs.</p>
+<pre id="code_1675822744263" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Application x:Class="MyTestApp.App"
+                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                         xmlns:local="clr-namespace:MyTestApp"
+                         StartupUri="Views/MainWindow.xaml"&gt;
+        &lt;Application.Resources&gt;
+                &lt;ResourceDictionary&gt;
+                        &lt;local:VmLocator x:Key="VmLocator" /&gt;
+                &lt;/ResourceDictionary&gt;
+        &lt;/Application.Resources&gt;
+&lt;/Application&gt;</code></pre>
+<br>
+
+<h2 id="section5"><b>5. Bind ViewModel to View</b></h2>
+<p>Bind the DataContext in the MainWindow.xaml file to MainWindowVM as follows.</p>
+<pre id="code_1675822930992" class="html xml" data-ke-language="html" data-ke-type="codeblock"><code>&lt;Window x:Class="MyTestApp.MainWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:local="clr-namespace:MyTestApp"
+                mc:Ignorable="d"
+                Title="MainWindow" Height="450" Width="800"
+                DataContext="{Binding Source={StaticResource VmLocator}, Path=MainWindowVM}"&gt;
+        &lt;Grid&gt;
+
+        &lt;/Grid&gt;
+&lt;/Window&gt;</code></pre>
+<p>This is the boilerplate code for developing a WPF app using the MVVM pattern. Add new Views to the Views folder and the corresponding ViewModels to the ViewModels folder. Then, declare the ViewModel instance in the VmLocator to be created by the Dependency Injection service and bind it to the View's DataContext in the same way as MainWindowVM.</p>
+<p>&nbsp;</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 3. observableproperty의 변경 이벤트 콜백 [wpf/communitytoolkit.mvvm] 3. observableproperty change event callbacks mvvm pattern viewmodel data binding observableproperty callbacks wpf visual studio 변경 이벤트 콜백 propertychanged wpf"><a class="card-link" href="/articles/wpf/90"><div class="card-image"><img src="/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.493Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/90">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백" data-en="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks">[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백</h2><p>ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 2. viewmodel을 만들고 멤버 변수를 view에 바인딩하기 [wpf/communitytoolkit.mvvm] 2. create a viewmodel and bind its member variables to the view mvvm pattern viewmodel data binding communitytoolkit.mvvm wpf visual studio 데이터 바인딩 멤버 변수 observableproperty wpf"><a class="card-link" href="/articles/wpf/44"><div class="card-image"><img src="/assets/images/articles/wpf/44/bNdLnZ_btr0JBk4UNZ_MmYZK5kjckFZYzn9uM3Ho1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/44">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기" data-en="[WPF/CommunityToolkit.Mvvm] 2. Create a ViewModel and bind its member variables to the View">[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기</h2><p>CommunityToolkit.Mvvm의 ObservableProperty 특성으로 ViewModel 멤버 변수를 간결하게 선언하고 TextBox 컨트롤에 바인딩하는 방법을 정리했습니다. English version included: creating a Vie</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 4. weakreferencemessenger 사용법 [wpf/communitytoolkit.mvvm] 4. weakreferencemessenger mvvm pattern viewmodel data binding communitytoolkit.mvvm weakreferencemessenger wpf visual studio 메시지 전달 pub/sub wpf"><a class="card-link" href="/articles/wpf/52"><div class="card-image"><img src="/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/52">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법" data-en="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger">[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법</h2><p>CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

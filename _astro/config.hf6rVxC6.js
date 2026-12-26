@@ -1,0 +1,1 @@
+var e=`https://jnppblog-counter.hiperzgames.workers.dev`,t={clientId:`Iv23li1wZUXxbLVlHuET`,repo:`hiperz/jnppblog`,branch:`ssg`,login:`hiperz`},n=`${e}/auth/github/start`,r=new URL(e).origin;export{e as i,r as n,n as r,t};

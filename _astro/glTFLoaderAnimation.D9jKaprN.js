@@ -1,0 +1,1 @@
+export{t as AnimationPropertyInfo,n as TransformNodeAnimationPropertyInfo,r as WeightAnimationPropertyInfo,i as getQuaternion,a as getVector3,o as getWeights}from"./renderer3d.Ci3oIizQ.js";

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e"><link rel="canonical" href="https://hiperz.github.io/articles/csharp/37/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기"><meta property="og:description" content="ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e"><meta property="og:url" content="https://hiperz.github.io/articles/csharp/37/"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-06T14:03:06.253Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="ASP.NET Core"><meta property="article:tag" content="WebAPI"><meta property="article:tag" content="Angular"><meta property="article:tag" content="Routing"><meta property="article:tag" content="404 Not Found"><meta property="article:tag" content="Redirect"><meta property="article:tag" content="라우팅"><meta property="article:tag" content="새로고침 404"><meta property="article:tag" content="미들웨어"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기"><meta name="twitter:description" content="ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" aria-current="location" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기","datePublished":"2025-02-06T14:03:06.253Z","mainEntityOfPage":"https://hiperz.github.io/articles/csharp/37/","dateModified":"2026-12-25T00:00:00.000Z","description":"ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/csharp">C#</a></div><header class="article-header"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:06.253Z">2025년 2월 6일</time><span>4 min read</span><span><b data-post-views="/articles/csharp/37">—</b> reads</span></div><h1 data-site-title data-ko="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기" data-en="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core">[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기</h1><p class="deck" data-site-title data-ko="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core" data-en="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기">[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core</p><div class="article-tags"><span>ASP.NET Core</span><span>WebAPI</span><span>Angular</span><span>Routing</span><span>404 Not Found</span><span>Redirect</span><span>라우팅</span><span>새로고침 404</span><span>미들웨어</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#introduction">소개</a></li>
+    <li><a href="#problem">문제</a></li>
+    <li><a href="#solution">해결 방법</a></li>
+    <li><a href="#code-example">코드 예제</a></li>
+</ul>
+
+<h2 id="introduction">소개</h2>
+<p>ASP.NET Core로 WebAPI 서버를 개발할 때는 Angular 프런트엔드를 <code>wwwroot</code> 폴더 안에 배포하는 경우가 많습니다. 그런데 Angular 앱이 라우팅을 따로 처리하다 보니, 사용자가 페이지를 새로고침할 때 문제가 생기곤 합니다.</p><br>
+
+<h2 id="problem">문제</h2>
+<p>Angular의 라우팅이 동작하기 전에 ASP.NET Core가 HTTP 요청을 먼저 처리하기 때문에, 서버는 클라이언트 쪽 경로를 인식하지 못할 수 있습니다. 그 결과 Angular 앱 안에서 페이지를 새로고침하면 <code>404 Not Found</code> 오류가 발생합니다.</p><br>
+
+<h2 id="solution">해결 방법</h2>
+<p>이를 해결하려면 알 수 없는 경로를 루트 경로(<code>/</code>)로 다시 돌려주는 미들웨어를 구현해, Angular가 라우팅을 제대로 처리할 수 있게 하면 됩니다.</p><br>
+
+<h2 id="code-example">코드 예제</h2>
+<pre class="csharp"><code>app.Use(async (context, next) =&gt;
+{
+    await next();
+
+    if (context.Response.StatusCode == 404)
+    {
+        context.Request.Path = "/";
+        await next();
+    }
+});</code></pre><br>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#introduction-en">Introduction</a></li>
+    <li><a href="#problem-en">The Problem</a></li>
+    <li><a href="#solution-en">The Solution</a></li>
+    <li><a href="#code-example-en">Code Example</a></li>
+</ul>
+
+<h2 id="introduction-en">Introduction</h2>
+<p>When developing WebAPI servers using ASP.NET Core, it's common to deploy an Angular front-end within the <code>wwwroot</code> folder. Often, the Angular app handles routing separately, leading to issues when users refresh the page.</p><br>
+
+<h2 id="problem-en">The Problem</h2>
+<p>Since ASP.NET Core processes HTTP requests before Angular’s routing takes effect, the server may not recognize client-side routes. As a result, refreshing a page within the Angular app results in a <code>404 Not Found</code> error.</p><br>
+
+<h2 id="solution-en">The Solution</h2>
+<p>To resolve this, we can implement middleware that redirects unknown routes back to the root path (<code>/</code>), allowing Angular to handle routing properly.</p><br>
+
+<h2 id="code-example-en">Code Example</h2>
+<pre class="csharp"><code>app.Use(async (context, next) =&gt;
+{
+    await next();
+
+    if (context.Response.StatusCode == 404)
+    {
+        context.Request.Path = "/";
+        await next();
+    }
+});</code></pre><br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[asp.net 6] docker에서 opencvsharp 사용 시 dllnotfoundexception 오류 해결하기 [asp.net 6] solving dllnotfoundexception error when using opencvsharp in docker for image processing webapi opencvsharp docker image processing dllnotfoundexception linux opencv webapi c# .net dockerfile 이미지 처리 도커 c#"><a class="card-link" href="/articles/csharp/77"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:45.340Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/77">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기" data-en="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI">[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기</h2><p>이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net 6에서 asp.net core windows 서비스 시작 오류 해결하기 [asp.net] fixing asp.net core windows service startup error in .net 6 .net 6 asp.net core windows service event log viewer configuration contentrootpath 윈도우 서비스 이벤트 로그 시작 오류 c#"><a class="card-link" href="/articles/csharp/36"><div class="card-image"><img src="/assets/images/articles/csharp/36/b42tZU_btrYJZBwWo4_bCjDsa0FDAVubsh3KEMyV1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:01:42.999Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/36">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기" data-en="[ASP.Net] Fixing ASP.NET Core Windows Service Startup Error in .NET 6">[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기</h2><p>.NET 6 ASP.NET Core 앱을 Windows 서비스로 등록했을 때 시작 오류가 발생하면 이벤트 로그 뷰어로 원인을 확인하고 ContentRootPath를 지정해 해결하는 방법입니다. English version included: fix the ASP</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net swagger에 jwt 인증 추가하기 [asp.net] adding jwt authentication to swagger in .net swagger jwt authentication .net api security bearer token swagger jwt 인증 jwt 인증 추가 api 보안 c#"><a class="card-link" href="/articles/csharp/28"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:00:44.217Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/28">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.NET] .NET Swagger에 JWT 인증 추가하기" data-en="[ASP.Net] Adding JWT Authentication to Swagger in .NET">[ASP.NET] .NET Swagger에 JWT 인증 추가하기</h2><p>.NET Swagger에 JWT Bearer 인증을 추가해 AddSwaggerGen의 보안 정의와 보안 요구 사항으로 Authorization 헤더를 입력할 수 있게 설정하는 방법을 정리했습니다. English version included: adding JW</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

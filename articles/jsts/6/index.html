@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NextJS + Prisma + PlanetScale 사용 방법 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma"><link rel="canonical" href="https://hiperz.github.io/articles/jsts/6/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="NextJS + Prisma + PlanetScale 사용 방법"><meta property="og:description" content="NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma"><meta property="og:url" content="https://hiperz.github.io/articles/jsts/6/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png"><meta property="og:image:alt" content="NextJS + Prisma + PlanetScale 사용 방법"><meta property="article:published_time" content="2025-02-04T12:27:35.490Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="PlanetScale"><meta property="article:tag" content="NextJS"><meta property="article:tag" content="Prisma"><meta property="article:tag" content="Installation Guide"><meta property="article:tag" content="Database Connection"><meta property="article:tag" content="설치 가이드"><meta property="article:tag" content="데이터베이스 연결"><meta property="article:tag" content="Next.js 튜토리얼"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NextJS + Prisma + PlanetScale 사용 방법"><meta name="twitter:description" content="NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" aria-current="location" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"NextJS + Prisma + PlanetScale 사용 방법","datePublished":"2025-02-04T12:27:35.490Z","mainEntityOfPage":"https://hiperz.github.io/articles/jsts/6/","dateModified":"2026-12-25T00:00:00.000Z","description":"NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma","image":"https://hiperz.github.io/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/jsts">JavaScript/TypeScript</a></div><header class="article-header"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span>11 min read</span><span><b data-post-views="/articles/jsts/6">—</b> reads</span></div><h1 data-site-title data-ko="NextJS + Prisma + PlanetScale 사용 방법" data-en="How to use NextJS + Prisma + PlanetScale">NextJS + Prisma + PlanetScale 사용 방법</h1><p class="deck" data-site-title data-ko="How to use NextJS + Prisma + PlanetScale" data-en="NextJS + Prisma + PlanetScale 사용 방법">How to use NextJS + Prisma + PlanetScale</p><div class="article-tags"><span>PlanetScale</span><span>NextJS</span><span>Prisma</span><span>Installation Guide</span><span>Database Connection</span><span>설치 가이드</span><span>데이터베이스 연결</span><span>Next.js 튜토리얼</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+  <li><a href="#account-creation-ko">PlanetScale 계정 생성</a></li>
+  <li><a href="#cli-installation-ko">PlanetScale CLI 설치</a></li>
+  <li><a href="#project-setup-ko">NextJS 프로젝트 설정</a></li>
+  <li><a href="#prisma-setup-ko">Prisma 설정</a></li>
+  <li><a href="#prisma-setup-ko">Prisma 스키마 정의</a></li>
+  <li><a href="#database-connection-ko">PlanetScale 데이터베이스 연결</a></li>
+</ul>
+
+<h2 id="account-creation-ko">PlanetScale 계정 생성</h2>
+<p>먼저 PlanetScale (<a href="https://planetscale.com/" target="_blank" rel="noopener">https://planetscale.com/</a>) 웹사이트로 이동해 계정 생성 절차를 완료하세요.</p>
+<br>
+<h2 id="cli-installation-ko">PlanetScale CLI 설치</h2>
+<p>다음으로 PlanetScale CLI를 설치하기 위해 PowerShell 터미널 창을 열고 다음 명령어를 입력해 scoop을 설치하세요. (참고: <a href="https://scoop.sh/">https://scoop.sh/</a>)</p>
+<pre><code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser # Optional: Needed to run a remote script the first time
+irm get.scoop.sh | iex</code></pre>
+<p>scoop을 설치한 뒤 pscale을 설치하세요. (참고: <a href="https://github.com/planetscale/cli#installation">https://github.com/planetscale/cli#installation</a>)</p>
+<pre><code>scoop bucket add pscale https://github.com/planetscale/scoop-bucket.git
+scoop install pscale mysql</code></pre>
+<br>
+<h2 id="project-setup-ko">NextJS 프로젝트 설정</h2>
+<p>PlanetScale CLI를 설치했으니, 테스트할 새 NextJS 프로젝트를 생성하세요.</p>
+<pre><code>npx create-next-app@latest</code></pre>
+<p>프로젝트 폴더로 들어가 prisma 패키지를 설치하세요.</p>
+<pre><code>npm i prisma -D
+npm i @prisma/client</code></pre>
+<p>prisma 초기화 명령어를 입력하세요.</p>
+<pre><code>npx prisma init</code></pre>
+<p>초기화 명령어를 실행하면 schema.prisma 파일과 .env 파일이 생성됩니다.</p>
+<img class="w-[400px]" src="/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png" alt="schema.prisma 파일과 .env 파일">
+<br>
+<h2 id="prisma-setup-ko">Prisma 설정</h2>
+<p>스키마를 편리하게 편집할 수 있도록 VS Code 확장 프로그램을 설치하세요.</p>
+<img class="w-[400px]" src="/assets/images/articles/jsts/6/q4w4Y_btrUKYGkoVo_z0t72UCIFAZtPYuG82UTFK_img.png" alt="VS Code 확장 프로그램">
+<p>schema.prisma 파일에 사용할 테이블의 스키마를 아래와 같이 정의하세요. prisma 스키마 정의 방법에 대한 자세한 설명은 다음 문서를 참고하세요: <a href="https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#model-field-scalar-types" target="_blank" rel="noopener">https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#model-field-scalar-types</a>.</p>
+<p>기본 스키마의 db provider를 postgresql에서 mysql로 변경하세요.</p>
+<pre><code>// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Test {
+  id   Int    @id @default(autoincrement())
+  name String
+}</code></pre>
+<br>
+<h2 id="database-connection-ko">PlanetScale 데이터베이스 연결</h2>
+<p>PlanetScale에 연결하려면 다음 명령어를 입력해 PlanetScale 사이트에 로그인하세요.</p>
+<pre><code>pscale auth login</code>
+</pre>
+<p>로그인한 뒤 터미널 창에서 아래와 같은 로그인 완료 메시지를 확인하세요.</p>
+<img src="/assets/images/articles/jsts/6/dnPv1c_btrUHR824uY_UxQmz2OuzOJ3CiZsXrhInK_img.png" alt="로그인 성공 메시지">
+<p>이제 PlanetScale에 생성한 데이터베이스에 연결하려면 다음 명령어를 입력하세요. (예: DB 이름이 mytestdb인 경우)</p>
+<pre><code>pscale connect mytestdb</code>
+</pre>
+<img class="w-[600px]" src="/assets/images/articles/jsts/6/86cvM_btrUDiTSGFg_Si0F7Yk4iuRWjRCo0o92V1_img.png" alt="데이터베이스 연결 명령어">
+<p>.env 파일의 DATABASE_URL을 다음과 같이 변경하세요.</p>
+<pre><code>DATABASE_URL=mysql://user:password@host:3306/database?sslaccept=strict</code>
+</pre>
+<p>다음 명령어를 입력해 schema.prisma에 정의한 테이블 모델을 DB에 생성하세요.</p>
+<pre><code>npx prisma db push</code>
+</pre>
+<img class="w-[700px]" src="/assets/images/articles/jsts/6/4TIew_btrUIgt2Vll_X9L7VOxG5n698KHKKwTUak_img.png" alt="prisma db push 명령어 실행 화면">
+<p>push가 성공적으로 완료되면 PlanetScale 웹사이트에서 새 테이블이 생성된 것을 확인할 수 있습니다.</p>
+<img class="border w-[500px]" src="/assets/images/articles/jsts/6/bpUKVD_btrUHStpLzH_w62M9Pnb3277R1iOknKo4K_img.png" alt="새로 생성된 테이블">
+<p>위 화면에서 Tables를 클릭해 생성된 테이블 스키마를 확인하세요.</p>
+<img class="border w-[500px]" src="/assets/images/articles/jsts/6/DdYcG_btrUBa9Edku_WpJNS8tcr9yuJ612fygP31_img.png" alt="테이블 스키마">
+<p>위 단계를 완료하면 이제 NextJS에서 PlanetScale에 생성한 DB를 읽고 쓸 수 있습니다.</p>
+<br>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#account-creation">PlanetScale Account Creation</a></li>
+  <li><a href="#cli-installation">PlanetScale CLI Installation</a></li>
+  <li><a href="#project-setup">NextJS Project Setup</a></li>
+  <li><a href="#prisma-setup">Prisma Setup</a></li>
+  <li><a href="#prisma-setup">Prisma Schema Definition</a></li>
+  <li><a href="#database-connection">PlanetScale Database Connection</a></li>
+</ul>
+
+<h2 id="account-creation">PlanetScale Account Creation</h2>
+<p>First, go to the PlanetScale (<a href="https://planetscale.com/" target="_blank" rel="noopener">https://planetscale.com/</a>) website and complete the account creation process.</p>
+<br>
+<h2 id="cli-installation">PlanetScale CLI Installation</h2>
+<p>Next, to install the PlanetScale CLI, open a PowerShell terminal window and enter the following command to install scoop. (Reference: <a href="https://scoop.sh/">https://scoop.sh/</a>)</p>
+<pre><code>Set-ExecutionPolicy RemoteSigned -Scope CurrentUser # Optional: Needed to run a remote script the first time
+irm get.scoop.sh | iex</code></pre>
+<p>After installing scoop, install pscale. (Reference: <a href="https://github.com/planetscale/cli#installation">https://github.com/planetscale/cli#installation</a>)</p>
+<pre><code>scoop bucket add pscale https://github.com/planetscale/scoop-bucket.git
+scoop install pscale mysql</code></pre>
+<br>
+<h2 id="project-setup">NextJS Project Setup</h2>
+<p>Now that the PlanetScale CLI is installed, create a new NextJS project to test it.</p>
+<pre><code>npx create-next-app@latest</code></pre>
+<p>Enter the project folder and install the prisma package.</p>
+<pre><code>npm i prisma -D
+npm i @prisma/client</code></pre>
+<p>Enter the prisma initialization command.</p>
+<pre><code>npx prisma init</code></pre>
+<p>After running the initialization command, the schema.prisma and .env files will be created.</p>
+<img class="w-[400px]" src="/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png" alt="Schema and .env files">
+<br>
+<h2 id="prisma-setup">Prisma Setup</h2>
+<p>Install the vscode extension to conveniently edit the schema.</p>
+<img class="w-[400px]" src="/assets/images/articles/jsts/6/q4w4Y_btrUKYGkoVo_z0t72UCIFAZtPYuG82UTFK_img.png" alt="VSCode extension">
+<p>Define the schema of the table to be used in the schema.prisma file as shown below. For detailed instructions on how to define the prisma schema, please refer to <a href="https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#model-field-scalar-types" target="_blank" rel="noopener">https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference#model-field-scalar-types</a>.</p>
+<p>Change the db provider in the default schema from postgresql to mysql.</p>
+<pre><code>// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Test {
+  id   Int    @id @default(autoincrement())
+  name String
+}</code></pre>
+<br>
+<h2 id="database-connection">PlanetScale Database Connection</h2>
+<p>To connect to PlanetScale, enter the following command to log in to the PlanetScale site.</p>
+<pre><code>pscale auth login</code>
+</pre>
+<p>After logging in, check the login completion message in the terminal window as shown below.</p>
+<img src="/assets/images/articles/jsts/6/dnPv1c_btrUHR824uY_UxQmz2OuzOJ3CiZsXrhInK_img.png" alt="Login success message">
+<p>Now, to connect to the database created in PlanetScale, enter the following command. (For example, if the DB name is mytestdb)</p>
+<pre><code>pscale connect mytestdb</code>
+</pre>
+<img class="w-[600px]" src="/assets/images/articles/jsts/6/86cvM_btrUDiTSGFg_Si0F7Yk4iuRWjRCo0o92V1_img.png" alt="DB connection command">
+<p>Change the DATABASE_URL in the .env file as follows.</p>
+<pre><code>DATABASE_URL=mysql://user:password@host:3306/database?sslaccept=strict</code>
+</pre>
+<p>Enter the following command to create the table model defined in schema.prisma in the DB.</p>
+<pre><code>npx prisma db push</code>
+</pre>
+<img class="w-[700px]" src="/assets/images/articles/jsts/6/4TIew_btrUIgt2Vll_X9L7VOxG5n698KHKKwTUak_img.png" alt="DB push command">
+<p>Once the push is successfully completed, you can check that a new table has been created on the PlanetScale website.</p>
+<img class="border w-[500px]" src="/assets/images/articles/jsts/6/bpUKVD_btrUHStpLzH_w62M9Pnb3277R1iOknKo4K_img.png" alt="New table created">
+<p>Click on Tables on the screen above to check the created table schema.</p>
+<img class="border w-[500px]" src="/assets/images/articles/jsts/6/DdYcG_btrUBa9Edku_WpJNS8tcr9yuJ612fygP31_img.png" alt="Table schema">
+<p>Once you have completed the above steps, you can now read and write to the DB created in PlanetScale from NextJS.</p>
+<br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[angular][google search console] 리디렉션 문제 해결 [angular][google search console] redirect issue seo angular github redirection error lighthouse custom url serializer 리디렉션 오류 검색 콘솔 javascript/typescript"><a class="card-link" href="/articles/jsts/92"><div class="card-image"><img src="/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/92">—</span> reads</span></div><h2 data-site-title data-ko="[Angular][Google Search Console] 리디렉션 문제 해결" data-en="[Angular][Google Search Console] Redirect issue">[Angular][Google Search Console] 리디렉션 문제 해결</h2><p>Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="vs code: javascript/typescript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리) vs code: remove unused imports in javascript and typescript (shortcut and on save) javascript typescript vscode unused imports shortcuts 사용하지 않는 import 제거 단축키 저장 시 자동 정리 javascript/typescript"><a class="card-link" href="/articles/jsts/58"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:30:15.625Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/58">—</span> reads</span></div><h2 data-site-title data-ko="VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)" data-en="VS Code: Remove Unused Imports in JavaScript and TypeScript (Shortcut and On Save)">VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)</h2><p>VS Code에서 Shift+Alt+O로 import를 정리해 사용하지 않는 import를 제거하는 방법과 macOS 단축키, 명령 팔레트, 저장 시 코드 액션 설정을 정리했습니다. Use Shift+Alt+O to organize imports and rem</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[javascript] 배열의 마지막 요소를 가져오는 세 가지 방법 [javascript] three ways to get the last element of an array javascript array methods performance comparison access last element slice method pop method 배열 마지막 요소 성능 비교 javascript/typescript"><a class="card-link" href="/articles/jsts/55"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:28:00.999Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/55">—</span> reads</span></div><h2 data-site-title data-ko="[JavaScript] 배열의 마지막 요소를 가져오는 세 가지 방법" data-en="[JavaScript] Three ways to get the last element of an array">[JavaScript] 배열의 마지막 요소를 가져오는 세 가지 방법</h2><p>JavaScript 배열의 마지막 요소를 length 인덱스, slice, pop 메서드로 가져오는 세 가지 방법과 Chrome 성능 비교 결과를 정리했습니다. English version included: three ways to get the last el</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

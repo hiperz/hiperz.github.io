@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v"><link rel="canonical" href="https://hiperz.github.io/articles/csharp/77/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기"><meta property="og:description" content="이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v"><meta property="og:url" content="https://hiperz.github.io/articles/csharp/77/"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-06T14:03:45.340Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="OpenCVSharp"><meta property="article:tag" content="Docker"><meta property="article:tag" content="Image Processing"><meta property="article:tag" content="DllNotFoundException"><meta property="article:tag" content="Linux"><meta property="article:tag" content="OpenCV"><meta property="article:tag" content="WebAPI"><meta property="article:tag" content="C#"><meta property="article:tag" content=".NET"><meta property="article:tag" content="Dockerfile"><meta property="article:tag" content="이미지 처리"><meta property="article:tag" content="도커"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기"><meta name="twitter:description" content="이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" aria-current="location" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기","datePublished":"2025-02-06T14:03:45.340Z","mainEntityOfPage":"https://hiperz.github.io/articles/csharp/77/","dateModified":"2026-12-25T00:00:00.000Z","description":"이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/csharp">C#</a></div><header class="article-header"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:45.340Z">2025년 2월 6일</time><span>17 min read</span><span><b data-post-views="/articles/csharp/77">—</b> reads</span></div><h1 data-site-title data-ko="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기" data-en="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI">[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기</h1><p class="deck" data-site-title data-ko="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI" data-en="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기">[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI</p><div class="article-tags"><span>OpenCVSharp</span><span>Docker</span><span>Image Processing</span><span>DllNotFoundException</span><span>Linux</span><span>OpenCV</span><span>WebAPI</span><span>C#</span><span>.NET</span><span>Dockerfile</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>WebAPI 애플리케이션에서 OpenCVSharp로 이미지 처리를 수행하고 Docker 컨테이너를 빌드한 경우, API를 호출하면 OpenCVSharp 함수 호출 중에 DllNotFoundException 오류가 발생합니다.</p>
+
+<p>이 문제는 컨테이너에 Linux 커널에 맞는 OpenCVSharp 라이브러리 바이너리가 없기 때문에 발생합니다. 이를 해결하려면 OpenCVSharp 코드를 다운로드해 라이브러리를 컴파일하고, 다음 지시문을 Dockerfile에 추가해 /usr/lib/ 디렉터리로 복사해야 합니다:</p>
+
+<pre id="code_1691596797176" class="bash" data-ke-language="bash" data-ke-type="codeblock">
+<code>ENV OPENCV_VERSION=4.8.0
+
+# Install opencv dependencies
+RUN apt-get update && apt-get -y install --no-install-recommends \
+      apt-transport-https \
+      software-properties-common \
+      wget \
+      unzip \
+      ca-certificates \
+      build-essential \
+      cmake \
+      git \
+      libtbb-dev \
+      libatlas-base-dev \
+      libgtk2.0-dev \
+      libavcodec-dev \
+      libavformat-dev \
+      libswscale-dev \
+      libdc1394-dev \
+      libxine2-dev \
+      libv4l-dev \
+      libtheora-dev \
+      libvorbis-dev \
+      libxvidcore-dev \
+      libopencore-amrnb-dev \
+      libopencore-amrwb-dev \
+      x264 \
+      libtesseract-dev \
+      libgdiplus \
+    && apt-get -y clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Setup opencv and opencv-contrib source
+RUN wget -q https://github.com/opencv/opencv/archive/${OPENCV_VERSION}.zip && \
+    unzip -q ${OPENCV_VERSION}.zip && \
+    rm ${OPENCV_VERSION}.zip && \
+    mv opencv-${OPENCV_VERSION} opencv && \
+    wget -q https://github.com/opencv/opencv_contrib/archive/${OPENCV_VERSION}.zip && \
+    unzip -q ${OPENCV_VERSION}.zip && \
+    rm ${OPENCV_VERSION}.zip && \
+    mv opencv_contrib-${OPENCV_VERSION} opencv_contrib
+
+# Build OpenCV
+RUN cd opencv && mkdir build && cd build && \
+    cmake \
+    -D OPENCV_EXTRA_MODULES_PATH=/opencv_contrib/modules \
+    -D CMAKE_BUILD_TYPE=RELEASE \
+    -D BUILD_SHARED_LIBS=OFF \
+    -D ENABLE_CXX11=ON \
+    -D BUILD_EXAMPLES=OFF \
+    -D BUILD_DOCS=OFF \
+    -D BUILD_PERF_TESTS=OFF \
+    -D BUILD_TESTS=OFF \
+    -D BUILD_JAVA=OFF \
+    -D BUILD_opencv_app=OFF \
+    -D BUILD_opencv_barcode=OFF \
+    -D BUILD_opencv_java_bindings_generator=OFF \
+    -D BUILD_opencv_js_bindings_generator=OFF \
+    -D BUILD_opencv_python_bindings_generator=OFF \
+    -D BUILD_opencv_python_tests=OFF \
+    -D BUILD_opencv_ts=OFF \
+    -D BUILD_opencv_js=OFF \
+    -D BUILD_opencv_bioinspired=OFF \
+    -D BUILD_opencv_ccalib=OFF \
+    -D BUILD_opencv_datasets=OFF \
+    -D BUILD_opencv_dnn_objdetect=OFF \
+    -D BUILD_opencv_dpm=OFF \
+    -D BUILD_opencv_fuzzy=OFF \
+    -D BUILD_opencv_gapi=OFF \
+    -D BUILD_opencv_intensity_transform=OFF \
+    -D BUILD_opencv_mcc=OFF \
+    -D BUILD_opencv_objc_bindings_generator=OFF \
+    -D BUILD_opencv_rapid=OFF \
+    -D BUILD_opencv_reg=OFF \
+    -D BUILD_opencv_stereo=OFF \
+    -D BUILD_opencv_structured_light=OFF \
+    -D BUILD_opencv_surface_matching=OFF \
+    -D BUILD_opencv_videostab=OFF \
+    -D BUILD_opencv_wechat_qrcode=ON \
+    -D WITH_GSTREAMER=OFF \
+    -D WITH_ADE=OFF \
+    -D OPENCV_ENABLE_NONFREE=ON \
+    .. && make -j$(nproc) && make install && ldconfig
+
+# Download OpenCvSharp
+RUN git clone https://github.com/shimat/opencvsharp.git && cd opencvsharp
+
+# Install the Extern lib.
+RUN mkdir /opencvsharp/make && cd /opencvsharp/make && \
+    cmake -D CMAKE_INSTALL_PREFIX=/opencvsharp/make /opencvsharp/src && \
+    make -j$(nproc) && make install && \
+    rm -rf /opencv && \
+    rm -rf /opencv_contrib && \
+    cp /opencvsharp/make/OpenCvSharpExtern/libOpenCvSharpExtern.so /usr/lib/</code>
+</pre>
+
+<p>위 명령을 추가하고 Docker 컨테이너를 빌드해 실행하면 OpenCVSharp 함수가 정상적으로 동작합니다.</p>
+
+<p>출처: <a href="https://github.com/khuyen94/OpenCVSharp-dotnet6-docker/blob/main/OpenCVSharp-dotnet6-docker/Dockerfile" target="_blank" rel="noopener">https://github.com/khuyen94/OpenCVSharp-dotnet6-docker/blob/main/OpenCVSharp-dotnet6-docker/Dockerfile</a></p>
+
+<p>또는 Dockerfile을 수정하지 않고 OpenCVSharp 대신 ImageSharp나 SkiaSharp를 사용해 문제를 해결할 수도 있습니다.</p>
+
+<p>ImageSharp는 버전 3.x부터 유료 라이브러리가 되었으므로, 상용 애플리케이션에서는 버전 2.x(Apache 2.0 라이선스)를 사용해야 합니다.</p>
+
+<p>반면 SkiaSharp는 24비트 이미지를 처리할 수 없다는 제한이 있어, 픽셀 데이터를 조작해야 하는 경우 문제가 될 수 있습니다. 또한 WPF 애플리케이션에서 ImageSharp를 사용하면 표시용으로 BitmapSource로 변환할 때 성능(속도) 문제가 발생할 수 있습니다.</p><br>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>When using OpenCVSharp to perform image processing in a WebAPI application and building a Docker container, calling the API results in a DllNotFoundException error during the OpenCVSharp function calls.</p>
+
+<p>This issue occurs because the container does not have the appropriate OpenCVSharp library binaries for the Linux kernel. To resolve this, you need to download the OpenCVSharp code, compile the library, and copy it to the /usr/lib/ directory by adding the following instructions to your Dockerfile:</p>
+
+<pre id="code_1691596797176-en" class="bash" data-ke-language="bash" data-ke-type="codeblock">
+<code>ENV OPENCV_VERSION=4.8.0
+
+# Install opencv dependencies
+RUN apt-get update && apt-get -y install --no-install-recommends \
+      apt-transport-https \
+      software-properties-common \
+      wget \
+      unzip \
+      ca-certificates \
+      build-essential \
+      cmake \
+      git \
+      libtbb-dev \
+      libatlas-base-dev \
+      libgtk2.0-dev \
+      libavcodec-dev \
+      libavformat-dev \
+      libswscale-dev \
+      libdc1394-dev \
+      libxine2-dev \
+      libv4l-dev \
+      libtheora-dev \
+      libvorbis-dev \
+      libxvidcore-dev \
+      libopencore-amrnb-dev \
+      libopencore-amrwb-dev \
+      x264 \
+      libtesseract-dev \
+      libgdiplus \
+    && apt-get -y clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Setup opencv and opencv-contrib source
+RUN wget -q https://github.com/opencv/opencv/archive/${OPENCV_VERSION}.zip && \
+    unzip -q ${OPENCV_VERSION}.zip && \
+    rm ${OPENCV_VERSION}.zip && \
+    mv opencv-${OPENCV_VERSION} opencv && \
+    wget -q https://github.com/opencv/opencv_contrib/archive/${OPENCV_VERSION}.zip && \
+    unzip -q ${OPENCV_VERSION}.zip && \
+    rm ${OPENCV_VERSION}.zip && \
+    mv opencv_contrib-${OPENCV_VERSION} opencv_contrib
+
+# Build OpenCV
+RUN cd opencv && mkdir build && cd build && \
+    cmake \
+    -D OPENCV_EXTRA_MODULES_PATH=/opencv_contrib/modules \
+    -D CMAKE_BUILD_TYPE=RELEASE \
+    -D BUILD_SHARED_LIBS=OFF \
+    -D ENABLE_CXX11=ON \
+    -D BUILD_EXAMPLES=OFF \
+    -D BUILD_DOCS=OFF \
+    -D BUILD_PERF_TESTS=OFF \
+    -D BUILD_TESTS=OFF \
+    -D BUILD_JAVA=OFF \
+    -D BUILD_opencv_app=OFF \
+    -D BUILD_opencv_barcode=OFF \
+    -D BUILD_opencv_java_bindings_generator=OFF \
+    -D BUILD_opencv_js_bindings_generator=OFF \
+    -D BUILD_opencv_python_bindings_generator=OFF \
+    -D BUILD_opencv_python_tests=OFF \
+    -D BUILD_opencv_ts=OFF \
+    -D BUILD_opencv_js=OFF \
+    -D BUILD_opencv_bioinspired=OFF \
+    -D BUILD_opencv_ccalib=OFF \
+    -D BUILD_opencv_datasets=OFF \
+    -D BUILD_opencv_dnn_objdetect=OFF \
+    -D BUILD_opencv_dpm=OFF \
+    -D BUILD_opencv_fuzzy=OFF \
+    -D BUILD_opencv_gapi=OFF \
+    -D BUILD_opencv_intensity_transform=OFF \
+    -D BUILD_opencv_mcc=OFF \
+    -D BUILD_opencv_objc_bindings_generator=OFF \
+    -D BUILD_opencv_rapid=OFF \
+    -D BUILD_opencv_reg=OFF \
+    -D BUILD_opencv_stereo=OFF \
+    -D BUILD_opencv_structured_light=OFF \
+    -D BUILD_opencv_surface_matching=OFF \
+    -D BUILD_opencv_videostab=OFF \
+    -D BUILD_opencv_wechat_qrcode=ON \
+    -D WITH_GSTREAMER=OFF \
+    -D WITH_ADE=OFF \
+    -D OPENCV_ENABLE_NONFREE=ON \
+    .. && make -j$(nproc) && make install && ldconfig
+
+# Download OpenCvSharp
+RUN git clone https://github.com/shimat/opencvsharp.git && cd opencvsharp
+
+# Install the Extern lib.
+RUN mkdir /opencvsharp/make && cd /opencvsharp/make && \
+    cmake -D CMAKE_INSTALL_PREFIX=/opencvsharp/make /opencvsharp/src && \
+    make -j$(nproc) && make install && \
+    rm -rf /opencv && \
+    rm -rf /opencv_contrib && \
+    cp /opencvsharp/make/OpenCvSharpExtern/libOpenCvSharpExtern.so /usr/lib/</code>
+</pre>
+
+<p>Once you add the commands above and build and run the Docker container, the OpenCVSharp functions should work correctly.</p>
+
+<p>Source: <a href="https://github.com/khuyen94/OpenCVSharp-dotnet6-docker/blob/main/OpenCVSharp-dotnet6-docker/Dockerfile" target="_blank" rel="noopener">https://github.com/khuyen94/OpenCVSharp-dotnet6-docker/blob/main/OpenCVSharp-dotnet6-docker/Dockerfile</a></p>
+
+<p>Alternatively, you can resolve the issue without modifying the Dockerfile by using ImageSharp or SkiaSharp instead of OpenCVSharp.</p>
+
+<p>ImageSharp has become a paid library starting from version 3.x, so for commercial applications, you will need to use version 2.x (Apache 2.0 license).</p>
+
+<p>SkiaSharp, however, has a limitation where it cannot process 24-bit images, which could be an issue if you need to manipulate pixel data. Additionally, when using ImageSharp in WPF applications, you may encounter performance (speed) issues when converting to BitmapSource for display purposes.</p><br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[asp.net] asp.net core에서 angular 웹 앱의 404 오류 처리하기 [asp.net] handling 404 errors in angular web apps with asp.net core asp.net core webapi angular routing 404 not found redirect 라우팅 새로고침 404 미들웨어 c#"><a class="card-link" href="/articles/csharp/37"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:06.253Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/37">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기" data-en="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core">[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기</h2><p>ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net 6에서 asp.net core windows 서비스 시작 오류 해결하기 [asp.net] fixing asp.net core windows service startup error in .net 6 .net 6 asp.net core windows service event log viewer configuration contentrootpath 윈도우 서비스 이벤트 로그 시작 오류 c#"><a class="card-link" href="/articles/csharp/36"><div class="card-image"><img src="/assets/images/articles/csharp/36/b42tZU_btrYJZBwWo4_bCjDsa0FDAVubsh3KEMyV1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:01:42.999Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/36">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기" data-en="[ASP.Net] Fixing ASP.NET Core Windows Service Startup Error in .NET 6">[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기</h2><p>.NET 6 ASP.NET Core 앱을 Windows 서비스로 등록했을 때 시작 오류가 발생하면 이벤트 로그 뷰어로 원인을 확인하고 ContentRootPath를 지정해 해결하는 방법입니다. English version included: fix the ASP</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net swagger에 jwt 인증 추가하기 [asp.net] adding jwt authentication to swagger in .net swagger jwt authentication .net api security bearer token swagger jwt 인증 jwt 인증 추가 api 보안 c#"><a class="card-link" href="/articles/csharp/28"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:00:44.217Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/28">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.NET] .NET Swagger에 JWT 인증 추가하기" data-en="[ASP.Net] Adding JWT Authentication to Swagger in .NET">[ASP.NET] .NET Swagger에 JWT 인증 추가하기</h2><p>.NET Swagger에 JWT Bearer 인증을 추가해 AddSwaggerGen의 보안 정의와 보안 요구 사항으로 Authorization 헤더를 입력할 수 있게 설정하는 방법을 정리했습니다. English version included: adding JW</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

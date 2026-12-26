@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정"><link rel="canonical" href="https://hiperz.github.io/articles/windows/94/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정"><meta property="og:description" content="Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정"><meta property="og:url" content="https://hiperz.github.io/articles/windows/94/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/windows/94/cover.webp"><meta property="og:image:alt" content="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정"><meta property="article:published_time" content="2026-12-26T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-26T00:00:00.000Z"><meta property="article:tag" content="windows ftp server"><meta property="article:tag" content="425 cannot open data connection"><meta property="article:tag" content="ftp passive mode"><meta property="article:tag" content="IIS FTP firewall support"><meta property="article:tag" content="FTPS"><meta property="article:tag" content="FTP 서버"><meta property="article:tag" content="수동 모드"><meta property="article:tag" content="425 오류"><meta property="article:tag" content="방화벽 포트"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정"><meta name="twitter:description" content="Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/windows/94/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" aria-current="location" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정","datePublished":"2026-12-26T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/windows/94/","dateModified":"2026-12-26T00:00:00.000Z","description":"Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정","image":"https://hiperz.github.io/assets/images/articles/windows/94/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/windows">Windows</a></div><header class="article-header"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-26T00:00:00.000Z">2026년 12월 26일</time><span>21 min read</span><span><b data-post-views="/articles/windows/94">—</b> reads</span></div><h1 data-site-title data-ko="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정" data-en="Windows FTP Server Login Works but Directory Listing Fails: Fix 425 and Passive Mode Ports">Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정</h1><p class="deck" data-site-title data-ko="Windows FTP Server Login Works but Directory Listing Fails: Fix 425 and Passive Mode Ports" data-en="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정">Windows FTP Server Login Works but Directory Listing Fails: Fix 425 and Passive Mode Ports</p><div class="article-tags"><span>windows ftp server</span><span>425 cannot open data connection</span><span>ftp passive mode</span><span>IIS FTP firewall support</span><span>FTPS</span><span>FTP 서버</span><span>수동 모드</span><span>425 오류</span><span>방화벽 포트</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>Windows에서 IIS FTP 서버를 만들었는데 로그인은 성공하고 폴더 목록만 안 뜨거나, <code>425 Cannot open data connection</code> 오류가 나거나, FileZilla에서 "디렉터리 목록을 가져오지 못했습니다"에서 멈추는 경우가 있습니다. 비밀번호 문제가 아닙니다. FTP는 로그인과 명령을 주고받는 <strong>제어 채널</strong>과, 목록·파일을 실제로 옮기는 <strong>데이터 채널</strong>이 따로 열리기 때문입니다. 21번 포트만 열어 두면 로그인은 되지만 데이터 채널이 방화벽이나 라우터에서 막힙니다.</p>
+<p><img src="/assets/images/articles/windows/94/cover.webp" alt="Windows PC의 FTP 서버에서 폴더가 방화벽의 열린 포트를 지나 외부 노트북으로 전송되는 삽화"></p>
+<p><em>이 글을 위해 생성한 표지 삽화입니다. 실제 화면 캡처는 아닙니다.</em></p>
+<p>FTP 서버 자체를 처음 설치하는 단계는 이전 글 <a href="/articles/windows/18">[Windows 10] FTP 서버 설치 및 설정 방법</a>을 먼저 보세요. 이 글은 설치 이후 외부 접속에서 가장 자주 막히는 수동(passive) 모드 포트 설정을 다룹니다. Windows 11과 Windows Server의 IIS FTP 모두 같은 원리입니다.</p>
+
+<h2>왜 로그인만 되고 목록이 안 뜰까?</h2>
+<p>수동 모드에서는 클라이언트가 <code>PASV</code> 명령을 보내고, 서버가 데이터 채널용 포트를 하나 골라 <code>227 Entering Passive Mode</code> 응답으로 IP 주소와 포트 번호를 알려 줍니다. 클라이언트는 그 주소와 포트로 두 번째 연결을 엽니다. 그래서 다음 세 곳이 서로 같은 포트 범위를 알고 있어야 합니다.</p>
+<ul>
+<li><strong>IIS</strong>가 실제로 고르는 데이터 채널 포트 범위</li>
+<li><strong>Windows 방화벽</strong>이 인바운드로 허용하는 포트 범위</li>
+<li>외부 접속이라면 <strong>라우터의 포트 포워딩</strong> 범위</li>
+</ul>
+<p>셋 중 하나라도 다르면 로그인은 되는데 목록 조회와 전송만 실패하는, 가장 헷갈리는 형태가 됩니다. Microsoft 문서에 따르면 IIS의 데이터 채널 포트 범위는 1025~65535 사이에서 지정할 수 있습니다.</p>
+<p><img src="/assets/images/articles/windows/94/passive-ftp-flow.svg" alt="수동 FTP 흐름도: 21번 제어 채널로 로그인하고, 227 응답으로 공인 IP와 수동 포트를 받은 뒤, 50000-50100 데이터 채널로 목록과 파일을 전송"></p>
+<p><em>수동 FTP의 두 연결. 제어 채널(21번)과 데이터 채널(예: 50000-50100)을 모두 열어야 합니다.</em></p>
+
+<h2>1단계: IIS에서 데이터 채널 포트 범위 고정하기</h2>
+<ol>
+<li><strong>IIS 관리자</strong>를 열고 왼쪽 트리에서 사이트가 아니라 <strong>서버 이름</strong>을 선택합니다. 이 설정은 서버 전체에 적용되며, 사이트 안에 들어가서 찾으면 보이지 않습니다.</li>
+<li><strong>FTP 방화벽 지원(FTP Firewall Support)</strong>을 엽니다.</li>
+<li><strong>데이터 채널 포트 범위</strong>에 예를 들어 <code>50000-50100</code>을 입력합니다. 동시 전송·목록 조회 하나당 포트가 하나씩 쓰이므로, 소규모 서버라면 50~100개면 충분합니다.</li>
+<li>서버가 라우터(NAT) 뒤에 있고 외부에서 접속한다면 <strong>방화벽의 외부 IP 주소</strong>에 라우터의 공인 IP를 입력합니다. 이 값이 비어 있으면 서버가 <code>192.168.x.x</code> 같은 내부 IP를 <code>227</code> 응답에 넣어 보내고, 외부 클라이언트는 그 주소로 접속할 수 없습니다.</li>
+<li><strong>적용</strong>을 누른 뒤 FTP 서비스를 다시 시작합니다.</li>
+</ol>
+<pre><code class="language-bat">net stop ftpsvc
+net start ftpsvc</code></pre>
+
+<h2>2단계: Windows 방화벽에 같은 범위 열기</h2>
+<p>관리자 권한 명령 프롬프트에서 제어 채널 21번과 1단계에서 정한 데이터 범위를 인바운드로 허용합니다. 범위는 IIS에 입력한 값과 글자 그대로 같아야 합니다.</p>
+<pre><code class="language-bat">netsh advfirewall firewall add rule name="FTP Control" dir=in action=allow protocol=TCP localport=21
+netsh advfirewall firewall add rule name="FTP Passive Data" dir=in action=allow protocol=TCP localport=50000-50100</code></pre>
+<p>기존에 FTP 프로그램 자체를 허용하는 규칙이 있어도, 범위를 명시한 규칙을 따로 두면 나중에 원인을 찾기 쉽습니다. 규칙을 만든 뒤에는 같은 내부망의 다른 PC에서 먼저 접속해 목록이 뜨는지 확인하세요.</p>
+
+<h2>3단계: 라우터 포트 포워딩 (외부 접속일 때만)</h2>
+<p>인터넷에서 접속해야 한다면 라우터에서 <strong>TCP 21</strong>과 <strong>TCP 50000-50100</strong>을 FTP 서버 PC의 고정 내부 IP로 포워딩합니다. 21번만 포워딩하면 정확히 "로그인은 되는데 목록이 안 뜨는" 상태가 재현됩니다. 서버 PC의 내부 IP가 DHCP로 바뀌지 않도록 고정 IP나 DHCP 예약을 걸어 두세요.</p>
+<p>주의할 점이 하나 있습니다. 인터넷 회선이 CGNAT(통신사 공유 NAT) 뒤에 있으면 라우터의 WAN 주소 자체가 사설 IP라서 포트 포워딩이 동작하지 않습니다. 이 경우 설정을 아무리 고쳐도 해결되지 않으며, 통신사에 공인 IP를 요청하거나 VPN 같은 다른 경로가 필요합니다.</p>
+
+<h2>보안: 평문 FTP 대신 FTPS를 쓰세요</h2>
+<p>기본 FTP는 사용자 이름과 비밀번호를 암호화 없이 전송합니다. Microsoft도 기본 인증은 SSL과 함께 쓰라고 안내합니다. IIS FTP 사이트 바인딩에서 인증서를 선택하고 <strong>SSL 필요(Require SSL)</strong>를 켜면 명시적 FTPS가 되며, 클라이언트는 21번 포트로 접속한 뒤 TLS를 협상합니다. 990번 포트는 오래된 암시적(implicit) FTPS 방식입니다.</p>
+<p>FTPS를 켜면 방화벽이 제어 채널 내용을 읽어 데이터 포트를 자동으로 열어 주는 방식에 기대할 수 없으므로, 위 1~3단계처럼 고정 포트 범위를 명시적으로 여는 설정이 더 중요해집니다. 평문 FTP에서는 되던 접속이 FTPS에서만 목록 조회에 실패한다면, 십중팔구 이 고정 범위가 빠져 있는 것입니다. 또한 익명 인증은 꼭 필요한 공개 다운로드가 아니라면 끄고, 전용 계정에 필요한 폴더 권한만 주세요.</p>
+
+<h2>증상별 체크리스트</h2>
+<table>
+<thead><tr><th>증상</th><th>먼저 확인할 것</th></tr></thead>
+<tbody>
+<tr><td>로그인 후 <code>425</code> 오류, 목록 실패</td><td>IIS 데이터 범위, Windows 방화벽 범위, 라우터 포워딩 범위가 모두 같은지</td></tr>
+<tr><td>내부망에서는 되는데 외부에서만 실패</td><td><code>227</code> 응답에 내부 IP가 들어 있지 않은지, FTP 방화벽 지원의 외부 IP 설정</td></tr>
+<tr><td><code>530 User cannot log in</code></td><td>포트 문제가 아니라 계정·비밀번호, FTP 인증과 권한 부여 규칙, 폴더 NTFS 권한</td></tr>
+<tr><td>평문 FTP는 되는데 FTPS만 실패</td><td>고정 데이터 포트 범위를 명시적으로 열었는지, 인증서와 클라이언트의 명시적 FTPS 설정</td></tr>
+<tr><td>목록은 뜨는데 큰 파일 전송이 중간에 끊김</td><td>동시 전송 수에 비해 포트 범위가 좁지 않은지, 클라이언트 시간 초과 설정</td></tr>
+</tbody>
+</table>
+
+<h2>FAQ</h2>
+<h3>포트 범위는 몇 개로 잡아야 하나요?</h3>
+<p>동시에 열리는 데이터 연결 수만큼 필요합니다. 목록 조회와 파일 전송이 각각 포트를 하나씩 쓰므로, 개인·소규모 용도라면 50~100개 범위가 무난합니다. 범위를 넓게 여는 것보다 세 곳에 같은 범위를 정확히 적는 것이 중요합니다.</p>
+<h3>능동(active) 모드로 바꾸면 안 되나요?</h3>
+<p>능동 모드는 서버가 클라이언트 쪽 포트로 접속해 들어오는 방식이라, 클라이언트가 NAT·방화벽 뒤에 있으면 대개 막힙니다. 일반적인 환경에서는 수동 모드가 표준적인 선택입니다.</p>
+<h3>테스트는 어떻게 해야 하나요?</h3>
+<p>내부망 테스트만으로는 라우터 포워딩과 외부 IP 설정을 검증할 수 없습니다. 휴대폰 테더링처럼 외부 네트워크에서 접속해, 클라이언트 로그의 <code>227</code> 응답에 공인 IP와 설정한 범위 안의 포트가 찍히는지 확인하세요.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.ftpServer/firewallSupport">Microsoft Learn: FTP Firewall Support &lt;firewallSupport&gt;</a> (2026-12-26 확인)</li>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/site/ftpserver/security/ssl">Microsoft Learn: FTP over SSL &lt;ssl&gt;</a> (2026-12-26 확인)</li>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/site/ftpserver/security/authentication/basicauthentication">Microsoft Learn: FTP Basic Authentication</a> (2026-12-26 확인)</li>
+</ul>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>You set up an IIS FTP server on Windows, login succeeds, but the directory listing never appears — or you get <code>425 Cannot open data connection</code>, or FileZilla stops at "Failed to retrieve directory listing." This is not a password problem. FTP uses a <strong>control channel</strong> for login and commands and a separate <strong>data channel</strong> for listings and files. Opening only port 21 lets you log in while the data channel is blocked by the firewall or router.</p>
+<p><img src="/assets/images/articles/windows/94/cover.webp" alt="Illustration of folders traveling from a Windows FTP server through an open firewall port to an external laptop"></p>
+<p><em>Cover illustration generated for this article. It is not a real screenshot.</em></p>
+<p>If you have not installed the FTP server yet, start with the earlier guide <a href="/articles/windows/18">How to Install and Set Up an FTP Server on Windows</a>. This article covers the passive mode port settings that most often break external access after installation. The same principle applies to IIS FTP on Windows 11 and Windows Server.</p>
+
+<h2>Why does login work but the listing fail?</h2>
+<p>In passive mode the client sends <code>PASV</code>, and the server picks a port for the data channel and replies with <code>227 Entering Passive Mode</code>, including an IP address and port number. The client then opens a second connection to that address and port. Three places must therefore agree on the same port range:</p>
+<ul>
+<li>The data channel port range <strong>IIS</strong> actually picks from</li>
+<li>The range <strong>Windows Firewall</strong> allows inbound</li>
+<li>For external access, the <strong>router's port forwarding</strong> range</li>
+</ul>
+<p>If any one of them differs, you get the most confusing failure in FTP: login works, listings and transfers do not. According to Microsoft's documentation, the IIS data channel port range can be set between 1025 and 65535.</p>
+<p><img src="/assets/images/articles/windows/94/passive-ftp-flow.svg" alt="Passive FTP flow: log in on control channel port 21, receive the public IP and passive port in the 227 reply, then transfer listings and files on data channel ports 50000-50100"></p>
+<p><em>The two connections in passive FTP. Both the control channel (21) and the data channel (for example 50000-50100) must be open.</em></p>
+
+<h2>Step 1: Fix the data channel port range in IIS</h2>
+<ol>
+<li>Open <strong>IIS Manager</strong> and select the <strong>server name</strong> at the top of the tree, not the site. This setting is server-wide, and looking for it inside the site is a classic dead end.</li>
+<li>Open <strong>FTP Firewall Support</strong>.</li>
+<li>In <strong>Data Channel Port Range</strong>, enter for example <code>50000-50100</code>. Each simultaneous listing or transfer uses one port, so 50–100 ports are plenty for a small server.</li>
+<li>If the server sits behind a NAT router and clients connect from outside, enter the router's public IP in <strong>External IP Address of Firewall</strong>. If this is empty, the server puts a private address such as <code>192.168.x.x</code> in its <code>227</code> reply, and external clients cannot reach it.</li>
+<li>Click <strong>Apply</strong>, then restart the FTP service.</li>
+</ol>
+<pre><code class="language-bat">net stop ftpsvc
+net start ftpsvc</code></pre>
+
+<h2>Step 2: Open the same range in Windows Firewall</h2>
+<p>From an elevated command prompt, allow the control channel (21) and the data range from step 1 inbound. The range must match the IIS value exactly.</p>
+<pre><code class="language-bat">netsh advfirewall firewall add rule name="FTP Control" dir=in action=allow protocol=TCP localport=21
+netsh advfirewall firewall add rule name="FTP Passive Data" dir=in action=allow protocol=TCP localport=50000-50100</code></pre>
+<p>Even if a program-based FTP rule already exists, an explicit range rule makes later troubleshooting much easier. After adding the rules, first test from another PC on the same LAN and confirm the listing appears.</p>
+
+<h2>Step 3: Router port forwarding (external access only)</h2>
+<p>For internet access, forward <strong>TCP 21</strong> and <strong>TCP 50000-50100</strong> on the router to the FTP server PC's fixed LAN IP. Forwarding only port 21 reproduces exactly the "login works, listing fails" state. Give the server PC a static IP or a DHCP reservation so its LAN address does not change.</p>
+<p>One caveat: if your connection is behind carrier-grade NAT (CGNAT), the router's WAN address is itself a private address and no port forwarding will work. No setting can fix an address you do not own — you would need a public IP from your ISP or a different route such as a VPN.</p>
+
+<h2>Security: use FTPS instead of plain FTP</h2>
+<p>Plain FTP sends the user name and password unencrypted, and Microsoft recommends using Basic authentication together with SSL. Selecting a certificate in the IIS FTP site binding and enabling <strong>Require SSL</strong> gives you explicit FTPS: clients connect on port 21 and then negotiate TLS. Port 990 is the older implicit FTPS form.</p>
+<p>With FTPS, a firewall cannot inspect the encrypted control channel to open data ports dynamically, so the explicit fixed range from steps 1–3 matters even more. If plain FTP works but FTPS fails at the listing, the missing fixed range is the usual cause. Also disable anonymous authentication unless you truly need public downloads, and give a dedicated account only the folder permissions it needs.</p>
+
+<h2>Symptom checklist</h2>
+<table>
+<thead><tr><th>Symptom</th><th>Check first</th></tr></thead>
+<tbody>
+<tr><td><code>425</code> error and failed listing after login</td><td>Whether the IIS data range, Windows Firewall range, and router forwarding range all match</td></tr>
+<tr><td>Works on the LAN, fails from outside</td><td>Whether the <code>227</code> reply contains a private IP; the External IP setting in FTP Firewall Support</td></tr>
+<tr><td><code>530 User cannot log in</code></td><td>Not ports — the account and password, FTP authentication and authorization rules, and NTFS folder permissions</td></tr>
+<tr><td>Plain FTP works, FTPS fails</td><td>Whether the fixed data range is explicitly open; the certificate and the client's explicit FTPS setting</td></tr>
+<tr><td>Listing works, large transfers drop midway</td><td>Whether the range is too small for your concurrent transfers, and client timeout settings</td></tr>
+</tbody>
+</table>
+
+<h2>FAQ</h2>
+<h3>How many ports should the range contain?</h3>
+<p>One per simultaneous data connection; each listing and transfer uses one. For personal or small-team use, 50–100 ports are reasonable. Writing the same range accurately in all three places matters more than making it wide.</p>
+<h3>Can I just switch to active mode?</h3>
+<p>In active mode the server connects back to a port on the client, which is usually blocked when the client is behind NAT or a firewall. Passive mode is the standard choice in typical environments.</p>
+<h3>How should I test?</h3>
+<p>A LAN test cannot verify router forwarding or the external IP setting. Connect from an outside network, such as phone tethering, and check that the client's log shows your public IP and a port inside your configured range in the <code>227</code> reply.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.ftpServer/firewallSupport">Microsoft Learn: FTP Firewall Support &lt;firewallSupport&gt;</a> (checked 2026-12-26)</li>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/site/ftpserver/security/ssl">Microsoft Learn: FTP over SSL &lt;ssl&gt;</a> (checked 2026-12-26)</li>
+<li><a href="https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/site/ftpserver/security/authentication/basicauthentication">Microsoft Learn: FTP Basic Authentication</a> (checked 2026-12-26)</li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gethelpcmd officescrubscenario: 명령줄로 microsoft 365 제거하기 gethelpcmd officescrubscenario: uninstall microsoft 365 from the command line gethelpcmd officescrubscenario uninstall microsoft 365 office removal tool sara command line microsoft 365 제거 오피스 제거 명령줄 windows"><a class="card-link" href="/articles/windows/93"><div class="card-image"><img src="/assets/images/articles/windows/93/cover.svg" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-25T07:47:00.000Z">2026년 12월 25일</time><span class="read-count"><span data-post-views="/articles/windows/93">—</span> reads</span></div><h2 data-site-title data-ko="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기" data-en="GetHelpCmd OfficeScrubScenario: Uninstall Microsoft 365 from the Command Line">GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기</h2><p>SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[windows 10] ftp 서버 설치 및 설정 방법 [windows 10] how to install and set up ftp server iis management console ftp service ftp site firewall configuration ftp user account ftp folder permissions ftp connection test ftp 서버 iis 방화벽 설정 ftp 계정 windows 10 ftp windows"><a class="card-link" href="/articles/windows/18"><div class="card-image"><img src="/assets/images/articles/windows/18/xQs9N_btrWv64Scf4_GhVklb64oThHxQBXgatoe0_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2025-02-04T12:27:35.491Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/windows/18">—</span> reads</span></div><h2 data-site-title data-ko="[Windows 10] FTP 서버 설치 및 설정 방법" data-en="[Windows 10] How to Install and Set Up FTP Server">[Windows 10] FTP 서버 설치 및 설정 방법</h2><p>Windows 10에서 IIS FTP 서버를 설치하고 FTP 사이트, 방화벽, 사용자 계정과 폴더 권한을 설정해 연결을 테스트하는 방법입니다. English version included: how to install and set up an FTP server</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법 [excel] how to solve if certain rows are not visible in an excel file unhide rows excel tips row height adjustment automatic filters excel troubleshooting 엑셀 행 숨기기 취소 행 높이 자동 필터 excel 행 보이지 않음 windows"><a class="card-link" href="/articles/windows/33"><div class="card-image"><img src="/assets/images/articles/windows/33/bHpNQE_btrYpnKgLx0_JuNfJaIrSoNZVwojpicShK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2025-02-04T12:27:35.491Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/windows/33">—</span> reads</span></div><h2 data-site-title data-ko="[Excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법" data-en="[Excel] How to solve if certain rows are not visible in an excel file">[Excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법</h2><p>Excel에서 특정 행이 보이지 않을 때 숨기기 취소, 행 높이 조정, 자동 필터 해제로 해결하는 방법입니다. English version included: how to unhide rows in Excel, fix row height and clear fil</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

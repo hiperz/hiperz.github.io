@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="복잡한 표면 텍스처 속에 숨어 있는 작은 덴트와 버블을 검출하려면 왜 광학 설계가 먼저이며, 지도 학습과 Anomalib 이상 탐지를 어떻게 결합할 수 있는지 살펴본다. English version included: industrial surface defec"><link rel="canonical" href="https://hiperz.github.io/articles/machine-vision/1/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계"><meta property="og:description" content="복잡한 표면 텍스처 속에 숨어 있는 작은 덴트와 버블을 검출하려면 왜 광학 설계가 먼저이며, 지도 학습과 Anomalib 이상 탐지를 어떻게 결합할 수 있는지 살펴본다. English version included: industrial surface defec"><meta property="og:url" content="https://hiperz.github.io/articles/machine-vision/1/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/machine-vision/1/anomalib-inspection-cell.webp"><meta property="og:image:alt" content="산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계"><meta property="article:published_time" content="2026-12-23T09:05:12.737Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="머신비전"><meta property="article:tag" content="표면 결함 검출"><meta property="article:tag" content="Anomalib"><meta property="article:tag" content="Anomaly Detection"><meta property="article:tag" content="산업용 AI"><meta property="article:tag" content="광학계"><meta property="article:tag" content="덴트"><meta property="article:tag" content="버블"><meta property="article:tag" content="machine vision"><meta property="article:tag" content="surface defect detection"><meta property="article:tag" content="optics"><meta property="article:tag" content="dent"><meta property="article:tag" content="bubble"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계"><meta name="twitter:description" content="복잡한 표면 텍스처 속에 숨어 있는 작은 덴트와 버블을 검출하려면 왜 광학 설계가 먼저이며, 지도 학습과 Anomalib 이상 탐지를 어떻게 결합할 수 있는지 살펴본다. English version included: industrial surface defec"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/machine-vision/1/anomalib-inspection-cell.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" aria-current="location" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계","datePublished":"2026-12-23T09:05:12.737Z","mainEntityOfPage":"https://hiperz.github.io/articles/machine-vision/1/","dateModified":"2026-12-25T00:00:00.000Z","description":"복잡한 표면 텍스처 속에 숨어 있는 작은 덴트와 버블을 검출하려면 왜 광학 설계가 먼저이며, 지도 학습과 Anomalib 이상 탐지를 어떻게 결합할 수 있는지 살펴본다. English version included: industrial surface defec","image":"https://hiperz.github.io/assets/images/articles/machine-vision/1/anomalib-inspection-cell.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/machine-vision">머신비전·AI</a></div><header class="article-header"><div class="meta"><span class="tag">머신비전·AI</span><time datetime="2026-12-23T09:05:12.737Z">2026년 12월 23일</time><span>35 min read</span><span><b data-post-views="/articles/machine-vision/1">—</b> reads</span></div><h1 data-site-title data-ko="산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계" data-en="Industrial Surface Defect Detection: Tiny Dents, Blisters, Anomalib and Optics">산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계</h1><p class="deck" data-site-title data-ko="Industrial Surface Defect Detection: Tiny Dents, Blisters, Anomalib and Optics" data-en="산업용 표면 결함 검출: 작은 덴트와 버블, Anomalib 그리고 광학계">Industrial Surface Defect Detection: Tiny Dents, Blisters, Anomalib and Optics</p><div class="article-tags"><span>머신비전</span><span>표면 결함 검출</span><span>Anomalib</span><span>Anomaly Detection</span><span>산업용 AI</span><span>광학계</span><span>덴트</span><span>버블</span><span>machine vision</span><span>surface defect detection</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>산업용 머신비전으로 표면 결함을 검사할 때 가장 까다로운 결함은 의외로 눈에 띄는 큰 스크래치가 아니라, <strong>복잡한 텍스처 속에서 작은 점처럼 나타나는 덴트(Dent)와 버블(Bubble)</strong>이다. 찍혀서 살짝 오목해진 부분이나 코팅층이 들뜬 작은 돌출부가 정상 표면의 무늬와 별반 다르게 보이지 않는 경우가 많다.</p>
+<p>요즘은 AI 모델의 성능이 워낙 좋아졌기 때문에 새로운 딥러닝 모델만 적용하면 해결될 것이라고 생각하기 쉽다. 하지만 산업용 검사에서는 조금 다르게 접근할 필요가 있다고 본다. 제조 공정의 변동으로 결함의 형태가 지속적으로 달라지고, 무엇보다 이미지에 결함의 특징이 충분히 담겨 있지 않으면 아무리 좋은 모델도 한계가 있기 때문이다.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-inspection-cell.webp" alt="산업용 카메라와 바 조명으로 롤러 위 금속 표면을 촬영하는 검사 장비의 실사풍 예시"></p>
+<p><em>이 글의 삽화는 설명을 위해 AI로 생성한 것이며, 실제 제조 설비나 측정 데이터가 아니다.</em></p>
+<h2>왜 작은 덴트와 버블이 어려울까?</h2>
+<p>덴트와 버블은 단순한 색상 변화가 아니라 표면 형상의 변형이다. 그런데 일반적인 2D 이미지에 담기는 것은 높이 자체가 아니라 조명, 표면 반사 특성, 카메라의 관계에 의해 나타나는 밝기 변화다. 정상 표면에도 요철이나 무늬가 있다면, 결함이 만들어 내는 명암 패턴이 원래의 텍스처에 묻혀 버린다.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-micro-defects.webp" alt="미세한 정상 요철이 있는 회색 코팅 표면에 작은 오목한 덴트와 볼록한 버블이 섞인 모습을 표현한 개념 이미지"></p>
+<p><em>정상 텍스처와 작은 형상 결함의 구분이 어려운 상황을 묘사한 AI 생성 예시.</em></p>
+<p>예를 들어 폭 100mm를 1,920픽셀로 촬영한다면 물체 공간에서 한 픽셀은 약 52µm에 해당한다. 지름 0.1mm인 결함은 원본 영상에서도 약 1.9픽셀에 불과하다. 이 영상을 모델 입력에 맞춰 가로 256픽셀로 줄이면 결함 지름의 명목상 크기는 약 0.26픽셀이 된다. 렌즈의 해상력, 모션 블러, 노이즈까지 고려하면 검출은 더욱 어렵다.</p>
+<p>이 수치는 이해를 위한 예시다. 실제 최소 검출 크기는 결함의 대비, 광학 해상도, 반사 특성과 검사 조건으로 검증해야 한다. 단순히 카메라의 픽셀 수만 높인다고 해결되는 것은 아니다.</p>
+<h2>지도 학습만으로는 왜 한계가 있는가?</h2>
+<p>Object Detection이나 Segmentation은 학습된 결함 유형을 찾고 분류하는 데 매우 효과적이다. 불량 이미지를 충분히 확보할 수 있고 결함의 정의가 명확하다면 지도 학습(Supervised Learning)은 여전히 좋은 선택이다.</p>
+<p>문제는 양산 공정이다. 재료의 Lot, 표면 가공 상태, 코팅 조건, 설비의 미세한 변화에 따라 정상 텍스처 자체가 달라지기도 하고, 기존에 보지 못한 모양의 불량이 계속 발생한다. 발생 빈도가 낮은 불량의 경우 학습에 필요한 이미지와 마스크를 충분히 확보하기도 어렵다.</p>
+<p>이미 알고 있는 불량만을 반복해 학습시키는 방식으로는 결국 새로운 유형의 결함이 등장할 때마다 데이터를 확보하고 라벨링을 수행해야 한다. 여기서 비지도 이상 탐지(Unsupervised Anomaly Detection)가 유용해진다.</p>
+<p>정상 제품을 기준으로 정상적인 패턴을 학습하거나 모델링하고, 그 분포에서 벗어난 영역을 이상 후보로 검출하는 방식이다. 모든 결함 유형을 사전에 정의할 필요가 없다는 것이 큰 장점이다. 반면 처음 보는 정상 텍스처도 이상으로 인식할 수 있고, 정상 데이터에 숨어든 불량은 정상으로 학습될 수 있다. 이상 점수가 높다고 해서 그것이 곧 특정 결함 유형이라는 뜻도 아니다.</p>
+<p>따라서 개인적으로는 지도 학습이든 비지도 학습이든 하나의 방식으로 모든 문제를 해결하려 하기보다는 두 방식의 장점을 결합한 <strong>하이브리드 검사 구조</strong>가 더 현실적인 방향이라고 생각한다.</p>
+<h2>Anomalib: 이상 탐지 모델을 비교하기 좋은 라이브러리</h2>
+<p>이런 접근을 실제로 검토할 때 유용한 오픈소스 라이브러리 중 하나가 <a href="https://github.com/open-edge-platform/anomalib">Anomalib</a>다.</p>
+<p>Anomalib는 이미지 단위의 이상 점수와 이상 위치를 표현하는 맵(Anomaly Map)을 얻을 수 있는 여러 이상 탐지 모델을 공통된 학습·평가 환경에서 실험하도록 도와준다. 모델마다 동작 방식이 다르므로 같은 검사 이미지로 여러 방식을 비교할 수 있다는 점이 특히 유용하다.</p>
+<table>
+<thead>
+<tr><th>모델</th><th>접근 방식</th><th>검토할 포인트</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/patchcore.html">PatchCore</a></td><td>정상 이미지의 국소 패치 특징을 메모리 뱅크에 저장하고 유사도를 비교</td><td>시작점으로 적합. 정상 텍스처의 다양성, 메모리 사용량, 탐색 비용 확인</td></tr>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/efficient_ad.html">EfficientAD</a></td><td>정상 데이터에서 교사·학생 특징의 차이와 전역 정보를 활용</td><td>양산 검사에서 요구되는 처리 속도와 검출 성능의 균형 비교</td></tr>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/fastflow.html">FastFlow</a></td><td>정규화 흐름(Normalizing Flow)으로 정상 특징 분포를 모델링</td><td>복잡한 정상 텍스처의 분포 학습 및 이상 영역 검출 비교</td></tr>
+</tbody>
+</table>
+<p>Anomalib는 학습과 평가뿐 아니라 <a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/engine/">PyTorch, ONNX, OpenVINO 내보내기</a>를 지원한다. 단, 모델마다 지원 조건이 다를 수 있고 최적화 후에도 실제 생산 조건에서 다시 검증해야 한다.</p>
+<p>중요한 것은 벤치마크 순위 자체가 아니다. <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2">MVTec AD 2</a>는 정상 데이터의 높은 변화, 매우 작은 결함, 조명 조건 변화 등 기존 벤치마크보다 까다로운 검사 상황을 다룬다. 공개 데이터셋에서 좋은 성능을 보인 모델이라도 실제 검사 라인의 정상 변동성과 결함의 최소 크기에서는 다른 결과를 낼 수 있다.</p>
+<h2>현장에서는 이렇게 하이브리드로 구성해 볼 수 있다</h2>
+<ol>
+<li><strong>광학 및 전처리:</strong> 결함이 잘 드러나는 영상 채널을 확보하고 노이즈, 조명 편차와 위치 변동을 관리한다.</li>
+<li><strong>이상 탐지:</strong> 정상 영상으로 학습한 Anomalib 모델에서 이상 영역 후보를 얻는다. 고해상도 원본을 무작정 축소하지 않고 필요하면 중첩 타일(Tile) 단위로 검사한다.</li>
+<li><strong>지도 기반 검출·분류:</strong> 이미 알려진 결함은 Detection 또는 Segmentation 모델로 분류하고 위치와 형태를 확인한다.</li>
+<li><strong>최종 판정:</strong> 결함 후보의 위치, 크기, 형상, 제품별 품질 기준을 결합한다. 이상 탐지는 됐으나 기존 모델로 분류되지 않는 후보는 미지 유형(Unknown)으로 남겨 검토하도록 한다.</li>
+<li><strong>피드백:</strong> 미검·과검 사례를 실제 제품과 함께 검증하고 새로운 결함 유형 및 정상 변동 데이터를 축적한다. 정상 여부가 확인되기 전에는 자동으로 정상 학습 데이터에 편입하지 않는다.</li>
+</ol>
+<p>두 모델을 단순히 AND 조건으로 결합하면 이상 탐지가 발견한 새로운 불량을 놓칠 수 있고, 무조건 OR로 판정하면 과검률이 급증할 수 있다. 제품별 품질 기준과 검증 데이터를 바탕으로 경고, 재검, 불량 판정을 구분하는 것이 중요하다.</p>
+<p>또한 작은 결함을 검사하려면 <a href="https://anomalib.readthedocs.io/en/lib-v2.5.0/markdown/guides/how_to/data/input_tiling.html">입력 타일링</a>의 중첩 구간과 경계 처리, 모델 특징 맵의 해상도, 점수를 원본 좌표계로 결합하는 방법까지 신경 써야 한다. 라인의 처리량과 메모리 대역폭도 함께 고려할 문제다.</p>
+<h2>Garbage In, Garbage Out. 결국 광학계가 출발점이다</h2>
+<p>아무리 좋은 AI 알고리즘을 사용하더라도 입력 영상에서 결함을 구분할 정보가 사라져 버렸다면, 모델이 그 정보를 다시 만들어 낼 수는 없다.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-lighting-comparison.webp" alt="동일한 종류의 미세 요철 결함을 확산 조명과 저각도 방향 조명 아래에서 비교하는 실사풍 개념 삽화"></p>
+<p><em>왼쪽은 확산 조명, 오른쪽은 방향성 저각도 조명에서 형상 변화의 대비가 달라질 수 있는 상황을 설명한 AI 삽화다. 실제 동일 시편의 비교 측정 결과는 아니다.</em></p>
+<p>덴트와 버블 같은 미세 형상 결함을 검사한다면, 검사 대상의 반사 특성에 맞춰 다음과 같은 광학 구성을 검토할 만하다.</p>
+<ul>
+<li>
+<p><strong>방향성 저각도 조명(Dark Field):</strong> 정상면과 국소적인 요철에서 반사되는 빛의 차이를 활용한다. 조명 방향에 따라 결함 대비도 달라지기 때문에 여러 방향을 비교하는 것이 좋다.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-dark-field.webp" alt="시편 바로 위 수직 카메라와 시편 옆 낮은 위치에서 표면을 스치도록 비추는 LED 바 조명" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>시편 위 카메라는 수직으로 고정하고 LED 바 조명을 낮은 각도로 비춘다. 반대쪽 조명은 필요할 때 별도로 점등한다. (AI 생성 셋업 예시)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>Photometric Stereo:</strong> 같은 위치를 여러 조명 방향에서 촬영해 표면의 기울기나 법선 정보를 추정한다. 확산 반사에 가까운 표면에서는 텍스처와 형상 정보를 분리하는 데 도움이 될 수 있다. 강한 정반사 재질에는 가정이 깨질 수 있어 주의해야 한다.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-photometric-stereo.webp" alt="수직 카메라가 고정된 시편 주변에 놓인 네 방향 독립 제어 LED 바 조명" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>고정된 카메라를 기준으로 네 방향 조명을 하나씩 켜면서 같은 위치의 영상을 촬영한다. (AI 생성 셋업 예시)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>Deflectometry:</strong> 광택이 높고 정반사가 강한 표면에서는 반사된 구조화 패턴의 왜곡을 이용해 미세한 표면 기울기 변화를 관찰할 수 있다.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-deflectometry.webp" alt="줄무늬를 표시한 모니터와 광택 금속 시편을 향해 기울어진 카메라 및 반사된 패턴" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>스크린의 줄무늬가 광택 시편에 반사되고, 반대쪽 카메라가 그 반사 패턴을 촬영하도록 배치한다. 실제 입사·반사 각도와 시야 범위는 시편에 맞춰 교정한다. (AI 생성 셋업 예시)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>투과 조명·편광:</strong> 투명 소재나 특정 반사 문제에서는 재질과 결함의 성격에 따라 유용할 수 있다. 다만 편광으로 불필요한 반사를 줄이는 과정에서 오히려 결함을 알려 주는 반사 신호까지 약해질 수 있다.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-backlight-polarization.webp" alt="왼쪽 투명 필름 아래 면조명과 위 카메라, 오른쪽 광원 앞 편광판과 렌즈 장착 편광 필터의 비교" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>왼쪽은 시편 뒤 투과 조명과 정면 카메라, 오른쪽은 광원 앞 편광판과 렌즈 필터를 사용한 구성이다. 교차 편광의 축은 상대적으로 90도 회전해 조정할 수 있다. (AI 생성 셋업 예시)</figcaption>
+</figure>
+</li>
+</ul>
+<p>특히 Photometric Stereo와 Deflectometry는 같은 방식이 아니다. 전자는 여러 조명에 따른 밝기 변화를, 후자는 반사된 패턴의 변형을 활용한다. 재질과 광학 조건이 다르면 적합한 방식도 달라진다. 관련 원리와 사례는 <a href="https://www.mvtec.com/doc/halcon/13/en/photometric_stereo.html">Photometric Stereo 문서</a>와 <a href="https://www.iis.fraunhofer.de/en/ff/zfp/tech/inverse-deflectometry.html">반사면 검사에 관한 Deflectometry 기술 자료</a>에서 확인할 수 있다.</p>
+<h2>실제 적용 전 확인할 것</h2>
+<p>모델의 평균 정확도나 AUROC만으로 양산 적용을 판단하기보다, 다음과 같은 조건으로 검증하는 것이 중요하다.</p>
+<ul>
+<li>재질, Lot, 제품 위치, 생산 시간, 조명 조건이 다른 정상 시편과 실제 불량을 분리해 학습·검증한다.</li>
+<li>가장 작은 관리 대상 결함의 검출률과 정상 제품 과검률을 각각 측정한다.</li>
+<li>실제 검사 속도에서 노출 시간, 모션 블러 및 타일 처리 지연까지 포함해 처리량을 확인한다.</li>
+<li>정상 변동과 불량의 경계에 있는 사례를 별도로 관리하고, 판정 임곗값이 바뀔 때의 영향을 검증한다.</li>
+</ul>
+<p>산업용 표면 검사의 목적은 높은 AI 벤치마크 점수를 얻는 것이 아니라, 현장에서 필요한 결함을 안정적으로 발견하고 정상 제품을 불필요하게 버리지 않는 것이다.</p>
+<p><strong>좋은 광학계가 결함을 보이게 만들고, 이상 탐지가 미지의 결함 후보를 찾으며, 지도 학습과 품질 기준이 의미 있는 판정을 내려주는 구조.</strong> 이것이 복잡한 표면의 미세 결함 검사에 가장 실용적인 접근이라고 생각한다.</p>
+<p>결국 순서는 모델 선정이 먼저가 아니라, 원하는 결함을 구분할 수 있는 입력 영상을 만드는 것부터다. Garbage In, Garbage Out.</p>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://github.com/open-edge-platform/anomalib">Anomalib 공식 GitHub</a> · <a href="https://anomalib.readthedocs.io/en/latest/">공식 문서</a> · <a href="https://arxiv.org/abs/2202.08341">Anomalib 논문</a></li>
+<li><a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2">MVTec AD 2 산업용 이상 탐지 데이터셋</a></li>
+<li><a href="https://arxiv.org/abs/2303.14535">EfficientAD 논문</a></li>
+<li><a href="https://www.iis.fraunhofer.de/en/ff/zfp/tech/inverse-deflectometry.html">Fraunhofer IIS: Inverse Deflectometry</a></li>
+<li><a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/choose-the-correct-illumination/">Edmund Optics: 머신비전 조명 선택</a> · <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/">저각도 다크필드 조명</a> · <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/successful-light-polarization-techniques/">편광 광학계</a></li>
+<li><a href="https://www.mvtec.com/doc/halcon/2505/en/toc_inspection_structuredlight.html">MVTec HALCON: Deflectometry 구조광 광학 설정</a></li>
+</ul>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>When inspecting surface defects with industrial machine vision, the trickiest defects are surprisingly not large, conspicuous scratches, but <strong>tiny dents and bubbles that appear as small dots within a complex texture</strong>. A slightly concave dent from an impact or a small raised blister where the coating has lifted often looks little different from the pattern of a normal surface.</p>
+<p>These days AI models perform so well that it is easy to think applying a new deep learning model will solve the problem. But for industrial inspection, I believe a somewhat different approach is needed. Defect shapes keep changing with manufacturing process variation, and above all, if the image does not contain enough of the defect's features, even the best model has limits.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-inspection-cell.webp" alt="Photorealistic example of inspection equipment with an industrial camera and bar lighting imaging a metal surface on a roller"></p>
+<p><em>The illustrations in this post were AI-generated for explanation and are not actual manufacturing equipment or measurement data.</em></p>
+<h2>Why Are Tiny Dents and Bubbles Difficult?</h2>
+<p>Dents and bubbles are not simple color changes but deformations of the surface shape. Yet what a typical 2D image contains is not height itself, but brightness changes produced by the relationship between lighting, surface reflectance properties, and the camera. If the normal surface also has relief or pattern, the light-and-shade pattern created by the defect gets buried in the original texture.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-micro-defects.webp" alt="Concept image of small concave dents and convex bubbles mixed into a gray coated surface with fine normal relief"></p>
+<p><em>An AI-generated example depicting how hard it is to distinguish normal texture from small shape defects.</em></p>
+<p>For example, if a 100mm width is imaged with 1,920 pixels, one pixel in object space corresponds to about 52µm. A defect 0.1mm in diameter is only about 1.9 pixels even in the original image. If that image is reduced to 256 pixels wide to fit the model input, the nominal size of the defect diameter becomes about 0.26 pixels. Considering lens resolution, motion blur, and noise, detection becomes even harder.</p>
+<p>These numbers are an example for understanding. The actual minimum detectable size must be verified with defect contrast, optical resolution, reflectance properties, and inspection conditions. Simply increasing the camera's pixel count does not solve it.</p>
+<h2>Why Is Supervised Learning Alone Limited?</h2>
+<p>Object detection and segmentation are very effective at finding and classifying learned defect types. If enough defective images can be obtained and the defect definition is clear, supervised learning remains a good choice.</p>
+<p>The problem is mass production. Depending on material lot, surface finishing state, coating conditions, and subtle equipment changes, the normal texture itself can change, and defects with shapes never seen before keep occurring. For infrequent defects, it is also hard to obtain enough images and masks for training.</p>
+<p>With an approach that repeatedly trains only on already-known defects, you end up having to collect data and perform labeling every time a new defect type appears. This is where unsupervised anomaly detection becomes useful.</p>
+<p>It learns or models normal patterns based on normal products and detects regions that deviate from that distribution as anomaly candidates. A big advantage is that there is no need to define every defect type in advance. On the other hand, a normal texture seen for the first time can be recognized as an anomaly, and a defect hidden in the normal data can be learned as normal. A high anomaly score also does not mean it is a specific defect type.</p>
+<p>So personally, rather than trying to solve every problem with a single approach, whether supervised or unsupervised, I think a <strong>hybrid inspection structure</strong> combining the strengths of both is the more realistic direction.</p>
+<h2>Anomalib: A Library Well Suited to Comparing Anomaly Detection Models</h2>
+<p>One useful open-source library for actually evaluating this approach is <a href="https://github.com/open-edge-platform/anomalib">Anomalib</a>.</p>
+<p>Anomalib helps you experiment with several anomaly detection models — which can produce an image-level anomaly score and an anomaly map expressing the anomaly location — in a common training and evaluation environment. Because each model works differently, being able to compare multiple approaches on the same inspection images is especially useful.</p>
+<table>
+<thead>
+<tr><th>Model</th><th>Approach</th><th>Points to Review</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/patchcore.html">PatchCore</a></td><td>Stores local patch features of normal images in a memory bank and compares similarity</td><td>Suitable as a starting point. Check diversity of normal texture, memory usage, and search cost</td></tr>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/efficient_ad.html">EfficientAD</a></td><td>Uses the difference between teacher and student features and global information from normal data</td><td>Compare the balance between processing speed and detection performance required for mass-production inspection</td></tr>
+<tr><td><a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/models/image/fastflow.html">FastFlow</a></td><td>Models the normal feature distribution with a normalizing flow</td><td>Compare distribution learning of complex normal textures and anomaly region detection</td></tr>
+</tbody>
+</table>
+<p>Anomalib supports not only training and evaluation but also <a href="https://anomalib.readthedocs.io/en/latest/markdown/guides/reference/engine/">export to PyTorch, ONNX, and OpenVINO</a>. However, support conditions may differ by model, and even after optimization it must be re-verified under actual production conditions.</p>
+<p>What matters is not the benchmark ranking itself. <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2">MVTec AD 2</a> covers more difficult inspection situations than existing benchmarks, such as high variation in normal data, very small defects, and changing lighting conditions. Even a model that performed well on a public dataset can produce different results with the normal variability and minimum defect size of an actual inspection line.</p>
+<h2>How a Hybrid Could Be Configured on Site</h2>
+<ol>
+<li><strong>Optics and preprocessing:</strong> Secure an image channel where defects stand out well, and manage noise, lighting deviation, and position variation.</li>
+<li><strong>Anomaly detection:</strong> Obtain anomaly region candidates from an Anomalib model trained on normal images. Do not indiscriminately downscale the high-resolution original; inspect in overlapping tiles if needed.</li>
+<li><strong>Supervised detection and classification:</strong> Classify already-known defects with a detection or segmentation model and check their location and shape.</li>
+<li><strong>Final judgment:</strong> Combine the defect candidate's location, size, shape, and per-product quality criteria. Leave candidates that are detected as anomalies but not classified by existing models as an unknown type for review.</li>
+<li><strong>Feedback:</strong> Verify missed and false detections together with the actual products and accumulate new defect types and normal variation data. Do not automatically incorporate data into normal training data before normality is confirmed.</li>
+</ol>
+<p>Simply combining the two models with an AND condition can miss new defects found by anomaly detection, while judging unconditionally with OR can cause the false detection rate to surge. It is important to distinguish warning, re-inspection, and defect judgments based on per-product quality criteria and validation data.</p>
+<p>Also, to inspect small defects you must pay attention to the overlapping regions and boundary handling of <a href="https://anomalib.readthedocs.io/en/lib-v2.5.0/markdown/guides/how_to/data/input_tiling.html">input tiling</a>, the resolution of the model's feature map, and how scores are combined back into the original coordinate system. Line throughput and memory bandwidth are also issues to consider together.</p>
+<h2>Garbage In, Garbage Out: Optics Is the Starting Point</h2>
+<p>No matter how good an AI algorithm you use, if the information distinguishing the defect has disappeared from the input image, the model cannot recreate that information.</p>
+<p><img src="/assets/images/articles/machine-vision/1/anomalib-lighting-comparison.webp" alt="Photorealistic concept illustration comparing the same kind of fine relief defect under diffuse lighting and low-angle directional lighting"></p>
+<p><em>An AI illustration explaining how the contrast of shape changes can differ between diffuse lighting on the left and directional low-angle lighting on the right. It is not a comparative measurement of the same actual specimen.</em></p>
+<p>If you inspect fine shape defects such as dents and bubbles, the following optical configurations are worth reviewing, matched to the reflectance properties of the inspection target.</p>
+<ul>
+<li>
+<p><strong>Directional low-angle lighting (dark field):</strong> Uses the difference in light reflected from the normal surface and local relief. Because defect contrast also changes with lighting direction, it is good to compare multiple directions.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-dark-field.webp" alt="A vertical camera directly above the specimen and an LED bar light beside it shining at a low grazing angle across the surface" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>The camera above the specimen is fixed vertically and the LED bar light shines at a low angle. The light on the opposite side is turned on separately when needed. (AI-generated setup example)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>Photometric stereo:</strong> Images the same position from multiple lighting directions to estimate surface slope or normal information. On surfaces close to diffuse reflection, it can help separate texture and shape information. Be careful, as the assumptions can break down for strongly specular materials.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-photometric-stereo.webp" alt="Independently controlled LED bar lights in four directions around a specimen with a fixed vertical camera" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>With the camera fixed, the four directional lights are turned on one at a time to image the same position. (AI-generated setup example)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>Deflectometry:</strong> On highly glossy surfaces with strong specular reflection, distortion of a reflected structured pattern can be used to observe fine changes in surface slope.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-deflectometry.webp" alt="A monitor displaying stripes, a camera tilted toward a glossy metal specimen, and the reflected pattern" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>The stripes on the screen reflect off the glossy specimen, and the camera on the opposite side is arranged to image that reflected pattern. Actual incidence and reflection angles and field of view are calibrated to the specimen. (AI-generated setup example)</figcaption>
+</figure>
+</li>
+<li>
+<p><strong>Transmitted light and polarization:</strong> For transparent materials or certain reflection problems, these can be useful depending on the material and defect character. However, in the process of reducing unwanted reflections with polarization, the reflection signal that indicates the defect may itself weaken.</p>
+<figure>
+<img src="/assets/images/articles/machine-vision/1/optics-backlight-polarization.webp" alt="Comparison of a surface light under transparent film with a camera above on the left, and a polarizer in front of the light source with a lens-mounted polarization filter on the right" width="1440" height="810" loading="lazy" decoding="async">
+<figcaption>On the left is transmitted light behind the specimen with a front camera; on the right is a configuration using a polarizer in front of the light source and a lens filter. The cross-polarization axis can be adjusted by rotating it 90 degrees relative to the other. (AI-generated setup example)</figcaption>
+</figure>
+</li>
+</ul>
+<p>Photometric stereo and deflectometry in particular are not the same method. The former uses brightness changes from multiple lights, while the latter uses deformation of a reflected pattern. Different materials and optical conditions call for different suitable methods. Related principles and cases can be found in the <a href="https://www.mvtec.com/doc/halcon/13/en/photometric_stereo.html">photometric stereo documentation</a> and <a href="https://www.iis.fraunhofer.de/en/ff/zfp/tech/inverse-deflectometry.html">deflectometry technical material on reflective surface inspection</a>.</p>
+<h2>What to Check Before Actual Application</h2>
+<p>Rather than judging mass-production application by a model's average accuracy or AUROC alone, it is important to verify under conditions such as the following.</p>
+<ul>
+<li>Separate normal specimens and actual defects differing in material, lot, product position, production time, and lighting conditions for training and validation.</li>
+<li>Measure the detection rate of the smallest managed defect and the false detection rate of normal products separately.</li>
+<li>Check throughput at actual inspection speed, including exposure time, motion blur, and tile processing delay.</li>
+<li>Manage cases on the boundary between normal variation and defects separately, and verify the impact when the judgment threshold changes.</li>
+</ul>
+<p>The purpose of industrial surface inspection is not to obtain a high AI benchmark score, but to reliably find the defects needed on site and not unnecessarily discard normal products.</p>
+<p><strong>A structure where good optics make defects visible, anomaly detection finds unknown defect candidates, and supervised learning and quality criteria deliver meaningful judgments.</strong> I think this is the most practical approach to inspecting fine defects on complex surfaces.</p>
+<p>In the end, the order does not start with model selection, but with creating an input image in which the desired defects can be distinguished. Garbage in, garbage out.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://github.com/open-edge-platform/anomalib">Anomalib official GitHub</a> · <a href="https://anomalib.readthedocs.io/en/latest/">official documentation</a> · <a href="https://arxiv.org/abs/2202.08341">Anomalib paper</a></li>
+<li><a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad-2">MVTec AD 2 industrial anomaly detection dataset</a></li>
+<li><a href="https://arxiv.org/abs/2303.14535">EfficientAD paper</a></li>
+<li><a href="https://www.iis.fraunhofer.de/en/ff/zfp/tech/inverse-deflectometry.html">Fraunhofer IIS: Inverse Deflectometry</a></li>
+<li><a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/choose-the-correct-illumination/">Edmund Optics: choosing machine vision illumination</a> · <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/">low-angle dark-field illumination</a> · <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/successful-light-polarization-techniques/">polarization optics</a></li>
+<li><a href="https://www.mvtec.com/doc/halcon/2505/en/toc_inspection_structuredlight.html">MVTec HALCON: deflectometry structured-light optical setup</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

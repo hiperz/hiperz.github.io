@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="JavaScript 이중 느낌표 (!!) 연산자로 값을 boolean으로 변환하는 방법과 truthy/falsy 예제, 두 변수 값 교환 방법을 정리했습니다. English version included: the double exclamation mark op"><link rel="canonical" href="https://hiperz.github.io/articles/jsts/39/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기"><meta property="og:description" content="JavaScript 이중 느낌표 (!!) 연산자로 값을 boolean으로 변환하는 방법과 truthy/falsy 예제, 두 변수 값 교환 방법을 정리했습니다. English version included: the double exclamation mark op"><meta property="og:url" content="https://hiperz.github.io/articles/jsts/39/"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-03T11:26:15.647Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="JavaScript"><meta property="article:tag" content="Double Exclamation Mark"><meta property="article:tag" content="Boolean Conversion"><meta property="article:tag" content="이중 느낌표"><meta property="article:tag" content="boolean 변환"><meta property="article:tag" content="변수 교환"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기"><meta name="twitter:description" content="JavaScript 이중 느낌표 (!!) 연산자로 값을 boolean으로 변환하는 방법과 truthy/falsy 예제, 두 변수 값 교환 방법을 정리했습니다. English version included: the double exclamation mark op"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" aria-current="location" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기","datePublished":"2025-02-03T11:26:15.647Z","mainEntityOfPage":"https://hiperz.github.io/articles/jsts/39/","dateModified":"2026-12-25T00:00:00.000Z","description":"JavaScript 이중 느낌표 (!!) 연산자로 값을 boolean으로 변환하는 방법과 truthy/falsy 예제, 두 변수 값 교환 방법을 정리했습니다. English version included: the double exclamation mark op","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/jsts">JavaScript/TypeScript</a></div><header class="article-header"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:26:15.647Z">2025년 2월 3일</time><span>3 min read</span><span><b data-post-views="/articles/jsts/39">—</b> reads</span></div><h1 data-site-title data-ko="[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기" data-en="[Javascript] Double Exclamation Operator">[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기</h1><p class="deck" data-site-title data-ko="[Javascript] Double Exclamation Operator" data-en="[JavaScript] 이중 느낌표 연산자 (!!)로 boolean 변환하기">[Javascript] Double Exclamation Operator</p><div class="article-tags"><span>JavaScript</span><span>Double Exclamation Mark</span><span>Boolean Conversion</span><span>이중 느낌표</span><span>boolean 변환</span><span>변수 교환</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+  <li><a href="#traditional-method-ko">전통적인 방법</a></li>
+  <li><a href="#modern-method-ko">현대적인 방법</a></li>
+  <li><a href="#double-exclamation-mark-ko">JavaScript의 이중 느낌표 (!!) 연산자</a></li>
+</ul>
+
+<h3 id="traditional-method-ko">1. 전통적인 방법</h3>
+<p>임시 변수를 선언하고 값을 복사한 뒤 교환합니다.</p>
+<pre><code>
+let a = 10;
+let b = 20;
+const temp = a;
+a = b;
+b = temp;
+</code></pre><br>
+
+<h3 id="modern-method-ko">2. 현대적인 방법</h3>
+<p>배열과 구조 분해 할당을 사용하면 한 줄로 값을 교환할 수 있습니다.</p>
+<pre><code>
+[b, a] = [a, b];
+</code></pre><br>
+
+<h3 id="double-exclamation-mark-ko">3. JavaScript의 이중 느낌표 (!!) 연산자</h3>
+<p>JavaScript에서 이중 느낌표 (!!) 연산자는 값을 boolean으로 변환하는 데 사용됩니다.</p>
+<pre><code>
+const a = [1, 2, 3];
+const is_a_truthy = !!a; // true
+
+const b = null;
+const is_b_truthy = !!b; // false
+
+const c = 0;
+const is_c_truthy = !!c; // false
+
+const d = "0";
+const is_d_truthy = !!d; // true
+</code></pre><br>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#traditional-method">Traditional Method</a></li>
+  <li><a href="#modern-method">Modern Method</a></li>
+  <li><a href="#double-exclamation-mark">Double Exclamation Mark (!!) in JavaScript</a></li>
+</ul>
+
+<h3 id="traditional-method">1. Traditional Method</h3>
+<p>Declare a temporary variable, copy the value, and then swap.</p>
+<pre><code>
+let a = 10;
+let b = 20;
+const temp = a;
+a = b;
+b = temp;
+</code></pre><br>
+
+<h3 id="modern-method">2. Modern Method</h3>
+<p>By using arrays and destructuring assignment, swapping can be done in a single line.</p>
+<pre><code>
+[b, a] = [a, b];
+</code></pre><br>
+
+<h3 id="double-exclamation-mark">3. Double Exclamation Mark (!!) in JavaScript</h3>
+<p>In JavaScript, the double exclamation mark (!!) operator is used to convert a value to a boolean.</p>
+<pre><code>
+const a = [1, 2, 3];
+const is_a_truthy = !!a; // true
+
+const b = null;
+const is_b_truthy = !!b; // false
+
+const c = 0;
+const is_c_truthy = !!c; // false
+
+const d = "0";
+const is_d_truthy = !!d; // true
+</code></pre><br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="nextjs + prisma + planetscale 사용 방법 how to use nextjs + prisma + planetscale planetscale nextjs prisma installation guide database connection 설치 가이드 데이터베이스 연결 next.js 튜토리얼 javascript/typescript"><a class="card-link" href="/articles/jsts/6"><div class="card-image"><img src="/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/6">—</span> reads</span></div><h2 data-site-title data-ko="NextJS + Prisma + PlanetScale 사용 방법" data-en="How to use NextJS + Prisma + PlanetScale">NextJS + Prisma + PlanetScale 사용 방법</h2><p>NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[angular][google search console] 리디렉션 문제 해결 [angular][google search console] redirect issue seo angular github redirection error lighthouse custom url serializer 리디렉션 오류 검색 콘솔 javascript/typescript"><a class="card-link" href="/articles/jsts/92"><div class="card-image"><img src="/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/92">—</span> reads</span></div><h2 data-site-title data-ko="[Angular][Google Search Console] 리디렉션 문제 해결" data-en="[Angular][Google Search Console] Redirect issue">[Angular][Google Search Console] 리디렉션 문제 해결</h2><p>Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="vs code: javascript/typescript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리) vs code: remove unused imports in javascript and typescript (shortcut and on save) javascript typescript vscode unused imports shortcuts 사용하지 않는 import 제거 단축키 저장 시 자동 정리 javascript/typescript"><a class="card-link" href="/articles/jsts/58"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:30:15.625Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/58">—</span> reads</span></div><h2 data-site-title data-ko="VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)" data-en="VS Code: Remove Unused Imports in JavaScript and TypeScript (Shortcut and On Save)">VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)</h2><p>VS Code에서 Shift+Alt+O로 import를 정리해 사용하지 않는 import를 제거하는 방법과 macOS 단축키, 명령 팔레트, 저장 시 코드 액션 설정을 정리했습니다. Use Shift+Alt+O to organize imports and rem</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

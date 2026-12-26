@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[ASP.NET] ASP.NET Core에 NLog 설정하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="ASP.NET Core에 NLog.Web.AspNetCore를 설치하고 Program.cs와 NLog.config를 설정해 ILogger 로그를 파일과 콘솔에 남기는 방법을 정리했습니다. English version included: setting up NLo"><link rel="canonical" href="https://hiperz.github.io/articles/csharp/16/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[ASP.NET] ASP.NET Core에 NLog 설정하기"><meta property="og:description" content="ASP.NET Core에 NLog.Web.AspNetCore를 설치하고 Program.cs와 NLog.config를 설정해 ILogger 로그를 파일과 콘솔에 남기는 방법을 정리했습니다. English version included: setting up NLo"><meta property="og:url" content="https://hiperz.github.io/articles/csharp/16/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/csharp/16/qdfa3_btrWwJ1x34a_1frXOgmuNjAk4TSGgB91t0_img.png"><meta property="og:image:alt" content="[ASP.NET] ASP.NET Core에 NLog 설정하기"><meta property="article:published_time" content="2025-02-06T13:52:01.044Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="NLog"><meta property="article:tag" content="ASP.NET Core"><meta property="article:tag" content="Logging"><meta property="article:tag" content="NuGet"><meta property="article:tag" content="C#"><meta property="article:tag" content="ILogger"><meta property="article:tag" content="Configuration"><meta property="article:tag" content="로깅"><meta property="article:tag" content="NLog 설정"><meta property="article:tag" content="ASP.NET Core 로깅"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[ASP.NET] ASP.NET Core에 NLog 설정하기"><meta name="twitter:description" content="ASP.NET Core에 NLog.Web.AspNetCore를 설치하고 Program.cs와 NLog.config를 설정해 ILogger 로그를 파일과 콘솔에 남기는 방법을 정리했습니다. English version included: setting up NLo"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/csharp/16/qdfa3_btrWwJ1x34a_1frXOgmuNjAk4TSGgB91t0_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" aria-current="location" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[ASP.NET] ASP.NET Core에 NLog 설정하기","datePublished":"2025-02-06T13:52:01.044Z","mainEntityOfPage":"https://hiperz.github.io/articles/csharp/16/","dateModified":"2026-12-25T00:00:00.000Z","description":"ASP.NET Core에 NLog.Web.AspNetCore를 설치하고 Program.cs와 NLog.config를 설정해 ILogger 로그를 파일과 콘솔에 남기는 방법을 정리했습니다. English version included: setting up NLo","image":"https://hiperz.github.io/assets/images/articles/csharp/16/qdfa3_btrWwJ1x34a_1frXOgmuNjAk4TSGgB91t0_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/csharp">C#</a></div><header class="article-header"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T13:52:01.044Z">2025년 2월 6일</time><span>10 min read</span><span><b data-post-views="/articles/csharp/16">—</b> reads</span></div><h1 data-site-title data-ko="[ASP.NET] ASP.NET Core에 NLog 설정하기" data-en="[ASP.NET] Setting Up NLog in ASP.NET Core">[ASP.NET] ASP.NET Core에 NLog 설정하기</h1><p class="deck" data-site-title data-ko="[ASP.NET] Setting Up NLog in ASP.NET Core" data-en="[ASP.NET] ASP.NET Core에 NLog 설정하기">[ASP.NET] Setting Up NLog in ASP.NET Core</p><div class="article-tags"><span>NLog</span><span>ASP.NET Core</span><span>Logging</span><span>NuGet</span><span>C#</span><span>ILogger</span><span>Configuration</span><span>로깅</span><span>NLog 설정</span><span>ASP.NET Core 로깅</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#install">NLog.Web.AspNetCore 설치</a></li>
+    <li><a href="#program">Program.cs 설정</a></li>
+    <li><a href="#config">NLog.config 만들기</a></li>
+    <li><a href="#usage">ILogger와 함께 NLog 사용하기</a></li>
+</ul>
+
+<h2 id="install">NLog.Web.AspNetCore 설치</h2>
+<p>NuGet 패키지 관리자에서 <code>NLog.Web.AspNetCore</code>를 검색해 설치합니다.</p>
+<p><img src="/assets/images/articles/csharp/16/qdfa3_btrWwJ1x34a_1frXOgmuNjAk4TSGgB91t0_img.png" alt="NuGet 패키지 관리자"></p>
+<p>또는 프로젝트 파일에 다음 줄을 추가해도 됩니다.</p>
+<pre><code>&lt;PackageReference Include="NLog.Web.AspNetCore" Version="5.2.1" /&gt;</code></pre>
+<br>
+
+<h2 id="program">Program.cs 설정</h2>
+<p><code>Program.cs</code>에 다음 코드를 추가합니다.</p>
+<pre><code>using NLog.Web;
+
+...
+
+// NLog
+builder.Logging.ClearProviders();
+builder.Logging.SetMinimumLevel(LogLevel.Trace);
+builder.Host.UseNLog();
+
+...
+
+var app = builder.Build();</code></pre>
+<br>
+
+<h2 id="config">NLog.config 만들기</h2>
+<p>다음 내용으로 <code>NLog.config</code> 파일을 만듭니다.</p>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      autoReload="true"
+      internalLogLevel="Info"
+      internalLogFile="c:\temp\internal-nlog-AspNetCore.txt"&gt;
+
+    &lt;variable name="logFilePath" value="./Logs/MyApp.${shortdate}.log" /&gt;
+
+    &lt;extensions&gt;
+        &lt;add assembly="NLog.Web.AspNetCore"/&gt;
+    &lt;/extensions&gt;
+
+    &lt;targets&gt;
+        &lt;target xsi:type="File"
+                name="logfile"
+                fileName="${logFilePath}"
+                layout="${longdate} - LEVEL=${level:upperCase=true}: ${message}"
+                keepFileOpen="true"
+                encoding="utf-8"
+                archiveAboveSize="10000000"
+                archiveNumbering="DateAndSequence"
+                archiveDateFormat="yyyy-MM-dd" /&gt;
+
+        &lt;target xsi:type="Console"
+                name="console"
+                layout="${longdate} - LEVEL=${level:upperCase=true}: ${message}" /&gt;
+    &lt;/targets&gt;
+
+    &lt;rules&gt;
+        &lt;logger name="*" minlevel="Debug" writeTo="logfile" /&gt;
+        &lt;logger name="*" minlevel="Debug" writeTo="console" /&gt;
+    &lt;/rules&gt;
+
+&lt;/nlog&gt;</code></pre>
+<br>
+
+<h2 id="usage">ILogger와 함께 NLog 사용하기</h2>
+<p>설정이 끝나면 <code>ILogger</code> 인터페이스를 사용하는 모든 로그가 NLog로 전달됩니다. NLog의 로깅 함수를 써도 되고, <code>ILogger</code> 인터페이스의 메서드를 써도 됩니다.</p>
+<pre><code>public ILogger Logger { get; }
+public NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+
+protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+{
+    Logger.LogInformation("Log message from ILogger");
+    logger.Info("Log message from NLog");
+}</code></pre>
+<p><img src="/assets/images/articles/csharp/16/yeKSK_btrWsVa1pmq_3cA32Q0xk9Q3WeiwI5dPjk_img.png" alt="로깅 예시"></p>
+<br>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#install-en">Installing NLog.Web.AspNetCore</a></li>
+    <li><a href="#program-en">Configuring Program.cs</a></li>
+    <li><a href="#config-en">Creating NLog.config</a></li>
+    <li><a href="#usage-en">Using ILogger with NLog</a></li>
+</ul>
+
+<h2 id="install-en">Installing NLog.Web.AspNetCore</h2>
+<p>Search for <code>NLog.Web.AspNetCore</code> in the NuGet Package Manager and install it.</p>
+<p><img src="/assets/images/articles/csharp/16/qdfa3_btrWwJ1x34a_1frXOgmuNjAk4TSGgB91t0_img.png" alt="NuGet Package Manager"></p>
+<p>Alternatively, add the following line to your project file:</p>
+<pre><code>&lt;PackageReference Include="NLog.Web.AspNetCore" Version="5.2.1" /&gt;</code></pre>
+<br>
+
+<h2 id="program-en">Configuring Program.cs</h2>
+<p>Add the following code to <code>Program.cs</code>:</p>
+<pre><code>using NLog.Web;
+
+...
+
+// NLog
+builder.Logging.ClearProviders();
+builder.Logging.SetMinimumLevel(LogLevel.Trace);
+builder.Host.UseNLog();
+
+...
+
+var app = builder.Build();</code></pre>
+<br>
+
+<h2 id="config-en">Creating NLog.config</h2>
+<p>Create an <code>NLog.config</code> file with the following content:</p>
+<pre><code>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
+&lt;nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      autoReload="true"
+      internalLogLevel="Info"
+      internalLogFile="c:\temp\internal-nlog-AspNetCore.txt"&gt;
+
+    &lt;variable name="logFilePath" value="./Logs/MyApp.${shortdate}.log" /&gt;
+
+    &lt;extensions&gt;
+        &lt;add assembly="NLog.Web.AspNetCore"/&gt;
+    &lt;/extensions&gt;
+
+    &lt;targets&gt;
+        &lt;target xsi:type="File"
+                name="logfile"
+                fileName="${logFilePath}"
+                layout="${longdate} - LEVEL=${level:upperCase=true}: ${message}"
+                keepFileOpen="true"
+                encoding="utf-8"
+                archiveAboveSize="10000000"
+                archiveNumbering="DateAndSequence"
+                archiveDateFormat="yyyy-MM-dd" /&gt;
+
+        &lt;target xsi:type="Console"
+                name="console"
+                layout="${longdate} - LEVEL=${level:upperCase=true}: ${message}" /&gt;
+    &lt;/targets&gt;
+
+    &lt;rules&gt;
+        &lt;logger name="*" minlevel="Debug" writeTo="logfile" /&gt;
+        &lt;logger name="*" minlevel="Debug" writeTo="console" /&gt;
+    &lt;/rules&gt;
+
+&lt;/nlog&gt;</code></pre>
+<br>
+
+<h2 id="usage-en">Using ILogger with NLog</h2>
+<p>Once configured, all logs using the <code>ILogger</code> interface will be redirected to NLog. You can use either NLog's logging functions or the <code>ILogger</code> interface methods.</p>
+<pre><code>public ILogger Logger { get; }
+public NLog.Logger logger = NLog.LogManager.GetCurrentClassLogger();
+
+protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+{
+    Logger.LogInformation("Log message from ILogger");
+    logger.Info("Log message from NLog");
+}</code></pre>
+<p><img src="/assets/images/articles/csharp/16/yeKSK_btrWsVa1pmq_3cA32Q0xk9Q3WeiwI5dPjk_img.png" alt="Logging Example"></p>
+<br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[asp.net 6] docker에서 opencvsharp 사용 시 dllnotfoundexception 오류 해결하기 [asp.net 6] solving dllnotfoundexception error when using opencvsharp in docker for image processing webapi opencvsharp docker image processing dllnotfoundexception linux opencv webapi c# .net dockerfile 이미지 처리 도커 c#"><a class="card-link" href="/articles/csharp/77"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:45.340Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/77">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기" data-en="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI">[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기</h2><p>이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] asp.net core에서 angular 웹 앱의 404 오류 처리하기 [asp.net] handling 404 errors in angular web apps with asp.net core asp.net core webapi angular routing 404 not found redirect 라우팅 새로고침 404 미들웨어 c#"><a class="card-link" href="/articles/csharp/37"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:06.253Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/37">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기" data-en="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core">[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기</h2><p>ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net 6에서 asp.net core windows 서비스 시작 오류 해결하기 [asp.net] fixing asp.net core windows service startup error in .net 6 .net 6 asp.net core windows service event log viewer configuration contentrootpath 윈도우 서비스 이벤트 로그 시작 오류 c#"><a class="card-link" href="/articles/csharp/36"><div class="card-image"><img src="/assets/images/articles/csharp/36/b42tZU_btrYJZBwWo4_bCjDsa0FDAVubsh3KEMyV1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:01:42.999Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/36">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기" data-en="[ASP.Net] Fixing ASP.NET Core Windows Service Startup Error in .NET 6">[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기</h2><p>.NET 6 ASP.NET Core 앱을 Windows 서비스로 등록했을 때 시작 오류가 발생하면 이벤트 로그 뷰어로 원인을 확인하고 ContentRootPath를 지정해 해결하는 방법입니다. English version included: fix the ASP</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

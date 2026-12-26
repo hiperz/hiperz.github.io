@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[C#] Jupyter Notebook에서 C# 사용하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Microsoft.dotnet-interactive를 설치해 Jupyter Notebook에 .NET 커널을 등록하고 C# 노트북을 만드는 방법입니다. English version included: use C# in Jupyter Notebook with do"><link rel="canonical" href="https://hiperz.github.io/articles/csharp/45/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[C#] Jupyter Notebook에서 C# 사용하기"><meta property="og:description" content="Microsoft.dotnet-interactive를 설치해 Jupyter Notebook에 .NET 커널을 등록하고 C# 노트북을 만드는 방법입니다. English version included: use C# in Jupyter Notebook with do"><meta property="og:url" content="https://hiperz.github.io/articles/csharp/45/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/csharp/45/6cSoU_btr0We4GUVN_durNryODkXLtyvrXDWuaI0_img.png"><meta property="og:image:alt" content="[C#] Jupyter Notebook에서 C# 사용하기"><meta property="article:published_time" content="2025-02-04T12:27:35.489Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="Python"><meta property="article:tag" content="Jupyter Notebook"><meta property="article:tag" content="C#"><meta property="article:tag" content="Anaconda"><meta property="article:tag" content="Miniconda"><meta property="article:tag" content=".Net"><meta property="article:tag" content="development environment"><meta property="article:tag" content="주피터 노트북"><meta property="article:tag" content="닷넷 인터랙티브"><meta property="article:tag" content="개발 환경"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[C#] Jupyter Notebook에서 C# 사용하기"><meta name="twitter:description" content="Microsoft.dotnet-interactive를 설치해 Jupyter Notebook에 .NET 커널을 등록하고 C# 노트북을 만드는 방법입니다. English version included: use C# in Jupyter Notebook with do"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/csharp/45/6cSoU_btr0We4GUVN_durNryODkXLtyvrXDWuaI0_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" aria-current="location" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[C#] Jupyter Notebook에서 C# 사용하기","datePublished":"2025-02-04T12:27:35.489Z","mainEntityOfPage":"https://hiperz.github.io/articles/csharp/45/","dateModified":"2026-12-25T00:00:00.000Z","description":"Microsoft.dotnet-interactive를 설치해 Jupyter Notebook에 .NET 커널을 등록하고 C# 노트북을 만드는 방법입니다. English version included: use C# in Jupyter Notebook with do","image":"https://hiperz.github.io/assets/images/articles/csharp/45/6cSoU_btr0We4GUVN_durNryODkXLtyvrXDWuaI0_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/csharp">C#</a></div><header class="article-header"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-04T12:27:35.489Z">2025년 2월 4일</time><span>4 min read</span><span><b data-post-views="/articles/csharp/45">—</b> reads</span></div><h1 data-site-title data-ko="[C#] Jupyter Notebook에서 C# 사용하기" data-en="[C#] Using C# in Jupyter Notebook">[C#] Jupyter Notebook에서 C# 사용하기</h1><p class="deck" data-site-title data-ko="[C#] Using C# in Jupyter Notebook" data-en="[C#] Jupyter Notebook에서 C# 사용하기">[C#] Using C# in Jupyter Notebook</p><div class="article-tags"><span>Python</span><span>Jupyter Notebook</span><span>C#</span><span>Anaconda</span><span>Miniconda</span><span>.Net</span><span>development environment</span><span>주피터 노트북</span><span>닷넷 인터랙티브</span><span>개발 환경</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#introduction">소개</a></li>
+    <li><a href="#installation">설치</a></li>
+    <li><a href="#usage">사용법</a></li>
+</ul>
+<h3 id="introduction">소개</h3>
+<p>&nbsp;Python을 사용해 본 사람이라면 Jupyter Notebook을 써 본 적이 있을 것입니다. Jupyter Notebook을 사용하면 단순히 주석이 달린 소스 코드를 저장하거나 공유하는 것보다 훨씬 유용합니다. 놀이터처럼 여러 가지 간단한 코드 블록을 테스트해 볼 수도 있고, 직접 수정하고 실행할 수 있는 튜토리얼 문서를 만들 수도 있기 때문입니다.</p>
+<p>&nbsp;이제 Jupyter Notebook에서 C# 코드로 노트북을 만들 수 있습니다. PC에 Anaconda/Miniconda 환경이나 Python, Jupyter Notebook, 그리고 .NET 개발 환경이 이미 설치되어 있다고 가정하면, 다음 명령줄 명령을 순서대로 실행하기만 하면 됩니다.</p>
+<br>
+<h3 id="installation">설치</h3>
+<h4><b>1. Microsoft.dotnet-interactive를 설치합니다.</b></h4>
+<div class="m-2 mb-8">
+<pre id="code_1677478512568" class="shell" data-ke-language="shell" data-ke-type="codeblock"><code>dotnet tool install --global Microsoft.dotnet-interactive</code></pre>
+<p>
+    <img src="/assets/images/articles/csharp/45/6cSoU_btr0We4GUVN_durNryODkXLtyvrXDWuaI0_img.png" alt="Microsoft.dotnet-interactive 설치 화면">
+</p>
+</div>
+<h4><b>2. Jupyter Notebook용 .NET 커널을 설치하는 명령을 실행합니다.</b></h4>
+<div class="m-2">
+<pre id="code_1677478648471" class="shell" data-ke-language="shell" data-ke-type="codeblock"><code>dotnet-interactive jupyter install</code></pre>
+<p>
+    <img src="/assets/images/articles/csharp/45/p26oC_btr0Oa9Fj6W_zF9EjmtUKzh5HlqddaKhc0_img.png" alt="Jupyter Notebook용 .NET 커널 설치 화면">
+</p>
+</div>
+<br>
+<h3 id="usage">사용법</h3>
+<p>이제 Jupyter Notebook을 실행하면 새 노트북 만들기에 C#이 보입니다.</p>
+<p>
+    <img src="/assets/images/articles/csharp/45/1Mu6r_btr01TMFQp7_tslKW80Fo5UHzzT3GjFYTk_img.png" alt="새 노트북 메뉴의 C# 항목">
+</p>
+<p>이제 아래와 같이 C# 코드로 노트북을 만들 수 있습니다.</p>
+<p>
+    <img src="/assets/images/articles/csharp/45/bur6GT_btr0Iv7UyE1_1iPw8NWGSFBcHy1G9EKFPk_img.png" alt="C# 코드를 작성한 Jupyter 노트북">
+</p>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#introduction-en">Introduction</a></li>
+    <li><a href="#installation-en">Installation</a></li>
+    <li><a href="#usage-en">Usage</a></li>
+</ul>
+<h3 id="introduction-en">Introduction</h3>
+<p>&nbsp;Anyone who has used Python has probably used Jupyter Notebook. Using Jupyter Notebook is much more useful than simply storing or sharing commented source code, as it allows you to test various simple code blocks for playground purposes or create tutorial documents that you can directly modify and execute.</p>
+<p>&nbsp;Now, you can create notebooks with C# code in Jupyter Notebook. Assuming that you already have Anaconda/Miniconda environment or Python, Jupyter Notebook, and .Net development environment installed on your PC, you can simply execute the following command line commands in order.</p>
+<br>
+<h3 id="installation-en">Installation</h3>
+<p>
+</p><h4><b>1. Install Microsoft.dotnet-interactive.</b></h4>
+<div class="m-2 mb-8">
+<pre id="code_1677478512568-en" class="shell" data-ke-language="shell" data-ke-type="codeblock"><code>dotnet tool install --global Microsoft.dotnet-interactive</code></pre>
+<p>
+    <img src="/assets/images/articles/csharp/45/6cSoU_btr0We4GUVN_durNryODkXLtyvrXDWuaI0_img.png" alt="Installing Microsoft.dotnet-interactive">
+</p>
+</div>
+<p></p>
+<p>
+</p><h4><b>2. Execute the command to install the .Net kernel for Jupyter notebook.</b></h4>
+<div class="m-2">
+<pre id="code_1677478648471-en" class="shell" data-ke-language="shell" data-ke-type="codeblock"><code>dotnet-interactive jupyter install</code></pre>
+<p>
+    <img src="/assets/images/articles/csharp/45/p26oC_btr0Oa9Fj6W_zF9EjmtUKzh5HlqddaKhc0_img.png" alt="Installing the .NET kernel for Jupyter Notebook">
+</p>
+</div>
+<p></p>
+<br>
+<h3 id="usage-en">Usage</h3>
+<p>Now, if you run Jupyter notebook, you will see C# in the new notebook creation.</p>
+<p>
+    <img src="/assets/images/articles/csharp/45/1Mu6r_btr01TMFQp7_tslKW80Fo5UHzzT3GjFYTk_img.png" alt="C# option in the new notebook menu">
+</p>
+<p>Now you can create notebooks with C# code as shown below.</p>
+<p>
+    <img src="/assets/images/articles/csharp/45/bur6GT_btr0Iv7UyE1_1iPw8NWGSFBcHy1G9EKFPk_img.png" alt="A Jupyter notebook with C# code">
+</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[asp.net 6] docker에서 opencvsharp 사용 시 dllnotfoundexception 오류 해결하기 [asp.net 6] solving dllnotfoundexception error when using opencvsharp in docker for image processing webapi opencvsharp docker image processing dllnotfoundexception linux opencv webapi c# .net dockerfile 이미지 처리 도커 c#"><a class="card-link" href="/articles/csharp/77"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:45.340Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/77">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기" data-en="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI">[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기</h2><p>이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] asp.net core에서 angular 웹 앱의 404 오류 처리하기 [asp.net] handling 404 errors in angular web apps with asp.net core asp.net core webapi angular routing 404 not found redirect 라우팅 새로고침 404 미들웨어 c#"><a class="card-link" href="/articles/csharp/37"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:06.253Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/37">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기" data-en="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core">[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기</h2><p>ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net 6에서 asp.net core windows 서비스 시작 오류 해결하기 [asp.net] fixing asp.net core windows service startup error in .net 6 .net 6 asp.net core windows service event log viewer configuration contentrootpath 윈도우 서비스 이벤트 로그 시작 오류 c#"><a class="card-link" href="/articles/csharp/36"><div class="card-image"><img src="/assets/images/articles/csharp/36/b42tZU_btrYJZBwWo4_bCjDsa0FDAVubsh3KEMyV1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:01:42.999Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/36">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기" data-en="[ASP.Net] Fixing ASP.NET Core Windows Service Startup Error in .NET 6">[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기</h2><p>.NET 6 ASP.NET Core 앱을 Windows 서비스로 등록했을 때 시작 오류가 발생하면 이벤트 로그 뷰어로 원인을 확인하고 ContentRootPath를 지정해 해결하는 방법입니다. English version included: fix the ASP</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

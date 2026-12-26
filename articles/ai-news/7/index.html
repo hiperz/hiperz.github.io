@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="OpenAI가 2026년 12월 23일 ChatGPT와 Codex에 추가한 사운드 생성 기능을 정리했다. 효과음·앰비언스·기악·음성을 고음질 스테레오로 레이어링하는 방법, 한국 사용 가능 여부, 전용 사운드 모델과 GPT-6.3 Astra 조합, 되는 것과 안"><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/7/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법"><meta property="og:description" content="OpenAI가 2026년 12월 23일 ChatGPT와 Codex에 추가한 사운드 생성 기능을 정리했다. 효과음·앰비언스·기악·음성을 고음질 스테레오로 레이어링하는 방법, 한국 사용 가능 여부, 전용 사운드 모델과 GPT-6.3 Astra 조합, 되는 것과 안"><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/7/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/7/cover.webp"><meta property="og:image:alt" content="ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법"><meta property="article:published_time" content="2026-12-26T00:19:46.000Z"><meta property="article:modified_time" content="2026-12-26T00:19:46.000Z"><meta property="article:tag" content="OpenAI"><meta property="article:tag" content="ChatGPT"><meta property="article:tag" content="Codex"><meta property="article:tag" content="사운드 생성"><meta property="article:tag" content="sound generation"><meta property="article:tag" content="효과음"><meta property="article:tag" content="sound effects"><meta property="article:tag" content="AI 오디오"><meta property="article:tag" content="AI audio"><meta property="article:tag" content="SynthID"><meta property="article:tag" content="게임 개발"><meta property="article:tag" content="game development"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법"><meta name="twitter:description" content="OpenAI가 2026년 12월 23일 ChatGPT와 Codex에 추가한 사운드 생성 기능을 정리했다. 효과음·앰비언스·기악·음성을 고음질 스테레오로 레이어링하는 방법, 한국 사용 가능 여부, 전용 사운드 모델과 GPT-6.3 Astra 조합, 되는 것과 안"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/7/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법","datePublished":"2026-12-26T00:19:46.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/7/","dateModified":"2026-12-26T00:19:46.000Z","description":"OpenAI가 2026년 12월 23일 ChatGPT와 Codex에 추가한 사운드 생성 기능을 정리했다. 효과음·앰비언스·기악·음성을 고음질 스테레오로 레이어링하는 방법, 한국 사용 가능 여부, 전용 사운드 모델과 GPT-6.3 Astra 조합, 되는 것과 안","image":"https://hiperz.github.io/assets/images/articles/ai-news/7/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-26T00:19:46.000Z">2026년 12월 26일</time><span>20 min read</span><span><b data-post-views="/articles/ai-news/7">—</b> reads</span></div><h1 data-site-title data-ko="ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법" data-en="ChatGPT Sound Generation Is Here: Create Sound Effects, Ambience, Music and Speech From Text">ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법</h1><p class="deck" data-site-title data-ko="ChatGPT Sound Generation Is Here: Create Sound Effects, Ambience, Music and Speech From Text" data-en="ChatGPT에 사운드 생성 기능 추가: 효과음·배경음·기악·음성을 텍스트로 만드는 법">ChatGPT Sound Generation Is Here: Create Sound Effects, Ambience, Music and Speech From Text</p><div class="article-tags"><span>OpenAI</span><span>ChatGPT</span><span>Codex</span><span>사운드 생성</span><span>sound generation</span><span>효과음</span><span>sound effects</span><span>AI 오디오</span><span>AI audio</span><span>SynthID</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>OpenAI가 ChatGPT에 사운드 생성 기능을 추가했다. 2026년 12월 23일 ChatGPT 릴리스 노트에 "Add sound to your projects in ChatGPT and Codex" 항목이 올라왔고, 이제 텍스트로 설명만 하면 효과음과 배경음(앰비언스), 기악 연주곡, 대사·내레이션 음성을 고음질 스테레오로 만들어 프로젝트에 겹쳐 넣을 수 있다. 영상이나 애니메이션, 게임을 만들 때 비어 있던 소리 자리를 채우는 기능이다.</p>
+<p><img src="/assets/images/articles/ai-news/7/cover.webp" alt="채팅 창에서 흘러나온 빛나는 사운드 웨이브가 빗소리, 천둥, 현악기, 마이크 장면으로 변하는 개념 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다. 실제 제품 화면이 아니다.</em></p>
+
+<h2>무엇이 추가됐나</h2>
+<p>핵심은 네 가지 소리를 한 프로젝트 안에서 레이어로 쌓을 수 있다는 점이다. 현실적인 효과음, 장면 전체를 감싸는 앰비언스, 가사 없는 기악 음악, 그리고 합성 음성으로 읽는 대사·내레이션이다. 기존 프로젝트에 소리를 덧붙일 수도 있고, 처음부터 소리를 염두에 두고 새 프로젝트를 시작할 수도 있다.</p>
+<p>사용법은 단순하다. 원하는 소리와 재생 시점을 문장으로 적으면 된다. OpenAI가 든 예시는 이렇다.</p>
+<blockquote><p>"Add quiet rain throughout the scene and a creak when the door opens." (장면 내내 잔잔한 빗소리를 깔고, 문이 열릴 때 삐걱이는 소리를 넣어줘.)</p></blockquote>
+<p>결과를 다듬는 것도 문장이다. "빗소리는 더 작게, 천둥은 2초 늦게"처럼 바꾸고 싶은 점을 말하면 된다. 타임라인을 직접 끌어다 맞추는 대신 대화로 믹싱하는 방식이다.</p>
+<p><img src="/assets/images/articles/ai-news/7/sound-layers.webp" alt="영상 편집 화면에서 빗소리, 천둥, 기악, 음성 네 개의 오디오 트랙이 겹쳐 하나의 스테레오 파형으로 합쳐지는 삽화"></p>
+<p><em>삽화: 효과음·앰비언스·기악·음성을 레이어로 쌓는 개념을 생성한 이미지다.</em></p>
+
+<h2>한국에서도 쓸 수 있나</h2>
+<p>결론부터 말하면 한국도 대상이다. OpenAI 도움말은 사운드 생성이 <strong>전 세계 모든 유료 ChatGPT 플랜</strong>에 웹과 데스크톱으로 제공되며, 자격 있는 사용자에게 기본 활성화된다고 밝힌다. 한국만 제외된다는 안내는 없다. 다만 이런 기능은 보통 순차 배포라 계정마다 열리는 시점이 다를 수 있고, 관리형 워크스페이스에서는 관리자가 접근을 막아 둘 수 있어 그 경우 관리자에게 확인하라고 안내한다. 모바일 앱은 공식 문서에 언급이 없으니 웹이나 데스크톱 앱에서 찾는 편이 맞다.</p>
+
+<h2>특정 모델 전용인가</h2>
+<p>여기가 헷갈리기 쉬운 부분이다. 소리를 실제로 만드는 것은 <strong>사운드 생성 전용으로 학습된 별도 모델</strong>이다. Sound System Card에 따르면 이 모델은 텍스트에서 오디오를 생성하도록 특화 학습됐다. 그리고 이 기능은 추론 모델 전반에서 작동한다고 OpenAI 개발자 커뮤니티 공지가 밝힌다. 즉 특정 채팅 모델 하나에만 묶인 기능이 아니다.</p>
+<p>다만 조합에 따라 강해지는 지점이 있다. <strong>GPT-6.3 Astra</strong>와 함께 쓰면 장면을 보고 소리를 들으면서 시각적 큐에 맞춰 효과음을 동기화하고, 개별 효과부터 전체 사운드스케이프까지 다듬을 수 있어 특히 강력하다고 한다. Astra는 Plus 이상 플랜에서 제공되므로, 가장 낮은 유료 플랜인 Go에서는 사운드 생성 자체는 되지만 Astra와의 장면 동기화 조합은 쓸 수 없다.</p>
+
+<h2>쓸 수 있는 조건</h2>
+<table>
+<thead><tr><th>항목</th><th>조건</th></tr></thead>
+<tbody>
+<tr><td>플랜</td><td>모든 유료 ChatGPT 플랜(Go 이상). 무료 플랜은 제외</td></tr>
+<tr><td>지역</td><td>전 세계 배포, 한국 포함. 계정별 순차 적용 가능</td></tr>
+<tr><td>환경</td><td>웹·데스크톱. ChatGPT에서는 Work + 높은 추론 필요, Instant에서는 불가. Codex에서도 가능</td></tr>
+<tr><td>기본값</td><td>자격 있는 사용자에게 기본 활성화. 사용량 제한 적용</td></tr>
+<tr><td>API</td><td>현재 미지원</td></tr>
+</tbody>
+</table>
+
+<h2>되는 것과 안 되는 것</h2>
+<table>
+<thead><tr><th>요청</th><th>가능 여부</th></tr></thead>
+<tbody>
+<tr><td>효과음·앰비언스 생성과 레이어링</td><td>가능</td></tr>
+<tr><td>기악 연주곡(악기·분위기·타이밍 지정)</td><td>가능</td></tr>
+<tr><td>합성 음성 대사·내레이션</td><td>가능</td></tr>
+<tr><td>완성곡, 가사, 가창</td><td>불가</td></tr>
+<tr><td>특정 아티스트 스타일 모방</td><td>불가</td></tr>
+<tr><td>보이스 클로닝</td><td>불가</td></tr>
+<tr><td>업로드한 오디오 편집·노이즈 제거·레퍼런스 사용</td><td>불가. 텍스트에서 새 오디오만 생성</td></tr>
+</tbody>
+</table>
+<p>즉 Suno 같은 완성곡 생성기나 음성 복제 도구가 아니다. 프로젝트에 필요한 소리를 그 자리에서 만들어 붙이는 사운드 디자인 도구에 가깝다.</p>
+
+<h2>사용 순서</h2>
+<ol>
+<li>웹이나 데스크톱 앱에서 ChatGPT를 열고 <strong>Work</strong>에서 높은 추론을 켠다. 또는 Codex 프로젝트를 연다.</li>
+<li>원하는 소리와 재생 시점을 한 문장에 적는다. 예: "숲 배경음을 깔고, 캐릭터가 코인을 먹을 때마다 맑은 종소리를 넣어줘."</li>
+<li>최신 버전을 볼륨을 켜고 재생해 확인한다. 소리가 안 나면 특정 소리를 콕 집어 다시 요청한다.</li>
+<li>"배경음은 더 작게", "종소리는 1초 늦게"처럼 한 번에 하나씩 조정한다.</li>
+</ol>
+
+<h2>프롬프트 예시</h2>
+<ul>
+<li>게임: "Add a soft forest ambience, a coin chime each time the character collects a coin, and a short orchestral sting when the boss appears."</li>
+<li>영상: "Add quiet rain throughout the scene and a clap of thunder when the sky lights up."</li>
+<li>내레이션: 대본을 주고 합성 음성으로 읽게 한 뒤, 배경에 잔잔한 피아노 기악을 깔아 달라고 요청한다. 음성은 대본이 있어야 안정적으로 생성된다고 System Card가 밝힌다.</li>
+</ul>
+<p><img src="/assets/images/articles/ai-news/7/game-sound.webp" alt="인디 게임 개발자의 모니터에서 검 휘두르는 소리, 코인 소리, 발소리, 숲 배경음, 현악 선율이 빛나는 파형으로 흘러나오는 삽화"></p>
+<p><em>삽화: 게임 프로젝트에 효과음과 배경음을 붙이는 장면을 생성한 이미지다.</em></p>
+
+<h2>게임·영상 제작 관점에서</h2>
+<p>가장 반가운 쪽은 프로토타입 단계다. 화면과 움직임은 만들었는데 소리가 없어 밋밋한 상태, 임시 효과음을 찾아다니느라 흐름이 끊기는 상태를 줄여 준다. Codex 안에서 코드와 함께 소리를 만들 수 있으니, 점프·공격·획득 같은 이벤트에 맞는 효과음을 그 자리에서 붙여 보고 바로 플레이해 확인할 수 있다. 영상도 마찬가지다. 장면 설명과 시점을 주면 빗소리 같은 앰비언스 위에 천둥 같은 포인트 효과음을 얹는 식의 작업이 대화로 끝난다.</p>
+<p>주의할 점도 있다. 생성된 모든 클립에는 Google DeepMind의 <strong>SynthID</strong> 비가청 워터마크가 들어간다. 아주 짧은 클립이나 다른 소리와 섞인 경우 탐지가 어려울 수 있다고 OpenAI도 밝힌다. 상업적 사용 범위는 이번 공식 문서에서 구체적으로 확인되지 않았으니, 수익이 걸린 프로젝트에 넣기 전에는 OpenAI 약관과 플랜 조건을 따로 확인하는 편이 안전하다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>무료 플랜에서도 되나요?</h3>
+<p>안 된다. 유료 플랜 전용이고 가장 낮은 단계인 Go부터 포함된다.</p>
+<h3>노래를 만들 수 있나요?</h3>
+<p>완성곡·가사·가창은 지원하지 않는다. 악기와 분위기, 타이밍을 설명하는 기악 연주곡만 된다.</p>
+<h3>내 목소리를 복제할 수 있나요?</h3>
+<p>보이스 클로닝은 지원하지 않는다. 대사·내레이션은 합성 음성으로 생성된다.</p>
+<h3>API로 호출할 수 있나요?</h3>
+<p>현재는 안 된다. ChatGPT Work와 Codex 안에서만 쓸 수 있다.</p>
+<h3>소리가 안 나오면요?</h3>
+<p>특정 소리를 콕 집어 요청한 뒤 최신 버전을 볼륨을 켜고 재생해 보라고 도움말이 안내한다. ChatGPT라면 Instant가 아니라 Work에서 높은 추론이 켜져 있는지도 확인해야 한다.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI Help Center, ChatGPT release notes</a> (2026-12-23 항목)</li>
+<li><a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex">OpenAI Help Center, Generating sound in ChatGPT and Codex</a></li>
+<li><a href="https://deploymentsafety.openai.com/sound">OpenAI, Sound System Card</a></li>
+<li><a href="https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015">OpenAI Developer Community, Sound generation in ChatGPT and Codex</a> (2026-12-24)</li>
+</ul>
+<p>확인 날짜: 2026-12-26. 관련 글: <a href="/articles/ai-news/6">뇌에서 영화를 복원한 Meta의 실험</a></p>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>OpenAI has added sound generation to ChatGPT. The December 23, 2026 entry in the ChatGPT release notes, "Add sound to your projects in ChatGPT and Codex," lets you describe a sound in text and get realistic sound effects, ambience, instrumental music, and spoken dialogue or narration in high-fidelity stereo, layered into your project. It fills the audio gap in videos, animations, and games.</p>
+<p><img src="/assets/images/articles/ai-news/7/cover.webp" alt="Concept illustration of glowing sound waves flowing from a chat window into rain, thunder, strings, and a microphone"></p>
+<p><em>Cover image is a generated illustration, not a product screenshot.</em></p>
+
+<h2>What was added</h2>
+<p>The core idea is layering four kinds of sound in one project: realistic sound effects, scene-wide ambience, instrumental music without lyrics, and dialogue or narration in synthetic voices. You can add sound to an existing project or start a new one with audio in mind.</p>
+<p>Usage is simple: describe the sound and when it should play. OpenAI's example:</p>
+<blockquote><p>"Add quiet rain throughout the scene and a creak when the door opens."</p></blockquote>
+<p>Refinement works the same way. Say "make the rain quieter and delay the thunder by two seconds" instead of dragging clips on a timeline. Mixing becomes a conversation.</p>
+<p><img src="/assets/images/articles/ai-news/7/sound-layers.webp" alt="Illustration of four audio tracks — rain, thunder, instrumental music, and voice — merging into one stereo waveform in an editing timeline"></p>
+<p><em>Generated illustration of layering effects, ambience, music, and speech.</em></p>
+
+<h2>Is it available in Korea?</h2>
+<p>Yes. OpenAI's help article says sound generation is available <strong>globally on all paid ChatGPT plans</strong> on web and desktop, enabled by default for eligible users. Nothing excludes Korea. Rollouts can still reach accounts at different times, and in managed workspaces an admin may control access, so check with your administrator if it does not appear. The official docs mention web and desktop, not the mobile apps.</p>
+
+<h2>Is it tied to a specific model?</h2>
+<p>This is the confusing part. The audio itself comes from a <strong>dedicated model trained specifically for sound generation</strong>, according to the Sound System Card. The feature works across reasoning models, per OpenAI's developer community announcement, so it is not locked to one chat model.</p>
+<p>The pairing matters, though. With <strong>GPT-6.3 Astra</strong>, which can see and hear your scene, OpenAI says you can sync sounds to visual cues and refine everything from a single effect to a full layered soundscape. Astra is available on Plus and above, so the entry paid plan, Go, gets sound generation but not the Astra scene-sync combination.</p>
+
+<h2>Availability conditions</h2>
+<table>
+<thead><tr><th>Item</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><td>Plans</td><td>All paid ChatGPT plans, starting with Go. Free is excluded</td></tr>
+<tr><td>Region</td><td>Global rollout, including Korea. Account timing may vary</td></tr>
+<tr><td>Where</td><td>Web and desktop. In ChatGPT, Work with higher reasoning; not available in Instant. Also in Codex</td></tr>
+<tr><td>Default</td><td>Enabled by default for eligible users. Usage limits apply</td></tr>
+<tr><td>API</td><td>Not currently available</td></tr>
+</tbody>
+</table>
+
+<h2>What it can and cannot do</h2>
+<table>
+<thead><tr><th>Request</th><th>Supported?</th></tr></thead>
+<tbody>
+<tr><td>Sound effects and ambience, layered</td><td>Yes</td></tr>
+<tr><td>Instrumental music (instruments, mood, timing)</td><td>Yes</td></tr>
+<tr><td>Dialogue and narration in synthetic voices</td><td>Yes</td></tr>
+<tr><td>Standalone songs, lyrics, singing</td><td>No</td></tr>
+<tr><td>Music in a specific artist's style</td><td>No</td></tr>
+<tr><td>Voice cloning</td><td>No</td></tr>
+<tr><td>Edit uploaded audio, remove noise, use a clip as reference</td><td>No. New audio from text only</td></tr>
+</tbody>
+</table>
+<p>In other words, this is not a finished-song generator or a voice-cloning tool. It is a sound-design tool that creates the audio your project needs, in place.</p>
+
+<h2>How to use it</h2>
+<ol>
+<li>Open ChatGPT on web or desktop and use <strong>Work</strong> with higher reasoning enabled, or open a Codex project.</li>
+<li>Describe the sound and when it should play in one sentence, e.g. "Add a soft forest ambience and a clear chime each time the character collects a coin."</li>
+<li>Play the latest version with the volume on. If it is silent, ask for one specific sound.</li>
+<li>Adjust one thing at a time: "make the ambience quieter," "delay the chime by one second."</li>
+</ol>
+
+<h2>Prompt examples</h2>
+<ul>
+<li>Game: "Add a soft forest ambience, a coin chime each time the character collects a coin, and a short orchestral sting when the boss appears."</li>
+<li>Video: "Add quiet rain throughout the scene and a clap of thunder when the sky lights up."</li>
+<li>Narration: provide a script for the synthetic voice, then ask for a quiet instrumental piano bed underneath. The System Card notes speech works from a user-supplied script.</li>
+</ul>
+<p><img src="/assets/images/articles/ai-news/7/game-sound.webp" alt="Illustration of sword whoosh, coin chime, footsteps, forest ambience, and strings flowing as glowing waveforms from an indie game monitor"></p>
+<p><em>Generated illustration of adding sound to a game project.</em></p>
+
+<h2>For game and video makers</h2>
+<p>The biggest win is the prototype stage. Screens and movement exist but the project feels flat without sound, and hunting for placeholder effects breaks flow. Inside Codex you can generate a jump, attack, or pickup sound next to the code and playtest immediately. For video, describing the scene and timing gets you an ambience bed with point effects on top, adjusted conversationally.</p>
+<p>Two caveats. Every generated clip carries an imperceptible <strong>SynthID</strong> watermark from Google DeepMind, which OpenAI notes can be harder to detect in very short or heavily mixed clips. And the official pages checked here do not spell out commercial-use terms, so check OpenAI's terms and your plan conditions before shipping generated sound in a revenue project.</p>
+
+<h2>FAQ</h2>
+<h3>Does the free plan get it?</h3>
+<p>No. It is paid-only, starting with Go.</p>
+<h3>Can it make songs?</h3>
+<p>No standalone songs, lyrics, or singing. Instrumental music only, described by instruments, mood, and timing.</p>
+<h3>Can it clone my voice?</h3>
+<p>No. Dialogue and narration use synthetic voices; voice cloning is not supported.</p>
+<h3>Is there an API?</h3>
+<p>Not currently. It lives in ChatGPT Work and Codex.</p>
+<h3>What if my project plays without sound?</h3>
+<p>Ask for a specific sound, then play the latest version with the volume on. In ChatGPT, also confirm you are in Work with higher reasoning, not Instant.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI Help Center, ChatGPT release notes</a> (December 23, 2026 entry)</li>
+<li><a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex">OpenAI Help Center, Generating sound in ChatGPT and Codex</a></li>
+<li><a href="https://deploymentsafety.openai.com/sound">OpenAI, Sound System Card</a></li>
+<li><a href="https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015">OpenAI Developer Community, Sound generation in ChatGPT and Codex</a> (December 24, 2026)</li>
+</ul>
+<p>Checked: December 26, 2026. Related: <a href="/articles/ai-news/6">Meta rebuilt a movie from a brain scan</a></p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gemini 에이전트 한국 무료 출시: 먼저 말을 거는 ai 비서 켜는 법과 주의점 gemini agent launches free in south korea: how to turn on google's proactive ai assistant gemini 에이전트 제미나이 에이전트 google ai ai 에이전트 gemini helium gemini live gemini agent korea agentic ai ai news"><a class="card-link" href="/articles/ai-news/9"><div class="card-image"><img src="/assets/images/articles/ai-news/9/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-26T04:00:00.000Z">2026년 12월 26일</time><span class="read-count"><span data-post-views="/articles/ai-news/9">—</span> reads</span></div><h2 data-site-title data-ko="Gemini 에이전트 한국 무료 출시: 먼저 말을 거는 AI 비서 켜는 법과 주의점" data-en="Gemini Agent Launches Free in South Korea: How to Turn On Google's Proactive AI Assistant">Gemini 에이전트 한국 무료 출시: 먼저 말을 거는 AI 비서 켜는 법과 주의점</h2><p>구글이 2026년 12월 14일 한국·미국·캐나다·호주에 무료로 내놓은 Gemini 에이전트의 연속 대화, 아침 브리핑, 선제 알림, 백그라운드 작업과 12월 18일 기본 모델이 된 Gemini Helium, 켜는 조건과 주의점을 공식 발표 기준으로 정리했다.</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="ai 스마트글래스 부정시험, 수능 10년 응시 제한까지: 사례와 대학·시험기관 대응 ai smart glasses exam cheating in korea: cases, 10-year csat ban, and university responses ai 부정시험 스마트글래스 ai 안경 수능 부정행위 시험 감독 smart glasses cheating ai exam cheating csat ban ai news"><a class="card-link" href="/articles/ai-news/8"><div class="card-image"><img src="/assets/images/articles/ai-news/8/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-26T00:52:31.000Z">2026년 12월 26일</time><span class="read-count"><span data-post-views="/articles/ai-news/8">—</span> reads</span></div><h2 data-site-title data-ko="AI 스마트글래스 부정시험, 수능 10년 응시 제한까지: 사례와 대학·시험기관 대응" data-en="AI Smart Glasses Exam Cheating in Korea: Cases, 10-Year CSAT Ban, and University Responses">AI 스마트글래스 부정시험, 수능 10년 응시 제한까지: 사례와 대학·시험기관 대응</h2><p>토익·국가자격시험·대학 논술·수능까지 번진 AI 스마트글래스 부정시험 사례와, 10년 응시 제한 법 개정, 안경 검사·전파 탐지 등 대학과 시험기관의 대응을 정리했다. English version included: AI smart glasses cheating</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="뇌에서 영화를 복원한 meta의 실험, 그리고 언어가 필요 없어지는 날에 대한 생각 meta rebuilt a movie from a brain scan — and what if language becomes unnecessary? meta brain perception decoder fmri 뇌 디코딩 brain decoding 생성형 ai generative ai 블랙미러 black mirror crocodile 특이점 singularity 언어 language ai news"><a class="card-link" href="/articles/ai-news/6"><div class="card-image"><img src="/assets/images/articles/ai-news/6/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-25T17:19:18.000Z">2026년 12월 26일</time><span class="read-count"><span data-post-views="/articles/ai-news/6">—</span> reads</span></div><h2 data-site-title data-ko="뇌에서 영화를 복원한 Meta의 실험, 그리고 언어가 필요 없어지는 날에 대한 생각" data-en="Meta Rebuilt a Movie From a Brain Scan — and What If Language Becomes Unnecessary?">뇌에서 영화를 복원한 Meta의 실험, 그리고 언어가 필요 없어지는 날에 대한 생각</h2><p>Meta FAIR의 Brain Perception Decoder가 fMRI 뇌 활동만으로 본 영화의 장면·소리·대사를 복원한 실험과 그 한계, 블랙미러 &#39;Crocodile&#39;의 기억 재생 장치, 그리고 언어의 불완전성과 뇌-뇌 소통, 특이점 이후의 미래에 대한 </p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

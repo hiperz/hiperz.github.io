@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션) | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="PostgreSQL에서 중첩 SELECT 대신 임시 테이블(CREATE TEMP TABLE)에 중간 결과를 저장해 JOIN 성능을 높이는 방법과 ON COMMIT PRESERVE/DELETE ROWS, DROP 옵션을 정리했습니다. English version"><link rel="canonical" href="https://hiperz.github.io/articles/sql/56/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)"><meta property="og:description" content="PostgreSQL에서 중첩 SELECT 대신 임시 테이블(CREATE TEMP TABLE)에 중간 결과를 저장해 JOIN 성능을 높이는 방법과 ON COMMIT PRESERVE/DELETE ROWS, DROP 옵션을 정리했습니다. English version"><meta property="og:url" content="https://hiperz.github.io/articles/sql/56/"><meta property="og:type" content="article"><meta property="article:published_time" content="2025-02-05T16:23:42.035Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="PostgreSQL"><meta property="article:tag" content="SQL"><meta property="article:tag" content="Temporary Table"><meta property="article:tag" content="Performance Optimization"><meta property="article:tag" content="Nested Select"><meta property="article:tag" content="ON COMMIT"><meta property="article:tag" content="임시 테이블"><meta property="article:tag" content="성능 최적화"><meta property="article:tag" content="중첩 SELECT"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)"><meta name="twitter:description" content="PostgreSQL에서 중첩 SELECT 대신 임시 테이블(CREATE TEMP TABLE)에 중간 결과를 저장해 JOIN 성능을 높이는 방법과 ON COMMIT PRESERVE/DELETE ROWS, DROP 옵션을 정리했습니다. English version"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" aria-current="location" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)","datePublished":"2025-02-05T16:23:42.035Z","mainEntityOfPage":"https://hiperz.github.io/articles/sql/56/","dateModified":"2026-12-25T00:00:00.000Z","description":"PostgreSQL에서 중첩 SELECT 대신 임시 테이블(CREATE TEMP TABLE)에 중간 결과를 저장해 JOIN 성능을 높이는 방법과 ON COMMIT PRESERVE/DELETE ROWS, DROP 옵션을 정리했습니다. English version","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/sql">SQL</a></div><header class="article-header"><div class="meta"><span class="tag">SQL</span><time datetime="2025-02-05T16:23:42.035Z">2025년 2월 6일</time><span>6 min read</span><span><b data-post-views="/articles/sql/56">—</b> reads</span></div><h1 data-site-title data-ko="[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)" data-en="[PostgreSQL] Optimizing SQL Queries with Temporary Tables">[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)</h1><p class="deck" data-site-title data-ko="[PostgreSQL] Optimizing SQL Queries with Temporary Tables" data-en="[PostgreSQL] 임시 테이블로 SQL 쿼리 최적화하기 (ON COMMIT 옵션)">[PostgreSQL] Optimizing SQL Queries with Temporary Tables</p><div class="article-tags"><span>PostgreSQL</span><span>SQL</span><span>Temporary Table</span><span>Performance Optimization</span><span>Nested Select</span><span>ON COMMIT</span><span>임시 테이블</span><span>성능 최적화</span><span>중첩 SELECT</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#problem-with-nested-select">중첩 SELECT 쿼리의 문제</a></li>
+    <li><a href="#using-temporary-tables">최적화를 위한 임시 테이블 사용</a></li>
+    <li><a href="#creating-a-temporary-table">PostgreSQL에서 임시 테이블 만들기</a></li>
+    <li><a href="#on-commit-options">ON COMMIT 옵션</a></li>
+    <li><a href="#official-documentation">공식 문서</a></li>
+</ul>
+
+<h2 id="problem-with-nested-select">중첩 SELECT 쿼리의 문제</h2>
+<p>복잡한 SQL 쿼리를 하나의 문장으로 작성할 때는 중첩 SELECT 쿼리를 사용해야 할 수 있습니다. 이런 쿼리는 대개 추가 JOIN 연산을 유발하며, 연산 비용이 높아 실행 시간이 크게 늘어날 수 있습니다.</p><br>
+
+<h2 id="using-temporary-tables">최적화를 위한 임시 테이블 사용</h2>
+<p>중첩 SELECT로 인한 성능 문제를 피하려면, 중간 쿼리 결과를 저장할 임시 테이블을 만들 수 있습니다. 대신 이 임시 테이블에 JOIN 연산을 수행하면 데이터를 훨씬 빠르게 조회할 수 있습니다.</p><br>
+
+<h2 id="creating-a-temporary-table">PostgreSQL에서 임시 테이블 만들기</h2>
+<p>PostgreSQL에서는 다음 구문으로 임시 테이블을 만들 수 있습니다:</p>
+<pre><code>CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+);</code></pre>
+<br>
+
+<h2 id="on-commit-options">ON COMMIT 옵션</h2>
+<p>MSSQL과 달리 PostgreSQL에서는 임시 테이블을 만들 때 추가 옵션을 지정할 수 있습니다:</p>
+
+<pre><code>-- 기본적으로 테이블은 트랜잭션 간에도 행을 유지합니다.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT PRESERVE ROWS;
+
+-- 트랜잭션이 커밋될 때 모든 행을 삭제하지만 테이블은 남습니다.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT DELETE ROWS;
+
+-- 트랜잭션이 커밋될 때 테이블을 완전히 삭제합니다.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT DROP;</code></pre>
+<br>
+
+<h2 id="official-documentation">공식 문서</h2>
+<p>자세한 내용은 PostgreSQL 공식 문서를 참고하세요:
+<a href="https://www.postgresql.org/docs/current/sql-createtable.html" target="_blank" rel="noopener">PostgreSQL CREATE TABLE 문서</a></p><br>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#problem-with-nested-select-en">Problem with Nested Select Queries</a></li>
+    <li><a href="#using-temporary-tables-en">Using Temporary Tables for Optimization</a></li>
+    <li><a href="#creating-a-temporary-table-en">Creating a Temporary Table in PostgreSQL</a></li>
+    <li><a href="#on-commit-options-en">ON COMMIT Options</a></li>
+    <li><a href="#official-documentation-en">Official Documentation</a></li>
+</ul>
+
+<h2 id="problem-with-nested-select-en">Problem with Nested Select Queries</h2>
+<p>When writing complex SQL queries in a single statement, you may need to use nested select queries. These queries often lead to additional JOIN operations, which can significantly increase execution time due to high computational costs.</p><br>
+
+<h2 id="using-temporary-tables-en">Using Temporary Tables for Optimization</h2>
+<p>To avoid performance issues with nested selects, you can create temporary tables to store intermediate query results. By performing JOIN operations on these temporary tables instead, you can retrieve data much faster.</p><br>
+
+<h2 id="creating-a-temporary-table-en">Creating a Temporary Table in PostgreSQL</h2>
+<p>In PostgreSQL, you can create a temporary table using the following syntax:</p>
+<pre><code>CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+);</code></pre>
+<br>
+
+<h2 id="on-commit-options-en">ON COMMIT Options</h2>
+<p>Unlike MSSQL, PostgreSQL allows additional options when creating temporary tables:</p>
+
+<pre><code>-- By default, the table preserves rows across transactions.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT PRESERVE ROWS;
+
+-- Deletes all rows when the transaction is committed, but the table remains.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT DELETE ROWS;
+
+-- Drops the table entirely upon transaction commit.
+CREATE TEMP TABLE temp_test
+(
+  "Id" INT,
+  "Name" TEXT
+)
+ON COMMIT DROP;</code></pre>
+<br>
+
+<h2 id="official-documentation-en">Official Documentation</h2>
+<p>For more details, refer to the official PostgreSQL documentation:
+<a href="https://www.postgresql.org/docs/current/sql-createtable.html" target="_blank" rel="noopener">PostgreSQL CREATE TABLE Documentation</a></p><br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[mssql] 트리거 활성화/비활성화하기 (enable/disable trigger) [mssql] activate/deactivate trigger trigger activate trigger disable trigger alter table sql database management 트리거 트리거 활성화 트리거 비활성화 sql"><a class="card-link" href="/articles/sql/81"><div class="card-image code-art"><span>SQL</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">SQL</span><time datetime="2025-02-05T16:26:28.157Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/sql/81">—</span> reads</span></div><h2 data-site-title data-ko="[MSSQL] 트리거 활성화/비활성화하기 (ENABLE/DISABLE TRIGGER)" data-en="[MSSQL] Activate/Deactivate Trigger">[MSSQL] 트리거 활성화/비활성화하기 (ENABLE/DISABLE TRIGGER)</h2><p>MSSQL(SQL Server)에서 ALTER TABLE ... ENABLE TRIGGER와 DISABLE TRIGGER 명령으로 테이블 트리거를 활성화하고 비활성화하는 방법을 정리했습니다. English version included: how to activ</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[mysql] mysql 5 리플리케이션(복제) 설정 방법: master-slave 구성 [mysql] how to use replication in mysql 5 mysql replication master-slave database mysql configuration replication setup database clustering 리플리케이션 복제 데이터베이스 sql"><a class="card-link" href="/articles/sql/80"><div class="card-image"><img src="/assets/images/articles/sql/80/bqYGmZ_btsrf3pRZLf_1jC4eIZrKQdKEXKrDecvBk_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">SQL</span><time datetime="2025-02-05T16:25:35.169Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/sql/80">—</span> reads</span></div><h2 data-site-title data-ko="[MySQL] MySQL 5 리플리케이션(복제) 설정 방법: Master-Slave 구성" data-en="[MySQL] How to Use Replication in MySQL 5">[MySQL] MySQL 5 리플리케이션(복제) 설정 방법: Master-Slave 구성</h2><p>MySQL 5에서 Master-Slave 리플리케이션을 설정하는 방법(my.ini의 server-id와 log-bin, 데이터 폴더 복사, CHANGE MASTER TO, SHOW SLAVE STATUS 확인)을 정리했습니다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[postgresql] json_array_elements() 사용법: json 배열을 행으로 펼치기 [postgresql] using json_array_elements() postgresql json json_array_elements sql database json 배열 데이터베이스 sql"><a class="card-link" href="/articles/sql/14"><div class="card-image"><img src="/assets/images/articles/sql/14/beMDvK_btrV85daX7i_eBGunyfSfAdGMNSk76Kadk_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">SQL</span><time datetime="2025-02-05T16:22:21.891Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/sql/14">—</span> reads</span></div><h2 data-site-title data-ko="[PostgreSQL] json_array_elements() 사용법: JSON 배열을 행으로 펼치기" data-en="[PostgreSql] Using json_array_elements()">[PostgreSQL] json_array_elements() 사용법: JSON 배열을 행으로 펼치기</h2><p>PostgreSQL json_array_elements() 함수로 JSON 배열 요소를 행으로 펼쳐 조회하는 방법과 예제 쿼리, 실행 결과를 정리했습니다. English version included: using json_array_elements() to e</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

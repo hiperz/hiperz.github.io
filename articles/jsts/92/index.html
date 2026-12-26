@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Angular][Google Search Console] 리디렉션 문제 해결 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu"><link rel="canonical" href="https://hiperz.github.io/articles/jsts/92/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[Angular][Google Search Console] 리디렉션 문제 해결"><meta property="og:description" content="Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu"><meta property="og:url" content="https://hiperz.github.io/articles/jsts/92/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png"><meta property="og:image:alt" content="[Angular][Google Search Console] 리디렉션 문제 해결"><meta property="article:published_time" content="2025-02-04T12:27:35.490Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="SEO"><meta property="article:tag" content="Angular"><meta property="article:tag" content="GitHub"><meta property="article:tag" content="Redirection Error"><meta property="article:tag" content="Lighthouse"><meta property="article:tag" content="Custom URL Serializer"><meta property="article:tag" content="리디렉션 오류"><meta property="article:tag" content="검색 콘솔"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[Angular][Google Search Console] 리디렉션 문제 해결"><meta name="twitter:description" content="Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" aria-current="location" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[Angular][Google Search Console] 리디렉션 문제 해결","datePublished":"2025-02-04T12:27:35.490Z","mainEntityOfPage":"https://hiperz.github.io/articles/jsts/92/","dateModified":"2026-12-25T00:00:00.000Z","description":"Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu","image":"https://hiperz.github.io/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/jsts">JavaScript/TypeScript</a></div><header class="article-header"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span>13 min read</span><span><b data-post-views="/articles/jsts/92">—</b> reads</span></div><h1 data-site-title data-ko="[Angular][Google Search Console] 리디렉션 문제 해결" data-en="[Angular][Google Search Console] Redirect issue">[Angular][Google Search Console] 리디렉션 문제 해결</h1><p class="deck" data-site-title data-ko="[Angular][Google Search Console] Redirect issue" data-en="[Angular][Google Search Console] 리디렉션 문제 해결">[Angular][Google Search Console] Redirect issue</p><div class="article-tags"><span>SEO</span><span>Angular</span><span>GitHub</span><span>Redirection Error</span><span>Lighthouse</span><span>Custom URL Serializer</span><span>리디렉션 오류</span><span>검색 콘솔</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+  <li><a href="#seo-issues-ko">Angular와 GitHub 호스팅에서의 SEO 문제</a></li>
+  <li><a href="#solution-ko">해결 방법 (Angular 19 기준)</a></li>
+</ul>
+
+<h3 id="seo-issues-ko">Angular와 GitHub 호스팅에서의 SEO 문제</h3>
+<p class="my-2">
+  &nbsp;Angular로 개인 블로그(<a href="https://hiperz.github.io" target="_blank" rel="noopener">https://hiperz.github.io</a>)를 만들고 Github에 호스팅하면서 SEO(검색 엔진 최적화)에 대한 지식이 부족해 여러 문제를 겪었습니다. 그중 하나는 Google Search Console에서 특정 URL의 색인 생성을 요청했는데 리디렉션 오류로 거부된 경우였습니다.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png" alt="Google Search Console에서 리디렉션 오류로 색인 생성이 거부된 화면">
+</p>
+<p class="my-3">
+  &nbsp;처음에는 이것이 무엇을 의미하는지 이해하지 못해 그대로 두었습니다. 하지만 문제가 계속되어 "자세히 알아보기" 링크를 클릭했고 다음 안내를 확인했습니다.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/csoCJd_btsL49h9WAD_L3pAJINZ1eKj9OwK33cRF0_img.png" alt="리디렉션 문제에 대한 Google Search Console 안내 화면">
+</p>
+<p class="my-2">
+  &nbsp;메시지에서는 리디렉션 문제를 조사하기 위해 Lighthouse를 사용하라고 안내했고, 그래서 Lighthouse를 클릭했습니다.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/Azljd_btsL3hWp37G_IwWofw9ER8TrdsNHjQkI9K_img.png" alt="Chrome 개발자 도구의 Lighthouse 탭 화면">
+</p>
+<p class="my-2">
+  &nbsp;알고 보니 Chrome 브라우저의 개발자 도구 중 하나였는데 제가 놓치고 있던 것이었습니다. Chrome 브라우저에서 F12를 눌러 개발자 도구 패널을 열고 Lighthouse 탭을 선택한 뒤 "페이지 로드 분석" 버튼을 클릭하면 자동으로 분석해 결과를 제공합니다. 따라서 Lighthouse 도구 사용법에 대한 자세한 설명은 생략하겠습니다.
+</p>
+<p class="my-2">
+  &nbsp;Chrome 브라우저의 Lighthouse로 리디렉션 오류가 있는 실제 페이지를 분석했을 때 리디렉션 문제를 지적했습니다. 이 문제의 주된 원인은 Angular 앱을 Github에 호스팅하는 동안 Github 서버가 특정 URL로 이동할 때 URL 끝에 항상 슬래시(/)를 붙였기 때문입니다. 이로 인해 Angular 라우터가 슬래시가 붙은 URL을 슬래시가 없는 URL로 리디렉션했습니다.
+</p><br>
+
+<h2 id="solution-ko">해결 방법 (Angular 19 기준)</h2>
+<h3>1. custom-url-serializer.ts 파일 생성</h3>
+<p class="my-2">다음 코드로 원하는 위치에 custom-url-serializer.ts 파일을 생성하세요.</p>
+<pre id="code_1738345257050-ko" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>
+import { UrlTree, DefaultUrlSerializer } from '@angular/router';
+
+export class CustomUrlSerializer extends DefaultUrlSerializer {
+    override serialize(urlTree: UrlTree): string {
+        return this.appendTrailingSlash(super.serialize(urlTree));
+    }
+
+    private appendTrailingSlash(url: string): string {
+        const splitOn = url.indexOf('?') &gt; -1 ? '?' : '#';
+        const pathArr = url.split(splitOn);
+
+        if (!pathArr[0].endsWith('/')) {
+            let fileName: string = url.substring(url.lastIndexOf('/') + 1);
+            if (fileName.indexOf('.') === -1) {
+                pathArr[0] += '/';
+            }
+        }
+
+        return pathArr.join(splitOn);
+    }
+}</code></pre>
+<p class="my-2">
+  [코드 출처]:
+  <a href="https://github.com/angular/angular/issues/16051#issuecomment-575346573" target="_blank" rel="noopener">https://github.com/angular/angular/issues/16051#issuecomment-575346573</a>
+</p><br>
+
+<h3 class="mt-3">2. app.config.ts 수정</h3>
+<pre id="code_1738345388792-ko" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>...
+import { CustomUrlSerializer } from './ts-libs/custom-url-serializer';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        { provide: UrlSerializer, useClass: CustomUrlSerializer },
+        ...
+    ],
+};</code></pre>
+<p class="my-2">
+  &nbsp;CustomUrlSerializer를 적용하면 URL이 항상 슬래시(/)로 끝나게 되고, 리디렉션으로 인해 같은 페이지가 두 번 로드되는 문제가 해결됩니다.
+</p>
+<p class="my-2">&nbsp;또한 Angular는 URL을 처리할 때 끝 슬래시를 제거하는 함수를 제공합니다.</p>
+<pre id="code_1738346433319-ko" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>import { Location } from '@angular/common';
+
+export class BlaBlaComponent implements OnInit {
+    constructor(
+        private router: Router,
+    ) {
+
+    ...
+    const url = Location.stripTrailingSlash(this.router.url);
+    ...
+
+    }
+}</code></pre>
+<p class="my-2">
+  &nbsp;Angular SPA로 웹 앱을 호스팅하면서 리디렉션 문제를 겪는 분들께 도움이 되길 바랍니다.
+</p><br>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#seo-issues">SEO Issues with Angular and GitHub Hosting</a></li>
+  <li><a href="#solution">Solution (Based on Angular 19)</a></li>
+</ul>
+
+<h3 id="seo-issues">SEO Issues with Angular and GitHub Hosting</h3>
+<p class="my-2">
+  &nbsp;While creating a personal blog (<a href="https://hiperz.github.io" target="_blank" rel="noopener">https://hiperz.github.io</a>) using Angular and hosting it on Github, I encountered several issues due to my lack of knowledge in SEO (Search Engine Optimization). One of them was a case where a request for indexing a specific URL on Google Search Console was rejected due to a redirection error.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png" alt="Google Search Console screen showing indexing rejected due to a redirection error">
+</p>
+<p class="my-3">
+  &nbsp;At first, I didn't understand what this meant, so I left it alone. However, since the issue persisted, I clicked on the "Learn more" link and found the following guidance.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/csoCJd_btsL49h9WAD_L3pAJINZ1eKj9OwK33cRF0_img.png" alt="Google Search Console guidance about the redirection issue">
+</p>
+<p class="my-2">
+  &nbsp;The message suggested using Lighthouse to investigate the redirection issue, so I clicked on Lighthouse.
+</p>
+<p>
+  <img width="60%" src="/assets/images/articles/jsts/92/Azljd_btsL3hWp37G_IwWofw9ER8TrdsNHjQkI9K_img.png" alt="Lighthouse tab in Chrome developer tools">
+</p>
+<p class="my-2">
+  &nbsp;It turned out to be one of the developer tools in the Chrome browser that I had overlooked. By pressing F12 in the Chrome browser to open the developer tools panel, selecting the Lighthouse tab, and clicking the "Analyze page load" button, it automatically analyzes and provides results. Therefore, I will skip the detailed explanation of how to use the Lighthouse tool.
+</p>
+<p class="my-2">
+  &nbsp;When I analyzed the actual page with the redirection error using Lighthouse in my Chrome browser, it pointed out the redirection issue. The main cause of this problem was that while hosting the Angular app on Github, the Github server always appended a slash (/) to the end of the URL when navigating to a specific URL. This caused the Angular router to redirect URLs with trailing slashes to URLs without slashes.
+</p><br>
+
+<h2 id="solution">Solution (Based on Angular 19)</h2>
+<h3>1. Create custom-url-serializer.ts file.</h3>
+<p class="my-2">Create a custom-url-serializer.ts file anywhere with the following code.</p>
+<pre id="code_1738345257050" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>
+import { UrlTree, DefaultUrlSerializer } from '@angular/router';
+
+export class CustomUrlSerializer extends DefaultUrlSerializer {
+    override serialize(urlTree: UrlTree): string {
+        return this.appendTrailingSlash(super.serialize(urlTree));
+    }
+
+    private appendTrailingSlash(url: string): string {
+        const splitOn = url.indexOf('?') &gt; -1 ? '?' : '#';
+        const pathArr = url.split(splitOn);
+
+        if (!pathArr[0].endsWith('/')) {
+            let fileName: string = url.substring(url.lastIndexOf('/') + 1);
+            if (fileName.indexOf('.') === -1) {
+                pathArr[0] += '/';
+            }
+        }
+
+        return pathArr.join(splitOn);
+    }
+}</code></pre>
+<p class="my-2">
+  [Code Source]:
+  <a href="https://github.com/angular/angular/issues/16051#issuecomment-575346573" target="_blank" rel="noopener">https://github.com/angular/angular/issues/16051#issuecomment-575346573</a>
+</p><br>
+
+<h3 class="mt-3">2. Modify app.config.ts</h3>
+<pre id="code_1738345388792" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>...
+import { CustomUrlSerializer } from './ts-libs/custom-url-serializer';
+
+export const appConfig: ApplicationConfig = {
+    providers: [
+        { provide: UrlSerializer, useClass: CustomUrlSerializer },
+        ...
+    ],
+};</code></pre>
+<p class="my-2">
+  &nbsp;By applying CustomUrlSerializer, the URL will always end with a slash (/), and the issue of loading the same page twice due to redirection will be resolved.
+</p>
+<p class="my-2">&nbsp;Additionally, Angular provides a function to remove the trailing slash when processing URLs.</p>
+<pre id="code_1738346433319" class="typescript" data-ke-language="typescript" data-ke-type="codeblock"><code>import { Location } from '@angular/common';
+
+export class BlaBlaComponent implements OnInit {
+    constructor(
+        private router: Router,
+    ) {
+
+    ...
+    const url = Location.stripTrailingSlash(this.router.url);
+    ...
+
+    }
+}</code></pre>
+<p class="my-2">
+  &nbsp;I hope this helps those who are hosting web apps with Angular SPA on Github and experiencing redirection issues.
+</p><br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="nextjs + prisma + planetscale 사용 방법 how to use nextjs + prisma + planetscale planetscale nextjs prisma installation guide database connection 설치 가이드 데이터베이스 연결 next.js 튜토리얼 javascript/typescript"><a class="card-link" href="/articles/jsts/6"><div class="card-image"><img src="/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/6">—</span> reads</span></div><h2 data-site-title data-ko="NextJS + Prisma + PlanetScale 사용 방법" data-en="How to use NextJS + Prisma + PlanetScale">NextJS + Prisma + PlanetScale 사용 방법</h2><p>NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="vs code: javascript/typescript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리) vs code: remove unused imports in javascript and typescript (shortcut and on save) javascript typescript vscode unused imports shortcuts 사용하지 않는 import 제거 단축키 저장 시 자동 정리 javascript/typescript"><a class="card-link" href="/articles/jsts/58"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:30:15.625Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/58">—</span> reads</span></div><h2 data-site-title data-ko="VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)" data-en="VS Code: Remove Unused Imports in JavaScript and TypeScript (Shortcut and On Save)">VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)</h2><p>VS Code에서 Shift+Alt+O로 import를 정리해 사용하지 않는 import를 제거하는 방법과 macOS 단축키, 명령 팔레트, 저장 시 코드 액션 설정을 정리했습니다. Use Shift+Alt+O to organize imports and rem</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[javascript] 배열의 마지막 요소를 가져오는 세 가지 방법 [javascript] three ways to get the last element of an array javascript array methods performance comparison access last element slice method pop method 배열 마지막 요소 성능 비교 javascript/typescript"><a class="card-link" href="/articles/jsts/55"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:28:00.999Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/55">—</span> reads</span></div><h2 data-site-title data-ko="[JavaScript] 배열의 마지막 요소를 가져오는 세 가지 방법" data-en="[JavaScript] Three ways to get the last element of an array">[JavaScript] 배열의 마지막 요소를 가져오는 세 가지 방법</h2><p>JavaScript 배열의 마지막 요소를 length 인덱스, slice, pop 메서드로 가져오는 세 가지 방법과 Chrome 성능 비교 결과를 정리했습니다. English version included: three ways to get the last el</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

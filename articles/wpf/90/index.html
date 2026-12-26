@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version"><link rel="canonical" href="https://hiperz.github.io/articles/wpf/90/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백"><meta property="og:description" content="ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version"><meta property="og:url" content="https://hiperz.github.io/articles/wpf/90/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png"><meta property="og:image:alt" content="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백"><meta property="article:published_time" content="2025-02-04T12:27:35.493Z"><meta property="article:modified_time" content="2026-12-25T00:00:00.000Z"><meta property="article:tag" content="MVVM pattern"><meta property="article:tag" content="ViewModel"><meta property="article:tag" content="Data Binding"><meta property="article:tag" content="ObservableProperty"><meta property="article:tag" content="Callbacks"><meta property="article:tag" content="WPF"><meta property="article:tag" content="Visual Studio"><meta property="article:tag" content="변경 이벤트 콜백"><meta property="article:tag" content="PropertyChanged"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백"><meta name="twitter:description" content="ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" aria-current="location" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백","datePublished":"2025-02-04T12:27:35.493Z","mainEntityOfPage":"https://hiperz.github.io/articles/wpf/90/","dateModified":"2026-12-25T00:00:00.000Z","description":"ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version","image":"https://hiperz.github.io/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/wpf">WPF</a></div><header class="article-header"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.493Z">2025년 2월 4일</time><span>9 min read</span><span><b data-post-views="/articles/wpf/90">—</b> reads</span></div><h1 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백" data-en="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks">[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백</h1><p class="deck" data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks" data-en="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백">[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks</p><div class="article-tags"><span>MVVM pattern</span><span>ViewModel</span><span>Data Binding</span><span>ObservableProperty</span><span>Callbacks</span><span>WPF</span><span>Visual Studio</span><span>변경 이벤트 콜백</span><span>PropertyChanged</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<h2>목차</h2>
+<ul>
+    <li><a href="#section1-ko">소개</a></li>
+    <li><a href="#section2-ko">바인딩된 변수의 변경 이벤트 콜백</a></li>
+    <li><a href="#section3-ko">PropertyChanged에서 콜백 발생시키기</a></li>
+</ul>
+
+<h2 id="section1-ko">소개</h2>
+<p>
+  &nbsp;지난 글에서는 MainWindowViewModel 클래스에서 ObservableProperty 특성이 있는 Title 멤버 변수에 TextBox 컨트롤의 Text 속성을 바인딩하고 ViewModel에서 Title 변수 값을 바꾸면 그 값이 View에 반영되는 것을 확인했습니다.
+</p>
+<p>
+  &nbsp;이번에는 사용자가 UI의 TextBox에 텍스트를 입력해 바인딩된 Title 변수의 변경 이벤트 콜백을 살펴보겠습니다.
+</p>
+<p>
+  <img class="w-[200px]" src="/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png" alt="TextBox가 있는 MainWindow 실행 화면">
+</p>
+<p>
+  ObservableProperty 특성을 선언하면 PropertyChanged 이벤트를 호출하는 getter/setter 코드 외에도 코드 생성기가 다음 콜백 함수들을 자동으로 생성합니다.
+</p>
+<p>
+  <img class="w-[500px]" src="/assets/images/articles/wpf/90/b6jvcd_btsLFeE3B7j_kaDZWuAHKmrYRG329UYh6k_img.png" alt="ObservableProperty가 자동 생성하는 콜백 함수 목록">
+</p>
+<p>
+  Visual Studio에서 partial을 입력하고 스페이스바나 탭 키를 누르면 IntelliSense가 제안 목록에 사용 가능한 콜백 함수들을 자동으로 나열합니다.
+</p>
+<p>
+  <img class="w-[900px]" src="/assets/images/articles/wpf/90/cn3eBQ_btsLDZa4Vvc_wBKA5p8k70MaSdpN3wpi80_img.png" alt="Visual Studio IntelliSense에 표시된 콜백 함수 제안 목록">
+</p>
+<br>
+
+<h2 id="section2-ko">바인딩된 변수의 변경 이벤트 콜백</h2>
+<p>
+  &nbsp;함수 이름은 ObservableProperty 특성이 있는 멤버 변수에 대해 On[멤버변수이름]Changing/Changed 형태로 자동 생성됩니다. Changing의 경우 Title 변수의 setter가 호출되기 전에 호출되는 콜백 함수로, View에 바인딩된 컨트롤에서 변경된 값이 value 인자로 전달됩니다. Changed의 경우 Title 값이 변경된 뒤에 호출됩니다.
+</p>
+<p>
+  &nbsp;각 콜백 함수가 호출되는 순서를 확인하기 위해 모든 콜백 함수에 중단점(F9)을 설정하세요.
+</p>
+<p>
+  <img class="w-[600px]" src="/assets/images/articles/wpf/90/ZVbnX_btsLFfDZbzb_2iukCy7fH48KDCCszksqh1_img.png" alt="콜백 함수에 중단점을 설정한 코드 화면">
+</p>
+<p>
+  &nbsp;F5 키를 눌러 빌드하고 실행하면 중단점이 설정된 각 콜백 함수에서 순서대로 멈추는 것을 확인할 수 있습니다. 중단점은 그대로 두고 F5를 눌러 프로그램 실행을 계속한 뒤 창 TextBox의 값을 변경하세요.
+</p>
+<p>
+  <img class="w-[300px]" src="/assets/images/articles/wpf/90/Alrgu_btsLGcM41C8_wsUAPCjqk4m3k1ed4Hogqk_img.png" alt="값을 변경할 TextBox가 있는 실행 창">
+</p>
+<br>
+
+<!-- Section 3 -->
+<h2 id="section3-ko">PropertyChanged에서 콜백 발생시키기</h2>
+<p>
+  &nbsp;하지만 어떤 이유에서인지 TextBox에 아무리 값을 입력해도 변경 콜백의 중단점에 걸리지 않는 것을 알 수 있습니다.
+</p>
+<p>
+  &nbsp;이유는 지난 글에서 ViewModel의 Title 변수를 바인딩할 때 Update Trigger 방식을 따로 지정하지 않아 기본 모드로 동작했고, ViewModel의 콜백 함수들이 호출되지 않았기 때문입니다.
+</p>
+<p>
+  <img class="w-[300px]" src="/assets/images/articles/wpf/90/bepZv0_btsLFB7SofO_zaAluxkdBoaNhXjHcOcr40_img.png" alt="TextBox 바인딩 옵션 화면">
+</p>
+<p>
+  &nbsp;ViewModel의 콜백 함수는 PropertyChanged 이벤트로만 발생하므로, MainWindow View의 TextBox 바인딩 옵션에서 Update Trigger 모드를 다음과 같이 PropertyChanged로 변경하세요.
+</p>
+<p>
+  <img class="w-[600px]" src="/assets/images/articles/wpf/90/cFkMiR_btsLFCMs6JY_LMgVLSid31xMaWyeIOQ5qK_img.png" alt="Update Trigger를 PropertyChanged로 변경하는 바인딩 옵션 화면">
+</p>
+<p>
+  &nbsp;View 파일을 수정하고 저장한 뒤 아무 키나 눌러 TextBox에 텍스트를 입력하면 변경 콜백에 설정한 중단점에 즉시 걸리는 것을 확인할 수 있습니다.
+</p>
+<br>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#section1">Introduction</a></li>
+    <li><a href="#section2">Change Event Callbacks for Bound Variables</a></li>
+    <li><a href="#section3">Triggering Callbacks on PropertyChanged</a></li>
+</ul>
+
+<h2 id="section1">Introduction</h2>
+<p>
+  &nbsp;In the previous post, we confirmed that binding the Text Property of the TextBox control to the Title member
+  variable with the ObservableProperty Attribute in the MainWindowViewModel class and changing the value of the Title
+  variable in the ViewModel reflects the value in the View.
+</p>
+<p>
+  &nbsp;This time, we will look at the change event callbacks of the Title variable bound by the user entering text in
+  the TextBox from the UI.
+</p>
+<p>
+  <img class="w-[200px]" src="/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png" alt="Running MainWindow with a TextBox">
+</p>
+<p>
+  When the ObservableProperty attribute is declared, the following callback functions are automatically generated by the
+  code generator in addition to the getter and setter code that calls the PropertyChanged event.
+</p>
+<p>
+  <img class="w-[500px]" src="/assets/images/articles/wpf/90/b6jvcd_btsLFeE3B7j_kaDZWuAHKmrYRG329UYh6k_img.png" alt="Callback functions automatically generated for ObservableProperty">
+</p>
+<p>
+  In Visual Studio, when you type partial and press the spacebar or tab key, intellisense automatically lists the
+  available callback functions in the suggestion list.
+</p>
+<p>
+  <img class="w-[900px]" src="/assets/images/articles/wpf/90/cn3eBQ_btsLDZa4Vvc_wBKA5p8k70MaSdpN3wpi80_img.png" alt="Callback function suggestions in Visual Studio IntelliSense">
+</p>
+<br>
+
+<h2 id="section2">Change Event Callbacks for Bound Variables</h2>
+<p>
+  &nbsp;The naming convention of the function is automatically generated in the form of
+  On[MemberVariableName]Changing/Changed for the member variable with the ObservableProperty attribute. In the case of
+  Changing, it is a callback function that is called before the setter of the Title variable is called, with the changed
+  value passed as the value argument from the control bound to the view. In the case of Changed, it is called after the
+  value of Title has changed.
+</p>
+<p>
+  &nbsp;To check the order in which each callback function is called, set breakpoints (F9) on all callback functions.
+</p>
+<p>
+  <img class="w-[600px]" src="/assets/images/articles/wpf/90/ZVbnX_btsLFfDZbzb_2iukCy7fH48KDCCszksqh1_img.png" alt="Code with breakpoints set on the callback functions">
+</p>
+<p>
+  &nbsp;After building and running by pressing the F5 key, you can see that it stops at each callback function where the
+  breakpoint is set in order. Leave the breakpoints as they are and press F5 to continue running the program, then
+  change the value in the TextBox of the window.
+</p>
+<p>
+  <img class="w-[300px]" src="/assets/images/articles/wpf/90/Alrgu_btsLGcM41C8_wsUAPCjqk4m3k1ed4Hogqk_img.png" alt="Running window with the TextBox to change">
+</p>
+<br>
+
+<!-- Section 3 -->
+<h2 id="section3">Triggering Callbacks on PropertyChanged</h2>
+<p>
+  &nbsp;However, for some reason, you will find that no matter how much you enter a value in the TextBox, it does not
+  hit the breakpoints of the change callback.
+</p>
+<p>
+  &nbsp;The reason is that when binding the Title variable of the ViewModel in the previous post, the Update Trigger
+  method was not specified separately, so it operated in the default mode and the callback functions of the ViewModel
+  were not called.
+</p>
+<p>
+  <img class="w-[300px]" src="/assets/images/articles/wpf/90/bepZv0_btsLFB7SofO_zaAluxkdBoaNhXjHcOcr40_img.png" alt="TextBox binding options">
+</p>
+<p>
+  &nbsp;Since the callback functions of the ViewModel are triggered only by the PropertyChanged event, change the Update
+  Trigger mode in the TextBox binding options of the MainWindow View to PropertyChanged as follows.
+</p>
+<p>
+  <img class="w-[600px]" src="/assets/images/articles/wpf/90/cFkMiR_btsLFCMs6JY_LMgVLSid31xMaWyeIOQ5qK_img.png" alt="Binding options changing Update Trigger to PropertyChanged">
+</p>
+<p>
+  &nbsp;After modifying and saving the View file, press any key to enter text in the TextBox, and you will see that it
+  immediately hits the breakpoints set in the change callbacks.
+</p>
+<br>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기 [wpf/communitytoolkit.mvvm] 1. write boilerplate code after creating the project visual studio wpf project nuget packages mvvm pattern dependency injection viewmodel viewmodel locator datacontext binding wpf 프로젝트 의존성 주입 보일러플레이트 wpf"><a class="card-link" href="/articles/wpf/35"><div class="card-image"><img src="/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/35">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기" data-en="[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project">[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기</h2><p>Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 2. viewmodel을 만들고 멤버 변수를 view에 바인딩하기 [wpf/communitytoolkit.mvvm] 2. create a viewmodel and bind its member variables to the view mvvm pattern viewmodel data binding communitytoolkit.mvvm wpf visual studio 데이터 바인딩 멤버 변수 observableproperty wpf"><a class="card-link" href="/articles/wpf/44"><div class="card-image"><img src="/assets/images/articles/wpf/44/bNdLnZ_btr0JBk4UNZ_MmYZK5kjckFZYzn9uM3Ho1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/44">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기" data-en="[WPF/CommunityToolkit.Mvvm] 2. Create a ViewModel and bind its member variables to the View">[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기</h2><p>CommunityToolkit.Mvvm의 ObservableProperty 특성으로 ViewModel 멤버 변수를 간결하게 선언하고 TextBox 컨트롤에 바인딩하는 방법을 정리했습니다. English version included: creating a Vie</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 4. weakreferencemessenger 사용법 [wpf/communitytoolkit.mvvm] 4. weakreferencemessenger mvvm pattern viewmodel data binding communitytoolkit.mvvm weakreferencemessenger wpf visual studio 메시지 전달 pub/sub wpf"><a class="card-link" href="/articles/wpf/52"><div class="card-image"><img src="/assets/images/articles/wpf/52/dgUn1M_btr4vo30Yhg_ZCvgshI0fiAXBdJVfHAya1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/52">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법" data-en="[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger">[WPF/CommunityToolkit.Mvvm] 4. WeakReferenceMessenger 사용법</h2><p>CommunityToolkit.Mvvm의 WeakReferenceMessenger로 ViewModel에서 View로 메시지를 보내 TextBox에 Hello World를 표시하는 Pub/Sub 방식 이벤트 전달을 정리했습니다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>

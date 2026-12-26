@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i"><link rel="canonical" href="https://hiperz.github.io/articles/windows/93/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기"><meta property="og:description" content="SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i"><meta property="og:url" content="https://hiperz.github.io/articles/windows/93/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/windows/93/cover.svg"><meta property="og:image:alt" content="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기"><meta property="article:published_time" content="2026-12-25T07:47:00.000Z"><meta property="article:modified_time" content="2026-12-25T08:04:41.196Z"><meta property="article:tag" content="GetHelpCmd"><meta property="article:tag" content="OfficeScrubScenario"><meta property="article:tag" content="uninstall Microsoft 365"><meta property="article:tag" content="office removal tool"><meta property="article:tag" content="SaRA"><meta property="article:tag" content="command line"><meta property="article:tag" content="Microsoft 365 제거"><meta property="article:tag" content="오피스 제거"><meta property="article:tag" content="명령줄"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기"><meta name="twitter:description" content="SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/windows/93/cover.svg"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.8nlO1oHk.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">75</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">21</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">4</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">6</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" aria-current="location" data-category="windows"><span>Windows</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">17</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">9</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기","datePublished":"2026-12-25T07:47:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/windows/93/","dateModified":"2026-12-25T08:04:41.196Z","description":"SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i","image":"https://hiperz.github.io/assets/images/articles/windows/93/cover.svg","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/windows">Windows</a></div><header class="article-header"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-25T07:47:00.000Z">2026년 12월 25일</time><span>28 min read</span><span><b data-post-views="/articles/windows/93">—</b> reads</span></div><h1 data-site-title data-ko="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기" data-en="GetHelpCmd OfficeScrubScenario: Uninstall Microsoft 365 from the Command Line">GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기</h1><p class="deck" data-site-title data-ko="GetHelpCmd OfficeScrubScenario: Uninstall Microsoft 365 from the Command Line" data-en="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기">GetHelpCmd OfficeScrubScenario: Uninstall Microsoft 365 from the Command Line</p><div class="article-tags"><span>GetHelpCmd</span><span>OfficeScrubScenario</span><span>uninstall Microsoft 365</span><span>office removal tool</span><span>SaRA</span><span>command line</span><span>Microsoft 365 제거</span><span>오피스 제거</span><span>명령줄</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>깨진 Office 설치를 Microsoft 지원 및 복구 도우미(SaRA)로 제거하던 방식은 이제 바뀌었습니다. Microsoft는 환경을 더 안전하게 만들기 위해 SaRA 명령줄 유틸리티를 폐지했고, 2026년 3월 10일 이후 출시된 지원 중인 Windows 업데이트에서 이를 제거했으며, 대체 도구로 <strong>Get Help 명령줄 버전</strong>인 <code>GetHelpCmd.exe</code>를 권장합니다. Office 제거 시나리오인 <code>OfficeScrubScenario</code>를 포함해 모든 SaRA 시나리오가 새 도구에서 지원됩니다.</p>
+<p><img src="/assets/images/articles/windows/93/cover.svg" alt="Windows 바탕 화면에서 Office 앱 타일을 제거하는 관리자 권한 명령 프롬프트를 표현한 삽화"></p>
+<p><em>이 글을 위해 생성한 표지 삽화입니다. GetHelpCmd의 실제 스크린샷은 아닙니다.</em></p>
+<p>이 글에서는 명령줄 방식이 어떤 경우에 적합한지, Office 버전별 정확한 명령어, 그리고 결과 코드를 읽는 방법을 정리합니다. PC 한 대에서 클릭으로 안내받으며 제거하면 충분하다면, 이전 글 <a href="/articles/windows/60">Office 365 제거 도구: Windows에서 Microsoft 365 제거하기</a>에서 Get Help 문제 해결사를 다뤘으니 참고하세요.</p>
+<h2>명령줄 버전은 언제 써야 할까?</h2>
+<p>Microsoft는 Get Help 명령줄 버전을 관리자를 위한 기업용 진단 도구로 설명하며, 원격으로 실행하거나 PowerShell 같은 스크립트로 돌릴 때 유용하다고 합니다. PC 한 대라면 전체 Get Help 문제 해결사를 권장합니다. 명령줄 방식이 빛나는 경우는 다음과 같습니다.</p>
+<ul>
+<li><strong>Office 2024가 제거되지 않을 때.</strong> GUI 제거 문제 해결사는 현재 Office 2024를 제거할 수 없지만, <code>OfficeScrubScenario</code>는 <code>-OfficeVersion 2024</code>를 지원합니다.</li>
+<li><strong>특정 버전 하나만 제거해야 할 때.</strong> 여러 Office 버전이 함께 설치된 PC에서 원하는 버전만 골라 지울 수 있습니다.</li>
+<li><strong>스크립트나 원격 작업일 때.</strong> 프롬프트 없이 비대화형 명령으로 실행하고 결과 코드로 확인해야 하는 경우입니다. 명령줄 시나리오는 실행 중 프롬프트를 띄우지 않습니다.</li>
+<li><strong>Get Help 앱 UI가 깨졌거나</strong> 설치된 앱 목록에 Office가 없고 제어판 제거도 실패할 때.</li>
+</ul>
+<h2>실행 전 체크리스트</h2>
+<ul>
+<li>문서를 저장하고 <strong>모든 Office 앱을 종료</strong>하세요. Word, Excel, Outlook, PowerPoint, OneNote, Teams, Visio, Project 등 전부입니다. Office 프로그램이 하나라도 실행 중이면 시나리오는 코드 <code>06</code>으로 종료되며 아무것도 제거하지 않습니다.</li>
+<li><strong>관리자 권한 명령 프롬프트</strong>(관리자 권한으로 실행)를 열 수 있는지 확인하세요. 권한이 없으면 코드 <code>10</code>으로 종료됩니다.</li>
+<li>도구는 <strong>새로 다운로드한 복사본</strong>을 쓰세요. <code>GetHelpCmd.exe</code>의 각 빌드는 파일에 표시된 **만든 날짜(Created)**로부터 90일이 지나면 작동을 멈추므로, 오래전에 압축을 풀어 둔 폴더는 조용히 만료됐을 수 있습니다.</li>
+<li>Microsoft 365를 제거해도 애플리케이션만 지워질 뿐, 만든 파일·문서·통합 문서는 삭제되지 않습니다. 그래도 잃으면 안 되는 자료는 제거 전에 백업해 두세요.</li>
+</ul>
+<h2>1단계: GetHelpCmd 다운로드하고 압축 풀기</h2>
+<p>Microsoft Learn 공식 페이지 <a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview">Command line version of Get Help</a>에서 다운로드 버튼으로 Get Help 명령줄 버전을 받으세요. <code>.zip</code> 파일은 Office가 설치된 PC에서 접근할 수 있는 폴더, 예를 들어 <code>C:\GetHelp</code>에 압축을 풉니다.</p>
+<p>이 도구는 반드시 Microsoft에서만 다운로드하세요. &quot;office removal tool download&quot; 검색 결과에는 서드파티 설치 프로그램이 가득하지만, 그런 건 필요 없습니다.</p>
+<h2>2단계: 관리자 권한 명령 프롬프트 열기</h2>
+<p><strong>시작</strong>을 누르고 <code>cmd</code>를 입력한 뒤, <strong>명령 프롬프트</strong>를 마우스 오른쪽 버튼으로 클릭해 <strong>관리자 권한으로 실행</strong>을 선택하세요. 그다음 도구를 압축 푼 폴더로 이동합니다.</p>
+<pre><code class="language-bat">cd C:\GetHelp
+</code></pre>
+<h2>3단계: Office 제거 시나리오 실행</h2>
+<p>필수 스위치는 두 개입니다. <code>-S OfficeScrubScenario</code>는 시나리오를 지정하고, <code>-AcceptEula</code>는 라이선스 계약에 동의합니다. 스위치는 대소문자를 구분하지 않습니다. 선택 스위치인 <code>-OfficeVersion</code>으로 제거할 버전을 고를 수 있으며, 허용 값은 <code>All</code>, <code>M365</code>, <code>2024</code>, <code>2021</code>, <code>2019</code>, <code>2016</code>, <code>2013</code>, <code>2010</code>, <code>2007</code>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>명령어</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>감지된 Office 버전 하나 제거</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula</code></td>
+</tr>
+<tr>
+<td>Microsoft 365(구독)만 제거</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion M365</code></td>
+</tr>
+<tr>
+<td>Office 2024만 제거</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion 2024</code></td>
+</tr>
+<tr>
+<td>Office 2021 / 2019 / 2016만 제거</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion 2021</code> (연도만 교체)</td>
+</tr>
+<tr>
+<td>PC의 모든 Office 버전 제거</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion All</code></td>
+</tr>
+</tbody></table>
+<p><img src="/assets/images/articles/windows/93/office-scrub-flow.svg" alt="흐름도: Get Help 다운로드, Office 앱 종료, 관리자 권한으로 GetHelpCmd 실행, 결과 코드 확인, 재시작"></p>
+<p><em>다운로드부터 재시작까지, OfficeScrubScenario 작업 흐름의 다섯 단계.</em></p>
+<h2>4단계: 결과 코드 확인하고 재시작</h2>
+<p>시나리오는 프롬프트 대신 두 자리 결과 코드를 출력합니다. 자주 보게 되는 코드는 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>출력</th>
+<th>의미</th>
+<th>조치</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>00: Successfully completed this scenario.</code></td>
+<td>Office가 제거됐습니다.</td>
+<td>Microsoft 권장대로 재설치 전에 컴퓨터를 재시작해 남은 정리 작업을 마칩니다.</td>
+</tr>
+<tr>
+<td><code>06: Office programs are running...</code></td>
+<td>Office 앱이 아직 열려 있습니다.</td>
+<td>모든 Office 프로그램을 종료하고 같은 명령을 다시 실행합니다.</td>
+</tr>
+<tr>
+<td><code>08: Multiple Office versions were found.</code></td>
+<td>여러 버전이 설치됐는데 하나를 고르지 않았습니다.</td>
+<td><code>-OfficeVersion</code>에 원하는 버전이나 <code>All</code>을 지정해 다시 실행합니다.</td>
+</tr>
+<tr>
+<td><code>09: Failure to remove Office.</code></td>
+<td>제거에 실패했습니다.</td>
+<td>전체 Get Help 문제 해결사를 쓰거나, 로그를 확인한 뒤 재시작 후 다시 시도합니다.</td>
+</tr>
+<tr>
+<td><code>10: Command line Get Help needs to run elevated...</code></td>
+<td>명령 프롬프트가 관리자 권한이 아닙니다.</td>
+<td>관리자 권한으로 명령 프롬프트를 다시 엽니다.</td>
+</tr>
+<tr>
+<td><code>66</code> / <code>67</code> / <code>68</code></td>
+<td>지정한 버전을 찾을 수 없거나, 값이 잘못됐거나, Office 버전이 감지되지 않았습니다.</td>
+<td>실제로 설치된 Office 버전을 확인하고 올바른 <code>-OfficeVersion</code> 값으로 다시 실행합니다.</td>
+</tr>
+</tbody></table>
+<p>성공한 뒤에는 먼저 재시작하고, 그다음에 Microsoft 계정이나 조직의 배포 원본에서 Office를 다시 설치하세요. 재시작 전에 재설치하면 새 설치가 남은 정리 작업과 충돌할 수 있습니다.</p>
+<h2>명령줄 vs. GUI 제거 문제 해결사</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GetHelpCmd <code>OfficeScrubScenario</code></th>
+<th>Get Help 제거 문제 해결사(GUI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>적합한 경우</td>
+<td>관리자, 스크립트, 원격 PC, 잘 안 지워지는 제거</td>
+<td>PC 한 대, 클릭 안내 방식</td>
+</tr>
+<tr>
+<td>Office 버전</td>
+<td>Office 2024와 2007까지의 구버전 포함 모든 버전</td>
+<td>Microsoft 365, Office 2021, 2019, 2016 — 현재 Office 2024는 제거 불가</td>
+</tr>
+<tr>
+<td>상호작용</td>
+<td>프롬프트 없음, 결과 코드 출력</td>
+<td>Get Help 앱에서 단계별 프롬프트</td>
+</tr>
+<tr>
+<td>요구 사항</td>
+<td>관리자 권한 명령 프롬프트, 새 다운로드(90일 빌드 만료)</td>
+<td>Windows 10 이상, Office가 설치된 PC에서 실행</td>
+</tr>
+<tr>
+<td>특정 버전만 선택</td>
+<td><code>-OfficeVersion</code>으로 가능</td>
+<td>제한적</td>
+</tr>
+</tbody></table>
+<p>대부분의 일반 사용자에게는 <a href="/articles/windows/60">이전 Office 제거 가이드</a>의 GUI 문제 해결사가 여전히 가장 간단합니다. Office 2024가 얽혀 있거나, 여러 버전이 공존하거나, 무인으로 제거를 돌려야 할 때 <code>GetHelpCmd</code>를 꺼내세요.</p>
+<h2>자주 묻는 질문</h2>
+<p><strong>GetHelpCmd는 예전 SaRA 도구와 같은 건가요?</strong>
+핵심 기능은 같고 모든 SaRA 시나리오가 지원되지만, GetHelpCmd의 기반 인프라에는 보안이 강화됐습니다. 예전 SaRA 스크립트는 SaRA 환경에서 더 이상 작동하지 않으니 <code>GetHelpCmd.exe</code>로 옮기세요.</p>
+<p><strong>문서가 삭제되나요?</strong>
+아니요. Microsoft 365를 제거하면 애플리케이션만 지워지고 만든 파일은 그대로 남습니다. 문서, 스프레드시트, 프레젠테이션은 있던 자리에 그대로 있습니다.</p>
+<p><strong>명령을 실행했는데 아무 일도 안 일어났어요.</strong>
+먼저 결과 코드를 확인하세요. <code>06</code>(Office 실행 중)과 <code>10</code>(관리자 권한 아님)이 가장 흔합니다. 또 <code>GetHelpCmd.exe</code> 복사본이 만든 날짜로부터 90일이 지나지 않았는지 확인하세요. 만료된 빌드는 작동을 멈추므로 Microsoft Learn에서 새로 받으면 됩니다.</p>
+<p><strong>여러 PC에 스크립트로 돌릴 수 있나요?</strong>
+네. Microsoft는 Get Help 명령줄 개요 페이지에서 비대화형 실행과 연속 시나리오 실행을 위한 샘플 스크립트를 제공하며, 로그를 하나의 <code>.zip</code>으로 모으는 방법도 포함돼 있습니다.</p>
+<h2>출처</h2>
+<p>2026년 12월 25일 Microsoft 공식 문서로 확인했습니다.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-office-uninstall">Office uninstall with the command line version of Get Help</a> — 스위치, 샘플 명령어, 결과 코드.</li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview">Command line version of Get Help</a> — 다운로드, 스크립트, 90일 빌드 만료.</li>
+<li><a href="https://support.microsoft.com/en-gb/servicing/os/windows/docs/2026/03/microsoft-support-and-recovery-assistant-sara-command-line-utility-removal-from-windows">Microsoft Support and Recovery Assistant (SaRA) command-line utility removal from Windows</a> — SaRA 폐지 및 제거 날짜.</li>
+<li><a href="https://support.microsoft.com/en-us/office/lifecycle/officeinstall/uninstall-microsoft-365-or-office-from-a-pc">Uninstall Microsoft 365 or Office from a PC</a> — GUI 문제 해결사 범위와 Office 2024 제한.</li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>If you used to remove a broken Office installation with the Microsoft Support and Recovery Assistant (SaRA), that workflow has changed. Microsoft deprecated the SaRA command-line utility to secure and harden the environment, removed it from in-support Windows updates released on and after March 10, 2026, and recommends the <strong>command line version of Get Help</strong> — <code>GetHelpCmd.exe</code> — as the replacement. All SaRA scenarios are supported in the new tool, including the Office uninstall scenario called <code>OfficeScrubScenario</code>.</p>
+<p><img src="/assets/images/articles/windows/93/cover.svg" alt="Illustration of an elevated command prompt removing office application tiles from a Windows desktop"></p>
+<p><em>Cover illustration generated for this post. It is not a screenshot of GetHelpCmd.</em></p>
+<p>This guide shows when the command-line route is the right choice, the exact commands for each Office version, and how to read the result codes. If you only need the guided, click-through removal on a single PC, my earlier post <a href="/articles/windows/60">Office 365 Uninstall Tool: How to Remove Microsoft 365 from Windows</a> covers the Get Help troubleshooter instead.</p>
+<h2>When should you use the command line version?</h2>
+<p>Microsoft positions the command line version of Get Help as an enterprise-ready diagnostic tool for administrators, useful when you need to run it remotely or through a script such as PowerShell. For a single computer, Microsoft recommends the full Get Help troubleshooter. The command-line route earns its place in a few concrete situations:</p>
+<ul>
+<li><strong>Office 2024 will not uninstall.</strong> The GUI uninstall troubleshooter currently can&#39;t uninstall Office 2024, but <code>OfficeScrubScenario</code> accepts <code>-OfficeVersion 2024</code>.</li>
+<li><strong>You need to remove one specific version</strong> from a PC that has several Office versions side by side.</li>
+<li><strong>You are scripting or working remotely</strong> and need a non-interactive command with a result code instead of prompts. The command-line scenario shows no prompts while it runs.</li>
+<li><strong>The Get Help app UI is broken</strong> or Office is missing from the installed apps list and Control Panel removal fails.</li>
+</ul>
+<h2>Before you run anything: checklist</h2>
+<ul>
+<li>Save your documents and <strong>close every Office app</strong> — Word, Excel, Outlook, PowerPoint, OneNote, Teams, Visio, Project and the rest. If an Office program is still running, the scenario exits with code <code>06</code> and removes nothing.</li>
+<li>Make sure you can open an <strong>elevated Command Prompt</strong> (Run as administrator). Without elevation the scenario exits with code <code>10</code>.</li>
+<li>Download a <strong>fresh copy</strong> of the tool. Each build of <code>GetHelpCmd.exe</code> stops working 90 days after the <strong>Created</strong> date listed for the file, so an old extracted folder may silently be expired.</li>
+<li>Uninstalling Microsoft 365 removes the applications, not the files, documents, or workbooks you created with them. Still, back up anything you cannot afford to lose before a scrub.</li>
+</ul>
+<h2>Step 1: Download and extract GetHelpCmd</h2>
+<p>Download the command line version of Get Help from the official Microsoft Learn page, <a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview">Command line version of Get Help</a>, using the download button on that page. Extract the <code>.zip</code> file to a folder you can reach from the PC where Office is installed, for example <code>C:\GetHelp</code>.</p>
+<p>Only download this tool from Microsoft. Search results for &quot;office removal tool download&quot; are full of third-party installers; you do not need any of them.</p>
+<h2>Step 2: Open an elevated Command Prompt</h2>
+<p>Select <strong>Start</strong>, type <code>cmd</code>, right-click <strong>Command Prompt</strong>, and select <strong>Run as administrator</strong>. Then move to the folder where you extracted the tool:</p>
+<pre><code class="language-bat">cd C:\GetHelp
+</code></pre>
+<h2>Step 3: Run the Office uninstall scenario</h2>
+<p>Two switches are required: <code>-S OfficeScrubScenario</code> selects the scenario, and <code>-AcceptEula</code> accepts the license agreement. The switches are not case-sensitive. The optional <code>-OfficeVersion</code> switch chooses which version to remove; allowed values are <code>All</code>, <code>M365</code>, <code>2024</code>, <code>2021</code>, <code>2019</code>, <code>2016</code>, <code>2013</code>, <code>2010</code>, and <code>2007</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Remove the one detected Office version</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula</code></td>
+</tr>
+<tr>
+<td>Remove Microsoft 365 (subscription) only</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion M365</code></td>
+</tr>
+<tr>
+<td>Remove Office 2024 only</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion 2024</code></td>
+</tr>
+<tr>
+<td>Remove Office 2021 / 2019 / 2016 only</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion 2021</code> (swap the year)</td>
+</tr>
+<tr>
+<td>Remove every Office version on the PC</td>
+<td><code>GetHelpCmd.exe -S OfficeScrubScenario -AcceptEula -OfficeVersion All</code></td>
+</tr>
+</tbody></table>
+<p><img src="/assets/images/articles/windows/93/office-scrub-flow.svg" alt="Flow diagram: download Get Help, close Office apps, run GetHelpCmd elevated, check the result code, then restart"></p>
+<p><em>The five steps of the OfficeScrubScenario workflow, from download to restart.</em></p>
+<h2>Step 4: Read the result code and restart</h2>
+<p>The scenario prints a two-digit result instead of showing prompts. The ones you are most likely to see:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>00: Successfully completed this scenario.</code></td>
+<td>Office was removed.</td>
+<td>Restart the computer to finish remaining cleanup, as Microsoft recommends, before reinstalling.</td>
+</tr>
+<tr>
+<td><code>06: Office programs are running...</code></td>
+<td>An Office app was still open.</td>
+<td>Close all Office programs and rerun the same command.</td>
+</tr>
+<tr>
+<td><code>08: Multiple Office versions were found.</code></td>
+<td>Several versions are installed and you did not pick one.</td>
+<td>Rerun with <code>-OfficeVersion</code> set to the version you want, or <code>All</code>.</td>
+</tr>
+<tr>
+<td><code>09: Failure to remove Office.</code></td>
+<td>The scrub failed.</td>
+<td>Use the full Get Help troubleshooter, or check the logs and retry after a restart.</td>
+</tr>
+<tr>
+<td><code>10: Command line Get Help needs to run elevated...</code></td>
+<td>Command Prompt was not elevated.</td>
+<td>Reopen Command Prompt with Run as administrator.</td>
+</tr>
+<tr>
+<td><code>66</code> / <code>67</code> / <code>68</code></td>
+<td>The specified version was not found, was invalid, or no Office version was detected.</td>
+<td>Verify which Office version is actually installed and rerun with the correct <code>-OfficeVersion</code> value.</td>
+</tr>
+</tbody></table>
+<p>After a successful run, restart first and only then reinstall Office from your Microsoft account or your organization&#39;s deployment source. Reinstalling before the restart can leave the new installation fighting leftover cleanup tasks.</p>
+<h2>Command line vs. the GUI uninstall troubleshooter</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GetHelpCmd <code>OfficeScrubScenario</code></th>
+<th>Get Help uninstall troubleshooter (GUI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Best for</td>
+<td>Admins, scripts, remote PCs, stubborn removals</td>
+<td>One PC, guided clicks</td>
+</tr>
+<tr>
+<td>Office versions</td>
+<td>Any version, including Office 2024 and older releases back to 2007</td>
+<td>Microsoft 365, Office 2021, 2019, 2016 — currently can&#39;t uninstall Office 2024</td>
+</tr>
+<tr>
+<td>Interaction</td>
+<td>No prompts; result codes</td>
+<td>Step-by-step prompts in the Get Help app</td>
+</tr>
+<tr>
+<td>Requirements</td>
+<td>Elevated Command Prompt; fresh download (90-day build expiry)</td>
+<td>Windows 10 or higher; run on the PC with Office installed</td>
+</tr>
+<tr>
+<td>Pick a single version</td>
+<td>Yes, with <code>-OfficeVersion</code></td>
+<td>Limited</td>
+</tr>
+</tbody></table>
+<p>For most home users the GUI troubleshooter in <a href="/articles/windows/60">my earlier Office removal guide</a> is still the simplest path. Reach for <code>GetHelpCmd</code> when Office 2024 is involved, when several versions coexist, or when you need the removal to run unattended.</p>
+<h2>FAQ</h2>
+<p><strong>Is GetHelpCmd the same as the old SaRA tool?</strong>
+The core functionality is the same and every SaRA scenario is supported, but the infrastructure behind GetHelpCmd includes improved security. Old SaRA scripts do not work in the SaRA environment anymore; migrate them to <code>GetHelpCmd.exe</code>.</p>
+<p><strong>Does this delete my documents?</strong>
+No. Uninstalling Microsoft 365 removes the applications, not files you created. Your documents, spreadsheets, and presentations stay where they are.</p>
+<p><strong>The command did nothing. What happened?</strong>
+Check the result code first — <code>06</code> (Office still running) and <code>10</code> (not elevated) are the most common. Also confirm your copy of <code>GetHelpCmd.exe</code> is not older than 90 days from its Created date; expired builds stop working, so download a fresh copy from Microsoft Learn.</p>
+<p><strong>Can I script this for many PCs?</strong>
+Yes. Microsoft provides sample scripts for non-interactive and back-to-back scenario runs on the command line Get Help overview page, including log collection into a single <code>.zip</code>.</p>
+<h2>Sources</h2>
+<p>Verified against Microsoft&#39;s official documentation on December 25, 2026:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-office-uninstall">Office uninstall with the command line version of Get Help</a> — switches, sample commands, result codes.</li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/microsoft-365/admin/miscellaneous/get-help-command-line-overview">Command line version of Get Help</a> — download, scripting, 90-day build expiry.</li>
+<li><a href="https://support.microsoft.com/en-gb/servicing/os/windows/docs/2026/03/microsoft-support-and-recovery-assistant-sara-command-line-utility-removal-from-windows">Microsoft Support and Recovery Assistant (SaRA) command-line utility removal from Windows</a> — SaRA deprecation and removal dates.</li>
+<li><a href="https://support.microsoft.com/en-us/office/lifecycle/officeinstall/uninstall-microsoft-365-or-office-from-a-pc">Uninstall Microsoft 365 or Office from a PC</a> — GUI troubleshooter scope and the Office 2024 limitation.</li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="windows ftp 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정 windows ftp server login works but directory listing fails: fix 425 and passive mode ports windows ftp server 425 cannot open data connection ftp passive mode iis ftp firewall support ftps ftp 서버 수동 모드 425 오류 방화벽 포트 windows"><a class="card-link" href="/articles/windows/94"><div class="card-image"><img src="/assets/images/articles/windows/94/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-26T00:00:00.000Z">2026년 12월 26일</time><span class="read-count"><span data-post-views="/articles/windows/94">—</span> reads</span></div><h2 data-site-title data-ko="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정" data-en="Windows FTP Server Login Works but Directory Listing Fails: Fix 425 and Passive Mode Ports">Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정</h2><p>Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[windows 10] ftp 서버 설치 및 설정 방법 [windows 10] how to install and set up ftp server iis management console ftp service ftp site firewall configuration ftp user account ftp folder permissions ftp connection test ftp 서버 iis 방화벽 설정 ftp 계정 windows 10 ftp windows"><a class="card-link" href="/articles/windows/18"><div class="card-image"><img src="/assets/images/articles/windows/18/xQs9N_btrWv64Scf4_GhVklb64oThHxQBXgatoe0_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2025-02-04T12:27:35.491Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/windows/18">—</span> reads</span></div><h2 data-site-title data-ko="[Windows 10] FTP 서버 설치 및 설정 방법" data-en="[Windows 10] How to Install and Set Up FTP Server">[Windows 10] FTP 서버 설치 및 설정 방법</h2><p>Windows 10에서 IIS FTP 서버를 설치하고 FTP 사이트, 방화벽, 사용자 계정과 폴더 권한을 설정해 연결을 테스트하는 방법입니다. English version included: how to install and set up an FTP server</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법 [excel] how to solve if certain rows are not visible in an excel file unhide rows excel tips row height adjustment automatic filters excel troubleshooting 엑셀 행 숨기기 취소 행 높이 자동 필터 excel 행 보이지 않음 windows"><a class="card-link" href="/articles/windows/33"><div class="card-image"><img src="/assets/images/articles/windows/33/bHpNQE_btrYpnKgLx0_JuNfJaIrSoNZVwojpicShK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2025-02-04T12:27:35.491Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/windows/33">—</span> reads</span></div><h2 data-site-title data-ko="[Excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법" data-en="[Excel] How to solve if certain rows are not visible in an excel file">[Excel] 엑셀 파일에서 특정 행이 보이지 않을 때 해결 방법</h2><p>Excel에서 특정 행이 보이지 않을 때 숨기기 취소, 행 높이 조정, 자동 필터 해제로 해결하는 방법입니다. English version included: how to unhide rows in Excel, fix row height and clear fil</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2026 Juna Papa</span></div></footer><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.BWPAwdzQ.js"></script></body></html>
