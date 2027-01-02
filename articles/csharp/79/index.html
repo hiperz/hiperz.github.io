@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade) | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="WixSharp으로 만든 MSI 새 버전을 설치했는데 이전 버전이 나란히 남아 있거나 '다른 버전이 이미 설치되어 있습니다' 오류가 날 때, UpgradeCode·ProductCode·버전 규칙과 MajorUpgrade 설정, msiexec 무인 설치까지 정리"><link rel="canonical" href="https://hiperz.github.io/articles/csharp/79/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)"><meta property="og:description" content="WixSharp으로 만든 MSI 새 버전을 설치했는데 이전 버전이 나란히 남아 있거나 '다른 버전이 이미 설치되어 있습니다' 오류가 날 때, UpgradeCode·ProductCode·버전 규칙과 MajorUpgrade 설정, msiexec 무인 설치까지 정리"><meta property="og:url" content="https://hiperz.github.io/articles/csharp/79/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/csharp/79/cover.webp"><meta property="og:image:alt" content="WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)"><meta property="article:published_time" content="2026-12-27T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-27T00:00:00.000Z"><meta property="article:tag" content="WixSharp major upgrade"><meta property="article:tag" content="MSI upgrade previous version"><meta property="article:tag" content="UpgradeCode ProductCode"><meta property="article:tag" content="msiexec silent install"><meta property="article:tag" content="WixSharp"><meta property="article:tag" content="MSI 업그레이드"><meta property="article:tag" content="이전 버전 제거"><meta property="article:tag" content="무인 설치"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)"><meta name="twitter:description" content="WixSharp으로 만든 MSI 새 버전을 설치했는데 이전 버전이 나란히 남아 있거나 '다른 버전이 이미 설치되어 있습니다' 오류가 날 때, UpgradeCode·ProductCode·버전 규칙과 MajorUpgrade 설정, msiexec 무인 설치까지 정리"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/csharp/79/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" aria-current="location" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)","datePublished":"2026-12-27T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/csharp/79/","dateModified":"2026-12-27T00:00:00.000Z","description":"WixSharp으로 만든 MSI 새 버전을 설치했는데 이전 버전이 나란히 남아 있거나 '다른 버전이 이미 설치되어 있습니다' 오류가 날 때, UpgradeCode·ProductCode·버전 규칙과 MajorUpgrade 설정, msiexec 무인 설치까지 정리","image":"https://hiperz.github.io/assets/images/articles/csharp/79/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/csharp">C#</a></div><header class="article-header"><div class="meta"><span class="tag">C#</span><time datetime="2026-12-27T00:00:00.000Z">2026년 12월 27일</time><span>23 min read</span><span><b data-post-views="/articles/csharp/79">—</b> reads</span></div><h1 data-site-title data-ko="WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)" data-en="WixSharp MSI Major Upgrade: Make a New Version Replace the Previous Install">WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)</h1><p class="deck" data-site-title data-ko="WixSharp MSI Major Upgrade: Make a New Version Replace the Previous Install" data-en="WixSharp MSI 업그레이드: 새 버전이 이전 버전을 지우고 설치되게 하기 (MajorUpgrade)">WixSharp MSI Major Upgrade: Make a New Version Replace the Previous Install</p><div class="article-tags"><span>WixSharp major upgrade</span><span>MSI upgrade previous version</span><span>UpgradeCode ProductCode</span><span>msiexec silent install</span><span>WixSharp</span><span>MSI 업그레이드</span><span>이전 버전 제거</span><span>무인 설치</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>WixSharp으로 MSI 설치 프로그램을 만들어 배포했는데, 새 버전을 설치하면 이전 버전이 지워지지 않고 프로그램 목록에 두 개가 나란히 남거나, 반대로 "다른 버전의 제품이 이미 설치되어 있습니다(Another version of this product is already installed)" 오류로 설치가 막히는 경우가 있습니다. 둘 다 같은 원인입니다. Windows Installer가 두 MSI를 "같은 제품의 다른 버전"으로 인식하지 못한 것입니다.</p>
+<p><img src="/assets/images/articles/csharp/79/cover.webp" alt="Windows PC에서 오래된 설치 패키지가 새 버전 패키지로 교체되며 업그레이드되는 삽화"></p>
+<p><em>이 글을 위해 생성한 표지 삽화입니다. 실제 화면 캡처는 아닙니다.</em></p>
+<p>MSI를 처음 만드는 단계는 이전 글 <a href="/articles/csharp/78">[C#][.NET] WixSharp으로 MSI 설치 프로그램 만들기</a>를 먼저 보세요. 이 글은 그다음 단계인 메이저 업그레이드(major upgrade), 즉 새 MSI가 이전 버전을 자동으로 제거하고 설치되는 구성을 다룹니다.</p>
+
+<h2>핵심은 GUID 두 개와 버전 하나</h2>
+<p>Windows Installer는 제품을 세 가지 값으로 구분합니다. 이 규칙만 지키면 업그레이드는 자동으로 동작합니다.</p>
+<table>
+<thead><tr><th>값</th><th>의미</th><th>새 버전에서</th></tr></thead>
+<tbody>
+<tr><td><code>UpgradeCode</code></td><td>같은 제품군(family)을 나타내는 GUID</td><td><strong>절대 바꾸지 않음</strong></td></tr>
+<tr><td><code>ProductCode</code></td><td>특정 버전 하나의 GUID</td><td>버전마다 새로 생성</td></tr>
+<tr><td><code>ProductVersion</code></td><td>제품 버전</td><td>이전보다 높게 (앞 3자리만 비교)</td></tr>
+</tbody>
+</table>
+<p>가장 흔한 실수는 두 가지입니다. 첫째, 빌드할 때마다 <code>UpgradeCode</code>까지 새로 만들어서 이전 버전을 찾지 못하는 경우입니다. 그러면 새 버전이 이전 버전 옆에 나란히 설치됩니다. 둘째, <code>ProductCode</code>를 고정해 둔 경우입니다. 그러면 Windows Installer는 같은 제품을 다시 설치하려는 것으로 보고 위의 오류를 냅니다.</p>
+<p>또 하나 주의할 점은 버전 비교입니다. Microsoft 문서에 따르면 Windows Installer는 <code>ProductVersion</code>의 앞 세 자리(major.minor.build)만 비교하고 네 번째 자리는 무시합니다. 즉 <code>1.0.0.1</code>에서 <code>1.0.0.2</code>로 올리는 것은 업그레이드로 인식되지 않습니다. 매일 빌드하는 제품이라면 세 번째 자리까지 올려야 합니다.</p>
+
+<h2>WixSharp 코드: GUID 고정 + MajorUpgrade</h2>
+<p>WixSharp에서는 <code>project.GUID</code>가 <code>UpgradeCode</code> 역할을 합니다. 제품마다 한 번 정해서 소스에 상수로 박아 두고, 이후 버전에서는 절대 바꾸지 마세요. <code>ProductCode</code>는 WixSharp이 빌드마다 새로 생성하므로 따로 지정하지 않는 것이 기본입니다.</p>
+<pre><code class="language-csharp">using System;
+using WixSharp;
+
+var project = new Project("MyApp",
+    new Dir(@"%ProgramFiles%\HiperzStudio\MyApp",
+        new Files(@"..\MyApp\bin\Release\*.*")));
+
+// UpgradeCode: 제품 수명 내내 고정. 바꾸면 이전 버전을 찾지 못합니다.
+project.GUID = new Guid("6fe30b47-2577-43ad-9095-1861ba25889b");
+
+// ProductVersion: 앞 3자리 중 하나를 이전 배포보다 높게
+project.Version = new Version("1.1.0.0");
+
+// 메이저 업그레이드: 이전 버전을 제거하고, 다운그레이드는 막음
+project.MajorUpgrade = new MajorUpgrade
+{
+    Schedule = UpgradeSchedule.afterInstallInitialize,
+    AllowDowngrades = false,
+    DowngradeErrorMessage =
+        "A later version of MyApp is already installed. Setup will now exit."
+};
+
+Compiler.BuildMsi(project);</code></pre>
+<p>각 설정의 의미는 다음과 같습니다.</p>
+<ul>
+<li><code>MajorUpgrade</code>를 지정하면 WiX가 <code>FindRelatedProducts</code>와 <code>RemoveExistingProducts</code> 액션을 자동으로 스케줄링해, 같은 <code>UpgradeCode</code>를 가진 이전 버전을 찾아 제거합니다.</li>
+<li><code>AllowDowngrades = false</code>이면 더 새로운 버전이 설치된 PC에서 옛날 MSI를 실행했을 때 <code>DowngradeErrorMessage</code>를 보여 주고 종료합니다. 실수로 구버전을 덮어쓰는 사고를 막아 줍니다.</li>
+<li><code>Schedule = afterInstallInitialize</code>는 이전 버전 제거를 설치 트랜잭션 안에 넣는 설정입니다. 새 버전 설치가 중간에 실패하면 이전 버전 제거도 함께 롤백되어, 두 버전 모두 없는 상태가 되는 것을 피할 수 있습니다.</li>
+</ul>
+<p>참고로 이미 배포한 첫 버전에 <code>UpgradeCode</code>가 없었다면, 그 버전은 이후 MSI가 자동으로 찾아 지울 수 없습니다. 업그레이드 구성은 첫 배포부터 넣어 두는 것이 중요합니다.</p>
+
+<h2>배포 전 테스트 순서</h2>
+<ol>
+<li>버전 <code>1.0.0</code> MSI를 빌드해 테스트 PC(또는 가상 머신)에 설치합니다.</li>
+<li><code>project.Version</code>만 <code>1.1.0</code>으로 올려 다시 빌드합니다. <code>project.GUID</code>는 그대로 둡니다.</li>
+<li>새 MSI를 설치하고, 프로그램 목록에 MyApp이 <strong>하나만</strong> 있고 버전이 1.1.0인지 확인합니다.</li>
+<li>반대로 1.0.0 MSI를 다시 실행해 다운그레이드 차단 메시지가 뜨는지 확인합니다.</li>
+<li>사용자 설정 파일이나 데이터가 설치 폴더에 있다면, 업그레이드 후에도 남아 있는지 확인합니다. 메이저 업그레이드는 이전 버전을 제거하므로, 설치 폴더 안의 파일은 함께 지워질 수 있습니다. 설정은 <code>%AppData%</code> 같은 사용자 폴더에 두는 편이 안전합니다.</li>
+</ol>
+
+<h2>보너스: msiexec 무인(자동) 설치</h2>
+<p>사내 배포나 자동화 스크립트에서는 MSI를 화면 없이 설치하는 경우가 많습니다. Microsoft의 <code>msiexec</code> 옵션으로 다음과 같이 실행합니다.</p>
+<pre><code class="language-bat">msiexec /i "MyApp-1.1.0.msi" /qn /norestart /l*v "%TEMP%\myapp-install.log"</code></pre>
+<ul>
+<li><code>/qn</code>: UI를 전혀 표시하지 않음 (<code>/quiet</code>와 동일)</li>
+<li><code>/norestart</code>: 설치 후 자동 재시작 방지. 재시작이 필요하면 종료 코드 <code>3010</code>이 돌아오므로 스크립트에서 확인하세요.</li>
+<li><code>/l*v</code>: 상세 로그 기록. 무인 설치가 실패하면 이 로그가 유일한 단서입니다.</li>
+</ul>
+<p>제거도 같은 방식으로 할 수 있습니다: <code>msiexec /x "MyApp-1.1.0.msi" /qn /norestart</code>. 단, 관리자 권한이 필요한 per-machine 설치는 스크립트도 관리자 권한으로 실행해야 합니다.</p>
+
+<h2>증상별 체크리스트</h2>
+<table>
+<thead><tr><th>증상</th><th>먼저 확인할 것</th></tr></thead>
+<tbody>
+<tr><td>새 버전 설치 후 이전 버전이 나란히 남음</td><td><code>project.GUID</code>(UpgradeCode)가 빌드마다 바뀌지 않았는지, <code>MajorUpgrade</code>를 지정했는지</td></tr>
+<tr><td>"다른 버전이 이미 설치되어 있습니다" 오류</td><td><code>ProductCode</code>를 고정하지 않았는지, 버전 앞 3자리를 올렸는지</td></tr>
+<tr><td>버전을 올렸는데 업그레이드로 인식 안 됨</td><td>네 번째 자리만 올리지 않았는지 (예: 1.0.0.1 → 1.0.0.2는 무시됨)</td></tr>
+<tr><td>업그레이드 후 설정·데이터가 사라짐</td><td>설정 파일이 설치 폴더 안에 있지 않은지, 사용자 폴더로 옮겼는지</td></tr>
+<tr><td>무인 설치가 조용히 실패함</td><td><code>/l*v</code> 로그와 종료 코드(1603, 3010 등), 관리자 권한 여부</td></tr>
+</tbody>
+</table>
+
+<h2>FAQ</h2>
+<h3>GUID는 어디서 만들면 되나요?</h3>
+<p>Visual Studio의 도구 메뉴에 있는 GUID 만들기(Create GUID)나 PowerShell의 <code>[guid]::NewGuid()</code>로 한 번만 만들고, 소스에 상수로 고정하세요. 제품이 다르면 GUID도 달라야 합니다.</p>
+<h3>같은 버전으로 다시 설치(복구)하게 하고 싶으면요?</h3>
+<p>같은 버전 재설치는 기본적으로 별도 제품처럼 취급될 수 있습니다. 버전을 올리는 배포가 원칙이고, 같은 버전 덮어쓰기가 꼭 필요하면 WiX의 <code>AllowSameVersionUpgrades</code> 옵션을 검토하세요. 다만 다운그레이드 허용과 함께 쓸 수는 없습니다.</p>
+<h3>EXE 부트스트래퍼(Burn)로 감싼 경우에도 같나요?</h3>
+<p>원리는 같지만 부트스트래퍼 자체의 <code>UpgradeCode</code>도 고정해야 합니다. MSI의 GUID와 부트스트래퍼의 GUID는 서로 다른 값으로 각각 고정하는 것이 일반적입니다.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/msi/patching-and-upgrades">Microsoft Learn: Patching and Upgrades</a> (2026-12-27 확인)</li>
+<li><a href="https://docs.firegiant.com/wix3/howtos/updates/major_upgrade/">FireGiant Docs: How To Implement a Major Upgrade In Your Installer</a> (2026-12-27 확인)</li>
+<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/msiexec">Microsoft Learn: msiexec</a> (2026-12-27 확인)</li>
+<li><a href="https://github.com/oleg-shilo/wixsharp">WixSharp GitHub 저장소</a> (2026-12-27 확인)</li>
+</ul>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>You shipped an MSI built with WixSharp, but installing the new version leaves the old one sitting next to it in the programs list — or the opposite happens and setup stops with "Another version of this product is already installed." Both symptoms have the same cause: Windows Installer does not recognize the two MSI packages as different versions of the same product.</p>
+<p><img src="/assets/images/articles/csharp/79/cover.webp" alt="Illustration of an old installer package being replaced by a new version on a Windows PC"></p>
+<p><em>Cover illustration generated for this article. It is not a real screenshot.</em></p>
+<p>If you have not built the MSI yet, start with the earlier guide <a href="/articles/csharp/78">Creating an MSI Installer with WixSharp</a>. This article covers the next step: a major upgrade, where the new MSI automatically removes the previous version before installing.</p>
+
+<h2>The whole mechanism is two GUIDs and one version</h2>
+<p>Windows Installer identifies a product with three values. Follow these rules and upgrades just work.</p>
+<table>
+<thead><tr><th>Value</th><th>Meaning</th><th>For a new version</th></tr></thead>
+<tbody>
+<tr><td><code>UpgradeCode</code></td><td>GUID for the product family</td><td><strong>Never change it</strong></td></tr>
+<tr><td><code>ProductCode</code></td><td>GUID for one specific version</td><td>Generate a new one per version</td></tr>
+<tr><td><code>ProductVersion</code></td><td>Product version</td><td>Higher than before (first 3 fields only)</td></tr>
+</tbody>
+</table>
+<p>The two classic mistakes are mirror images. If you regenerate the <code>UpgradeCode</code> on every build, the new package cannot find the old one and installs side by side. If you pin the <code>ProductCode</code>, Windows Installer thinks you are reinstalling the same product and shows the error above.</p>
+<p>Version comparison has its own trap. According to Microsoft's documentation, Windows Installer compares only the first three fields of <code>ProductVersion</code> (major.minor.build) and ignores the fourth. Going from <code>1.0.0.1</code> to <code>1.0.0.2</code> is not an upgrade. If you ship daily builds, bump the third field.</p>
+
+<h2>WixSharp code: fixed GUID plus MajorUpgrade</h2>
+<p>In WixSharp, <code>project.GUID</code> plays the role of <code>UpgradeCode</code>. Generate it once per product, hard-code it as a constant, and never change it in later versions. WixSharp generates a fresh <code>ProductCode</code> on each build, so normally you do not set it yourself.</p>
+<pre><code class="language-csharp">using System;
+using WixSharp;
+
+var project = new Project("MyApp",
+    new Dir(@"%ProgramFiles%\HiperzStudio\MyApp",
+        new Files(@"..\MyApp\bin\Release\*.*")));
+
+// UpgradeCode: fixed for the life of the product.
+// Change it and the previous version will not be found.
+project.GUID = new Guid("6fe30b47-2577-43ad-9095-1861ba25889b");
+
+// ProductVersion: raise one of the first three fields
+project.Version = new Version("1.1.0.0");
+
+// Major upgrade: remove the old version, block downgrades
+project.MajorUpgrade = new MajorUpgrade
+{
+    Schedule = UpgradeSchedule.afterInstallInitialize,
+    AllowDowngrades = false,
+    DowngradeErrorMessage =
+        "A later version of MyApp is already installed. Setup will now exit."
+};
+
+Compiler.BuildMsi(project);</code></pre>
+<p>What each setting does:</p>
+<ul>
+<li>Setting <code>MajorUpgrade</code> makes WiX schedule the <code>FindRelatedProducts</code> and <code>RemoveExistingProducts</code> actions automatically, so products with the same <code>UpgradeCode</code> are found and removed.</li>
+<li><code>AllowDowngrades = false</code> shows <code>DowngradeErrorMessage</code> and exits when someone runs an old MSI on a PC that already has a newer version, preventing accidental rollbacks.</li>
+<li><code>Schedule = afterInstallInitialize</code> puts the removal of the old version inside the install transaction. If installing the new version fails midway, the removal is rolled back too, so the machine is not left with neither version.</li>
+</ul>
+<p>One caveat: if your first shipped version had no <code>UpgradeCode</code>, later packages cannot find and remove it automatically. Put the upgrade configuration in from the very first release.</p>
+
+<h2>Test sequence before shipping</h2>
+<ol>
+<li>Build version <code>1.0.0</code> and install it on a test PC or virtual machine.</li>
+<li>Raise only <code>project.Version</code> to <code>1.1.0</code> and rebuild. Leave <code>project.GUID</code> untouched.</li>
+<li>Install the new MSI and confirm the programs list shows <strong>one</strong> MyApp entry, version 1.1.0.</li>
+<li>Run the 1.0.0 MSI again and confirm the downgrade block message appears.</li>
+<li>If user settings or data live in the install folder, check they survive the upgrade. A major upgrade removes the old product, so files in the install folder can be deleted with it. Keep settings in a per-user folder such as <code>%AppData%</code>.</li>
+</ol>
+
+<h2>Bonus: silent install with msiexec</h2>
+<p>For internal deployment or automation scripts, MSI packages are usually installed without any UI. Microsoft's <code>msiexec</code> options handle that:</p>
+<pre><code class="language-bat">msiexec /i "MyApp-1.1.0.msi" /qn /norestart /l*v "%TEMP%\myapp-install.log"</code></pre>
+<ul>
+<li><code>/qn</code>: no UI at all (same as <code>/quiet</code>)</li>
+<li><code>/norestart</code>: never restart automatically after install. If a restart is still required, the exit code is <code>3010</code>, so check it in your script.</li>
+<li><code>/l*v</code>: verbose log. When a silent install fails, this log is your only clue.</li>
+</ul>
+<p>Uninstall works the same way: <code>msiexec /x "MyApp-1.1.0.msi" /qn /norestart</code>. For per-machine installs, the script itself must run elevated.</p>
+
+<h2>Symptom checklist</h2>
+<table>
+<thead><tr><th>Symptom</th><th>Check first</th></tr></thead>
+<tbody>
+<tr><td>Old version remains next to the new one</td><td>Whether <code>project.GUID</code> (UpgradeCode) changed between builds, and whether <code>MajorUpgrade</code> is set</td></tr>
+<tr><td>"Another version is already installed" error</td><td>Whether <code>ProductCode</code> is pinned, and whether one of the first three version fields went up</td></tr>
+<tr><td>Version bump not recognized as an upgrade</td><td>Whether only the fourth field changed (1.0.0.1 → 1.0.0.2 is ignored)</td></tr>
+<tr><td>Settings or data gone after upgrade</td><td>Whether settings live in the install folder instead of a per-user folder</td></tr>
+<tr><td>Silent install fails quietly</td><td>The <code>/l*v</code> log, the exit code (1603, 3010, ...), and elevation</td></tr>
+</tbody>
+</table>
+
+<h2>FAQ</h2>
+<h3>Where do I get a GUID?</h3>
+<p>Generate one once with Visual Studio's Create GUID tool or PowerShell's <code>[guid]::NewGuid()</code>, then hard-code it. Different products must use different GUIDs.</p>
+<h3>What if I want reinstalling the same version to work as a repair?</h3>
+<p>Same-version reinstalls can be treated as separate products by default. Shipping a higher version is the norm; if you truly need same-version overwrite, look at WiX's <code>AllowSameVersionUpgrades</code> option — note it cannot be combined with allowing downgrades.</p>
+<h3>Does this change with a Burn bootstrapper EXE?</h3>
+<p>The principle is the same, but the bootstrapper has its own <code>UpgradeCode</code> that must also stay fixed. Typically the MSI GUID and the bootstrapper GUID are two different, individually fixed values.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows/win32/msi/patching-and-upgrades">Microsoft Learn: Patching and Upgrades</a> (checked 2026-12-27)</li>
+<li><a href="https://docs.firegiant.com/wix3/howtos/updates/major_upgrade/">FireGiant Docs: How To Implement a Major Upgrade In Your Installer</a> (checked 2026-12-27)</li>
+<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/msiexec">Microsoft Learn: msiexec</a> (checked 2026-12-27)</li>
+<li><a href="https://github.com/oleg-shilo/wixsharp">WixSharp GitHub repository</a> (checked 2026-12-27)</li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[asp.net 6] docker에서 opencvsharp 사용 시 dllnotfoundexception 오류 해결하기 [asp.net 6] solving dllnotfoundexception error when using opencvsharp in docker for image processing webapi opencvsharp docker image processing dllnotfoundexception linux opencv webapi c# .net dockerfile 이미지 처리 도커 c#"><a class="card-link" href="/articles/csharp/77"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:45.340Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/77">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기" data-en="[ASP.Net 6] Solving DllNotFoundException Error When Using OpenCVSharp in Docker for Image Processing WebAPI">[ASP.Net 6] Docker에서 OpenCVSharp 사용 시 DllNotFoundException 오류 해결하기</h2><p>이미지 처리 WebAPI를 Docker 컨테이너로 빌드했을 때 OpenCVSharp 호출에서 발생하는 DllNotFoundException을, OpenCV와 OpenCvSharpExtern을 빌드하는 Dockerfile로 해결하는 방법입니다. English v</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] asp.net core에서 angular 웹 앱의 404 오류 처리하기 [asp.net] handling 404 errors in angular web apps with asp.net core asp.net core webapi angular routing 404 not found redirect 라우팅 새로고침 404 미들웨어 c#"><a class="card-link" href="/articles/csharp/37"><div class="card-image code-art"><span>C#</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:03:06.253Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/37">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기" data-en="[ASP.Net] Handling 404 Errors in Angular Web Apps with ASP.NET Core">[ASP.Net] ASP.NET Core에서 Angular 웹 앱의 404 오류 처리하기</h2><p>ASP.NET Core wwwroot에 배포한 Angular 앱에서 새로고침 시 발생하는 404 Not Found 오류를, 알 수 없는 경로를 루트로 돌려주는 미들웨어로 해결하는 방법입니다. English version included: handle 404 e</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[asp.net] .net 6에서 asp.net core windows 서비스 시작 오류 해결하기 [asp.net] fixing asp.net core windows service startup error in .net 6 .net 6 asp.net core windows service event log viewer configuration contentrootpath 윈도우 서비스 이벤트 로그 시작 오류 c#"><a class="card-link" href="/articles/csharp/36"><div class="card-image"><img src="/assets/images/articles/csharp/36/b42tZU_btrYJZBwWo4_bCjDsa0FDAVubsh3KEMyV1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">C#</span><time datetime="2025-02-06T14:01:42.999Z">2025년 2월 6일</time><span class="read-count"><span data-post-views="/articles/csharp/36">—</span> reads</span></div><h2 data-site-title data-ko="[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기" data-en="[ASP.Net] Fixing ASP.NET Core Windows Service Startup Error in .NET 6">[ASP.Net] .NET 6에서 ASP.NET Core Windows 서비스 시작 오류 해결하기</h2><p>.NET 6 ASP.NET Core 앱을 Windows 서비스로 등록했을 때 시작 오류가 발생하면 이벤트 로그 뷰어로 원인을 확인하고 ContentRootPath를 지정해 해결하는 방법입니다. English version included: fix the ASP</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

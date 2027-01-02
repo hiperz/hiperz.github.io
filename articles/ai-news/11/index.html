@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="GitHub에서 화제가 된 andrewtdiz/anime-pilot은 Blender도 모델 파일도 없이 TypeScript 숫자 표만으로 애니메이션 파일럿 캐릭터를 굽는 프로젝트다. 25만 3천 삼각형, 셰이더로 그리는 눈, 스프링으로 흔들리는 머리와 코트, "><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/11/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다"><meta property="og:description" content="GitHub에서 화제가 된 andrewtdiz/anime-pilot은 Blender도 모델 파일도 없이 TypeScript 숫자 표만으로 애니메이션 파일럿 캐릭터를 굽는 프로젝트다. 25만 3천 삼각형, 셰이더로 그리는 눈, 스프링으로 흔들리는 머리와 코트, "><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/11/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/11/cover.webp"><meta property="og:image:alt" content="anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다"><meta property="article:published_time" content="2026-12-27T19:14:00.000Z"><meta property="article:modified_time" content="2026-12-27T20:50:00.000Z"><meta property="article:tag" content="anime-pilot"><meta property="article:tag" content="Clay Engine"><meta property="article:tag" content="AI 게임 개발"><meta property="article:tag" content="코드 캐릭터"><meta property="article:tag" content="3D 게임"><meta property="article:tag" content="오픈소스"><meta property="article:tag" content="agentic AI"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다"><meta name="twitter:description" content="GitHub에서 화제가 된 andrewtdiz/anime-pilot은 Blender도 모델 파일도 없이 TypeScript 숫자 표만으로 애니메이션 파일럿 캐릭터를 굽는 프로젝트다. 25만 3천 삼각형, 셰이더로 그리는 눈, 스프링으로 흔들리는 머리와 코트, "><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/11/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다","datePublished":"2026-12-27T19:14:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/11/","dateModified":"2026-12-27T20:50:00.000Z","description":"GitHub에서 화제가 된 andrewtdiz/anime-pilot은 Blender도 모델 파일도 없이 TypeScript 숫자 표만으로 애니메이션 파일럿 캐릭터를 굽는 프로젝트다. 25만 3천 삼각형, 셰이더로 그리는 눈, 스프링으로 흔들리는 머리와 코트, ","image":"https://hiperz.github.io/assets/images/articles/ai-news/11/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-27T19:14:00.000Z">2026년 12월 28일</time><span>27 min read</span><span><b data-post-views="/articles/ai-news/11">—</b> reads</span></div><h1 data-site-title data-ko="anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다" data-en="anime-pilot Review: An Anime Character Built Entirely From Code, Turned Into a Playable Game">anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다</h1><p class="deck" data-site-title data-ko="anime-pilot Review: An Anime Character Built Entirely From Code, Turned Into a Playable Game" data-en="anime-pilot 리뷰: 모델 파일 없이 코드만으로 만든 애니메이션 캐릭터, 직접 게임으로 만들어 봤다">anime-pilot Review: An Anime Character Built Entirely From Code, Turned Into a Playable Game</p><div class="article-tags"><span>anime-pilot</span><span>Clay Engine</span><span>AI 게임 개발</span><span>코드 캐릭터</span><span>3D 게임</span><span>오픈소스</span><span>agentic AI</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>요즘 개발자 커뮤니티에서 <strong>anime-pilot</strong>이 화제다. 2026년 12월 26일 공개된 프로젝트다. 주목할 만한 이유가 있다. 이 저장소에는 모델 파일이 없다. Blender도, 메시 생성기도 없이 <strong>TypeScript 코드와 숫자 표만으로 애니메이션 파일럿 캐릭터 한 명이 통째로 만들어진다</strong>. 직접 원본 저장소의 모델 생성 코드를 분석해 브라우저로 이식하고, 실제 캐릭터를 조작할 수 있는 3D 게임까지 만들어 봤다. 게임은 <a href="/games/anime-pilot/">Anime Pilot Runner</a>에서 바로 할 수 있다.</p>
+<p><img src="/assets/images/articles/ai-news/11/cover.webp" alt="보라색 트윈테일과 파란 코트, 분홍 스카프를 두른 애니메이션 파일럿이 활주로를 달리고 옆에서 코드와 와이어프레임 조각이 캐릭터로 변하는 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다. 실제 게임 화면이 아니다.</em></p>
+
+<h2>anime-pilot은 무엇인가</h2>
+<p>anime-pilot은 Clay Engine 위에서 동작하는 오픈소스 프로젝트로, 라이선스는 MIT다(단, <code>prompt/</code> 폴더의 원본 참고 그림은 제외). 핵심 주장은 README 첫 줄에 있다. 캐릭터가 1분 안에 자기 자신을 굽는다(bake)는 것이다. <code>clay run</code>을 실행하면 코드가 15MB짜리 <code>pilot.glb</code>를 만들어 내고 뷰어가 열린다. 좌우 화살표로 걸음 속도를 바꾸고 드래그로 시점을 돌릴 수 있다.</p>
+<ul>
+<li><strong>몸·얼굴·머리·옷</strong>: 그림에서 측정한 숫자 표로 계산한다. 총 253,000개 삼각형이다.</li>
+<li><strong>눈</strong>: 텍스처가 아니라 곡선과 색을 셰이더로 그린다. 그래서 클로즈업에서도 선명하고, 깜빡이고, 시점에 따라 반짝인다.</li>
+<li><strong>머리와 코트</strong>: 스프링 물리로 흔들리며 몸 위에 얹힌다.</li>
+<li><strong>걸음걸이</strong>: 산책부터 전력 질주까지 여섯 가지 속도가 전부 숫자 표에서 나온다.</li>
+</ul>
+<p>만드는 방식도 공개돼 있다. 몸은 높이·너비·깊이로 자른 단면 행들을 표면으로 감싸고, 머리카락은 그림에서 따온 점을 따라 가닥을 심고, 코트는 단면을 통과하는 천이다. <code>models/coat.ts</code>의 밑단 숫자 하나를 바꾸면 코트 길이가 실제로 달라진다. 저장소에는 Claude Code용 스킬 <code>anime-character-in-code</code>도 들어 있어, 자기 그림을 주면 같은 방식으로 캐릭터를 만들 수 있게 방법론까지 공유한다.</p>
+
+<h2>원본 캐릭터를 웹 게임으로 이식하기</h2>
+<p>처음 만든 버전은 단순 도형으로 원본의 외형과 동작을 흉내 낸 수준이었다. 이번에는 그 방식 대신 <strong>anime-pilot의 실제 모델 생성 코드, 골격과 애니메이션 데이터를 가져와 이식</strong>했다. Clay 0.5.8 네이티브 실행 환경을 준비하지 못했기 때문에 원본의 모델링 API에 대응하는 Three.js 어댑터를 작성했다. 원본의 단면, 곡선, 불리언 연산, 정점별 스키닝 가중치 등으로 실제 기하 구조를 다시 생성하고 GLB로 굽는 방식이다. 게임 자체는 브라우저의 Three.js와 WebGL로 실행된다.</p>
+<p><img src="/assets/images/articles/ai-news/11/runner-hero.webp" alt="실제 웹 게임의 출격 화면에서 긴 남색 머리와 흰 코트 차림의 원본 코드 기반 파일럿이 미래 도시 활주로에 서 있다"></p>
+<p><em>실제 브라우저 실행 화면. 원본의 얼굴, 복장과 캐릭터 비율을 재현한 출격 장면이다. 상단 우측의 작은 최고 기록이 제목을 가리지 않는다.</em></p>
+<ul>
+<li><strong>모델</strong>: 웹용으로 구운 결과는 삼각형 287,743개, 스키닝 메시 6개, 애니메이션 클립 29개다. 원본의 여섯 가지 걸음걸이와 도약 클립을 포함하고, 게임에서는 대기·달리기·전력 질주·도약에 맞춰 애니메이션을 전환한다. 눈 깜빡임과 머리카락·코트의 스프링 반응도 적용했다.</li>
+<li><strong>시각 효과</strong>: 원본의 눈 곡선, 색과 투톤 셰이딩, 외곽선을 브라우저용으로 이식했다. 작은 베벨과 메시 분할 방식, 조명 계산은 Clay와 다르므로 픽셀 단위로 동일한 결과는 아니다.</li>
+<li><strong>로딩</strong>: 모델은 빌드 단계에서 한 번 생성하고, 18.9MB GLB 파일을 무손실 압축해 약 6.4MB로 전송한다. 플레이할 때 별도의 원격 모델 생성 서비스는 사용하지 않는다.</li>
+</ul>
+<h3>직접 플레이하기</h3>
+<p><a href="/games/anime-pilot/">Anime Pilot Runner 실행</a></p>
+<p>미래 도시 활주로의 세 개 레인을 달리며 에너지 셀을 모으고 차단벽을 피하는 러너다. 주행 거리가 늘어날수록 속도가 빨라지며, 점수와 최고 기록을 확인할 수 있다. 최고 기록은 해당 브라우저에 저장된다. 추적 시점(CHASE)과 넓은 시점(WIDE)도 전환할 수 있다.</p>
+<ul>
+<li><strong>PC</strong>: 좌우 방향키 또는 A/D로 이동, 위 방향키 또는 Space로 점프, P 또는 Esc로 일시정지한다.</li>
+<li><strong>모바일</strong>: 화면 하단의 이동·점프 버튼을 사용하거나, 게임 화면을 좌우로 스와이프해 이동하고 탭 또는 위로 스와이프해 점프한다.</li>
+<li><strong>검증</strong>: 최종 정적 빌드를 데스크톱과 모바일 크기의 터치 에뮬레이션에서 실행해 이동, 점프, 두 카메라, 에너지 획득, 충돌과 재시작을 확인했다. 실제 휴대폰의 프레임률은 아직 측정하지 않았다.</li>
+</ul>
+<p><img src="/assets/images/articles/ai-news/11/runner-play.webp" alt="실제 데스크톱 주행 화면에서 3D 파일럿 뒤로 보이는 네온 활주로와 에너지 셀, 장애물, 점수 UI"></p>
+<p><em>데스크톱 주행 화면. 카메라가 파일럿 뒤를 추적하며 장애물과 에너지 셀을 보여 준다.</em></p>
+<p><img src="/assets/images/articles/ai-news/11/runner-mobile.webp" alt="세로 모바일 화면에서 실제 3D 러너의 활주로와 캐릭터, 하단의 이동 및 점프 터치 버튼"></p>
+<p><em>모바일 크기로 실행한 실제 게임 화면. 모든 화면 폭에서 거리·에너지·최고 기록과 카메라·정지 버튼을 실제 3D 화면 밖의 작은 상태바로 분리해 앞쪽 장애물을 가리지 않는다. 출격 전에는 우측에 최고 기록만 작게 표시하고 터치 조작은 캔버스 바로 아래에 배치했다. 브라우저의 터치 에뮬레이션에서 캡처했다.</em></p>
+
+<h3>나만의 파일럿 만들기</h3>
+<p>출격 화면에서 <strong>커스터마이즈</strong> 버튼을 누르면 실제 게임 캐릭터를 보면서 머리카락, 바깥쪽 코트, 눈동자 색상을 각각 변경할 수 있다. 각 부위에는 원래 색을 포함해 네 가지 팔레트가 있어 64가지 조합이 가능하다. 드래그하거나 회전 버튼을 눌러 옆·뒷모습을 확인하고, 얼굴 확대 버튼으로 눈동자 색상도 살펴볼 수 있다. 원래 색상 버튼은 순정 외형으로 되돌리고, 적용 후 출격하면 선택한 색상이 주행 중에도 유지된다. 선택값은 브라우저에 저장된다.</p>
+<p><img src="/assets/images/articles/ai-news/11/customizer.webp" alt="실제 커스터마이즈 화면에서 로즈 머리, 틸 코트, 에메랄드 눈을 선택한 3D 캐릭터와 팔레트 UI"></p>
+<p><em>실제 게임의 색상 선택 화면. 세 부위의 색을 서로 독립적으로 조합할 수 있다.</em></p>
+<p><img src="/assets/images/articles/ai-news/11/customizer-face.webp" alt="실제 얼굴 확대 화면에서 진분홍 머리카락, 에메랄드 눈동자와 틸 코트로 바뀐 파일럿"></p>
+<p><em>얼굴 확대 기능으로 눈 색과 헤어 셰이딩을 직접 확인할 수 있다.</em></p>
+<p>원본 모델을 여러 개 새로 굽지 않고, 원본 머리 가닥의 색을 그리는 셰이더, 코트 외피의 마스크, 눈의 홍채 부분에 색상 선택을 적용했다. 피부, 눈동자의 동공과 반사, 코트의 안감과 장비, 골격 및 움직임은 유지된다. 기존 GLB 하나만 내려받기 때문에 새로운 모델 다운로드 부담도 없다.</p>
+<h3>음악과 효과음</h3>
+<p>네온 러너에 어울리는 오리지널 전자음악 <strong>Signal Relay</strong>와 도약, 에너지 획득, 충돌, 출격, 정지 및 UI 효과음을 추가했다. 브라우저의 Web Audio API로 136 BPM의 8마디 악곡과 효과음을 직접 합성하므로 외부 음악 파일이나 음원 서비스가 필요 없다. 출격을 누른 뒤 음악이 재생되며 일시정지와 주행 종료 시 멈춘다. 게임 아래의 BGM 및 SFX 버튼으로 배경음과 효과음을 각각 끌 수 있고 이 설정도 브라우저에 저장된다.</p>
+
+<h3>그래픽·터치 업데이트 (2026-12-28)</h3>
+<p>플레이 피드백을 받아 도시와 연출을 한 단계 끌어올렸다. 그라데이션 하늘과 달무리, 오로라, 창문이 켜진 건물 외벽, 네온 간판, 젖은 활주로의 반사와 물웅덩이, 떠다니는 네온 먼지를 추가했고, 캐릭터와 장애물에는 실시간 그림자를 적용했다. 속도가 오르면 시야각이 넓어지고 화면 가장자리에 속도선이 나타나며, 착지·충돌·에너지 획득에는 화면 플래시와 카메라 흔들림이 붙는다. 에너지 셀을 연속으로 먹으면 콤보 보너스, 장애물을 아슬아슬하게 스치면 근접 회피 보너스가 들어간다.</p>
+<p>터치 조작도 손봤다. 스와이프는 손을 뗄 때가 아니라 긋는 도중에 바로 반응하고, 한 번의 드래그로 연속 이동할 수 있다. 탭이나 위 스와이프로 점프하고, 공중에서 아래로 스와이프하면 급강하한다. 화면 버튼도 누르는 즉시 반응한다.</p>
+
+<h2>왜 화제가 됐나, 그리고 한계</h2>
+<p>이 프로젝트가 주목받는 이유는 AI 코딩 에이전트 시대의 작업 방식을 보여 주기 때문이다. Clay Engine 자체가 "코딩 에이전트를 위해 만든 게임 엔진"을 표방하고, anime-pilot은 에이전트가 그림을 측정하고, 숫자를 조정하고, 렌더링해 비교하는 과정을 저장소에 남겼다. 캐릭터 제작이 아티스트의 수작업에서 <strong>검증 가능한 코드</strong>로 옮겨 간 사례다.</p>
+<p>한계도 분명하다. 첫째, 원본 캐릭터는 참고 그림에서 측정한 값이라 그림 없이 처음부터 만들기는 어렵다. 둘째, 코트 주름과 벨트 무늬 같은 일부는 작은 텍스처 이미지다. 셋째, Clay Engine은 데스크톱 네이티브 엔진이라 웹에서 바로 돌리려면 별도 포팅이 필요하다. 이번 이식에서도 일부 모델링 연산과 셰이더를 Three.js에 맞춰 수정해야 했다. 원본 참고 그림은 MIT 라이선스의 적용 대상이 아니므로 웹 게임에 포함하지 않았다.</p>
+<p>그래도 방향은 분명하다. 모델 파일이 아니라 코드가 원본이 되면, 캐릭터 수정은 버전 관리되고, 에이전트가 반복 개선할 수 있고, 게임 안에 캐릭터 생성기를 넣을 수도 있다. 비슷한 흐름은 <a href="/articles/ai-news/10">Claude Opus 5.6·Sonnet 5.6의 3D Builds</a>에서도 보였다. 직접 만든 다른 웹 게임이 궁금하면 <a href="/games/towerdefense3d">Tower Defense 3D</a>도 해 보길 권한다.</p>
+
+<h2>정리</h2>
+<ol>
+<li>anime-pilot은 MIT 라이선스 오픈소스로, Clay 0.5.8에서 <code>clay run</code> 한 번으로 캐릭터를 굽는다.</li>
+<li>눈 셰이더, 스프링 머리카락, 여섯 가지 걸음걸이까지 전부 숫자 표와 코드다.</li>
+<li>원본 모델 생성 코드와 골격·애니메이션을 Three.js 기반 웹 러너로 이식했다. <a href="/games/anime-pilot/">직접 플레이</a>해 보고, 원본 저장소도 둘러보길 권한다.</li>
+</ol>
+
+<h2>출처</h2>
+<ul>
+<li>andrewtdiz/anime-pilot GitHub 저장소, <a href="https://github.com/andrewtdiz/anime-pilot">github.com/andrewtdiz/anime-pilot</a> (2026-12-26 공개)</li>
+<li>Clay Engine, <a href="https://clayengine.com">clayengine.com</a></li>
+<li>Three.js, <a href="https://threejs.org">threejs.org</a></li>
+<li>Port source: <a href="https://github.com/andrewtdiz/anime-pilot/tree/acd77b1dc71295ae664a1c0c40779b85bf34cda2">anime-pilot acd77b1</a> (MIT, Andrew DiZenzo)</li>
+<li>확인 날짜: 2026년 12월 28일</li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p><strong>anime-pilot</strong> has been making the rounds in developer communities. The project was published on December 26, 2026. What makes it notable is simple: there is no model file in this repo. With no Blender and no mesh generator, <strong>an entire anime pilot character is built from TypeScript code and tables of numbers</strong>. I studied the original model-building code, ported it to the browser, and built a playable 3D game around the actual character: <a href="/games/anime-pilot/">Anime Pilot Runner</a>.</p>
+<p><img src="/assets/images/articles/ai-news/11/cover.webp" alt="Illustration of an anime pilot with purple twin-tails, a blue coat and a pink scarf running down a runway while code and wireframe fragments turn into her character beside her"></p>
+<p><em>The cover image is a generated illustration, not an actual game screenshot.</em></p>
+
+<h2>What anime-pilot is</h2>
+<p>anime-pilot is an open-source project running on Clay Engine, licensed under MIT (except for the reference pictures in <code>prompt/</code>). Its claim is in the first line of the README: the character bakes herself in under a minute. Running <code>clay run</code> produces a 15 MB <code>pilot.glb</code> and opens the viewer. Left and right arrows change her pace, and dragging turns the view.</p>
+<ul>
+<li><strong>Body, face, hair and clothes</strong> are computed from tables of numbers measured on drawings: 253,000 triangles in total.</li>
+<li><strong>Eyes</strong> are drawn by a shader from curves and colours, so they stay sharp in close-ups, blink, and glisten as the view moves.</li>
+<li><strong>Hair and coat</strong> swing on springs and rest on her body.</li>
+<li><strong>Movement</strong> comes from numbers too, in six paces from a stroll to a sprint.</li>
+</ul>
+<p>The method is public. The body wraps a surface around slice rows of height, width and depth; hair strands follow points traced from the drawings; the coat is a sheet through cross-sections. Change one hem number in <code>models/coat.ts</code> and the coat really does come out shorter or longer. The repo even includes a Claude Code skill, <code>anime-character-in-code</code>, sharing the whole method so you can hand it your own drawings.</p>
+
+<h2>Porting the actual character into a web game</h2>
+<p>The first version approximated the character with simple shapes. This revision instead <strong>ports the original anime-pilot model generator, rig and animation data</strong>. The native Clay 0.5.8 runtime was unavailable in my development environment, so I wrote a Three.js adapter for the modelling API used by the original source. Cross-sections, curves, boolean operations and skin weights generate real geometry, which is baked into GLB. The game itself runs on Three.js and WebGL in the browser.</p>
+<p><img src="/assets/images/articles/ai-news/11/runner-hero.webp" alt="Actual launch screen of the browser game showing the source-generated pilot with long navy hair and a white coat on a futuristic runway"></p>
+<p><em>Actual browser screenshot: the launch scene preserves the original character's face, clothing and proportions. The small best record sits outside the title area.</em></p>
+<ul>
+<li><strong>Model</strong>: the browser bake contains 287,743 triangles, six skinned meshes and 29 animation clips. It includes the six original measured gaits and jump clips. The game selects idle, run, sprint and jump motions, and also preserves eye blinking and spring-driven hair and coat reactions.</li>
+<li><strong>Visuals</strong>: the original eye curves, colours, two-tone shading and outline are adapted for Three.js. Small bevels, tessellation and lighting differ from native Clay, so the render is not pixel-identical.</li>
+<li><strong>Loading</strong>: the model is generated once at build time. Lossless compression reduces its approximately 18.9 MB GLB to a 6.4 MB transfer. No remote model-generation service is used during play.</li>
+</ul>
+<h3>Play the game</h3>
+<p><a href="/games/anime-pilot/">Launch Anime Pilot Runner</a></p>
+<p>Run along three lanes through a futuristic city, collect glowing energy cells and dodge barriers. Speed increases with distance, and the game tracks score and a personal best stored in the browser. Toggle between CHASE and WIDE cameras for a different view of the track.</p>
+<ul>
+<li><strong>Desktop</strong>: Left/Right or A/D to move, Up or Space to jump, P or Escape to pause.</li>
+<li><strong>Mobile</strong>: use the movement and jump buttons below the game, swipe left/right on the playfield to move, or tap/swipe up to jump.</li>
+<li><strong>Verification</strong>: I exercised the final static build on a desktop browser and a touch-enabled mobile viewport, checking movement, jumping, both cameras, energy collection, collisions and restarts. This was browser emulation, not a physical-phone frame-rate benchmark.</li>
+</ul>
+<p><img src="/assets/images/articles/ai-news/11/runner-play.webp" alt="Actual desktop gameplay showing the animated 3D pilot from behind on a neon track with energy cells, barriers and the scoring interface"></p>
+<p><em>Desktop gameplay. The chase camera follows the pilot and exposes the obstacles and energy cells ahead.</em></p>
+<p><img src="/assets/images/articles/ai-news/11/runner-mobile.webp" alt="Actual portrait mobile-size view of the 3D runner, with the pilot, futuristic runway and touch movement and jump buttons"></p>
+<p><em>Gameplay captured at a mobile viewport size with browser touch emulation. At every screen width, distance, energy, best, camera and pause sit in a compact row outside the 3D playfield, keeping upcoming obstacles clear. Before launch, only the best record appears in the upper-right corner; touch controls sit directly below the playfield.</em></p>
+
+<h3>Customize your pilot</h3>
+<p>Choose <strong>Customize</strong> on the launch screen to change hair, the exterior of the coat and iris colours independently while previewing the actual 3D character. Four palettes per region, including the original, provide 64 combinations. Drag or use the rotation button to inspect the character, and use the face close-up to see the iris colours. Reset restores the original look; applied colours are carried into gameplay and saved in your browser.</p>
+<p><img src="/assets/images/articles/ai-news/11/customizer.webp" alt="Actual customization screen with the game pilot wearing rose hair, a teal coat and emerald eyes, alongside the colour palette controls"></p>
+<p><em>Actual in-game customization: the three colour regions can be combined independently.</em></p>
+<p><img src="/assets/images/articles/ai-news/11/customizer-face.webp" alt="Actual face close-up preview of the pilot with rose hair, emerald irises and a teal coat"></p>
+<p><em>The face preview makes the iris colour and hair shading easy to inspect.</em></p>
+<p>Instead of baking extra model variants, the port adds palette controls to the original hair drawing shader, the outer-cloth mask, and the iris shading. Skin, pupils, highlights, coat lining and equipment, rig and movement are preserved. All combinations use the same downloaded GLB.</p>
+<h3>Music and sound effects</h3>
+<p>The runner now features the original electronic instrumental <strong>Signal Relay</strong> and effects for jumping, collecting energy, collisions, launching, pausing and UI feedback. Web Audio synthesizes the 136 BPM eight-bar loop and effects in the browser, without external music files or services. Music starts after launching, stops when paused or when the run ends, and the BGM and SFX buttons below the game control each independently. Those preferences are saved in the browser.</p>
+
+<h3>Graphics and touch update (2026-12-28)</h3>
+<p>Player feedback pushed the city and presentation up a tier: gradient sky with moon halo and aurora, lit building facades, neon signs, wet-runway reflections and puddles, drifting neon dust, and real-time shadows for the pilot and barriers. Higher speed widens the field of view and brings in edge speed lines; landings, impacts and pickups get screen flashes and camera shake. Consecutive energy cells build a combo bonus, and grazing a barrier earns a near-miss bonus.</p>
+<p>Touch controls were reworked too. Swipes react mid-gesture instead of on release and can chain within one drag. Tap or swipe up to jump, swipe down in mid-air to slam back to the ground, and the on-screen buttons respond the instant they are pressed.</p>
+
+<h2>Why it went viral, and its limits</h2>
+<p>The project matters because it shows how work happens in the age of AI coding agents. Clay Engine bills itself as a game engine built for your coding agent, and anime-pilot leaves the whole loop in the repo: measuring drawings, adjusting numbers, rendering to compare. Character creation moves from an artist's manual craft to <strong>verifiable code</strong>.</p>
+<p>The limits are clear too. First, the original was measured from reference drawings, so starting from nothing is hard. Second, a few details like coat folds and belt prints are small texture images. Third, Clay Engine is a native desktop engine, so running it on the web needs a port — which is why this port needed adaptations to some modelling operations and shaders. The original reference drawings are excluded from the MIT license and are not distributed with the game.</p>
+<p>Still, the direction is obvious. When code is the source of truth instead of a model file, character edits are version-controlled, agents can iterate on them, and a character generator can live inside the game. A similar shift showed up in <a href="/articles/ai-news/10">Claude Opus 5.6 and Sonnet 5.6's 3D Builds</a>. If you want another of my web games, try <a href="/games/towerdefense3d">Tower Defense 3D</a>.</p>
+
+<h2>Summary</h2>
+<ol>
+<li>anime-pilot is MIT-licensed open source; one <code>clay run</code> on Clay 0.5.8 bakes the character.</li>
+<li>Shader eyes, spring hair and six gaits all come from number tables and code.</li>
+<li>I ported the original procedural model, rig and animations into a Three.js web runner, so <a href="/games/anime-pilot/">play it</a> and then browse the original repository.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul>
+<li>andrewtdiz/anime-pilot GitHub repository, <a href="https://github.com/andrewtdiz/anime-pilot">github.com/andrewtdiz/anime-pilot</a> (published 2026-12-26)</li>
+<li>Clay Engine, <a href="https://clayengine.com">clayengine.com</a></li>
+<li>Three.js, <a href="https://threejs.org">threejs.org</a></li>
+<li>Port source: <a href="https://github.com/andrewtdiz/anime-pilot/tree/acd77b1dc71295ae664a1c0c40779b85bf34cda2">anime-pilot acd77b1</a> (MIT, Andrew DiZenzo)</li>
+<li>Checked: December 28, 2026</li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gpt-6.3 astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 gpt-6.3 astra feels dumber? how to turn chatgpt memory off and on gpt-6.3 astra chatgpt 메모리 chatgpt memory openai codex ai 에이전트 ai news"><a class="card-link" href="/articles/ai-news/28"><div class="card-image"><img src="/assets/images/articles/ai-news/28/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/28">—</span> reads</span></div><h2 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h2><p>Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="crayon humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 crayon humans tested: model topology, performance, 2,119 animations and license traps crayon humans 3d 캐릭터 오픈소스 게임 에셋 애니메이션 glb vrm lod 3d character editor open source ai news"><a class="card-link" href="/articles/ai-news/26"><div class="card-image"><img src="/assets/images/articles/ai-news/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/26">—</span> reads</span></div><h2 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h2><p>로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

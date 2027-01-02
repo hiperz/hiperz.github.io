@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이"><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/28/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법"><meta property="og:description" content="Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이"><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/28/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/28/cover.webp"><meta property="og:image:alt" content="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법"><meta property="article:published_time" content="2027-01-02T04:30:00.000Z"><meta property="article:modified_time" content="2027-01-02T07:08:00.000Z"><meta property="article:tag" content="GPT-6.3 Astra"><meta property="article:tag" content="ChatGPT"><meta property="article:tag" content="메모리"><meta property="article:tag" content="ChatGPT memory"><meta property="article:tag" content="OpenAI"><meta property="article:tag" content="Codex"><meta property="article:tag" content="AI 에이전트"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법"><meta name="twitter:description" content="Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/28/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법","datePublished":"2027-01-02T04:30:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/28/","dateModified":"2027-01-02T07:08:00.000Z","description":"Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이","image":"https://hiperz.github.io/assets/images/articles/ai-news/28/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span>16 min read</span><span><b data-post-views="/articles/ai-news/28">—</b> reads</span></div><h1 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h1><p class="deck" data-site-title data-ko="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On" data-en="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법">GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On</p><div class="article-tags"><span>GPT-6.3 Astra</span><span>ChatGPT</span><span>메모리</span><span>ChatGPT memory</span><span>OpenAI</span><span>Codex</span><span>AI 에이전트</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>GPT-6.3 Astra가 멍청해졌다고 느끼면 메모리 기능을 꺼보라는 소식글이 돌고 있다. 그런데 정작 어떻게 끄는지는 설명이 없다. 이 글은 그 빈칸을 채우는 글이다. <strong>결론부터 말하면, 설정부터 건드리지 말고 임시 채팅으로 먼저 테스트하고, 차이가 느껴질 때만 메모리 설정을 끄는 순서가 안전하다.</strong> 설정 경로는 OpenAI 공식 도움말(2027년 1월 2일 확인) 기준이다.</p>
+<p><img src="/assets/images/articles/ai-news/28/cover.webp" alt="밤 책상에서 노트북 채팅 화면을 보며 지친 표정으로 토글 스위치에 손을 뻗는 여성의 실사 사진"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 실사 스타일 이미지다.</em></p>
+
+<h2>무슨 일이 있었나</h2>
+<p>Epic Games CEO Tim Sweeney는 2026년 12월 30일, Astra가 일주일 전에는 어려운 문제에 10~30분을 쓰더니 이제는 Extra High 추론에서도 빠르고 틀리게 답한다고 했다. 그날 아침 옛 채팅을 찾으려고 메모리(history)를 켰는데, <strong>끄고 나니 다시 똑똑해진 것 같았다</strong>는 것이다. 다른 채팅에서 탐구하던 낯선 수학 표기가 새 답변에 끼어든 사례도 들었다.</p>
+<p>OpenAI Codex 리드 Thibault Sottiaux는 <strong>history가 행동에 확실히 영향을 준다</strong>고 인정하면서도, Sweeney가 말한 변화 폭은 예상보다 커서 자세한 내용을 달라고 했다. 시간대(늦은 밤이라 사용자가 적어서 빨라진 것 아니냐는 Sweeney의 추측)는 영향이 없어야 한다고도 했다. OpenAI는 모델 자체의 추론 레벨이나 능력을 출시 후 바꾼 적 없다고 부인한다.</p>
+<p>솔직히 구분하자. <strong>메모리를 끄면 Astra가 똑똑해진다는 효과는 입증되지 않았다.</strong> Sweeney 사례는 한 사람의 경험이고, 설정을 바꾼 것과 시간대가 동시에 바뀌었다. 사용자 로그 분석에서는 추론량 변동은 있어도 지속적인 하락은 안 보였다는 정리도 있다. 다만 과거 맥락이 새 답변에 섞이는 것 자체는 사실이고, 그게 방해가 되는 작업에서는 꺼보는 게 합리적이다. 관련 글은 아래 출처에 첨부했다.</p>
+
+<h2>먼저 임시 채팅으로 테스트하기</h2>
+<ol>
+<li>새 채팅을 열 때 <strong>임시 채팅(Temporary Chat)</strong>을 선택한다.</li>
+<li>옵션이 보이면 <strong>개인 맞춤 사용 안 함(Unpersonalized)</strong>을 고른다. 메모리뿐 아니라 맞춤형 지침과 플러그인도 함께 꺼진다.</li>
+<li>평소 멍청하다고 느낀 질문을 그대로 넣어본다. 모델은 슬라이더 기본값이 아니라 <strong>GPT-6.3 Astra 이름으로 직접 선택</strong>한다. 기본 설정에서는 슬라이더가 모델까지 바꿀 수 있기 때문이다.</li>
+<li>여러 단계 작업이면 추론 레벨 Light보다 Medium을 써본다.</li>
+</ol>
+<p>임시 채팅은 메모리를 새로 만들거나 바꾸지 않으므로 설정을 건드리지 않고 비교할 수 있다. 단, 맞춤형 지침까지 꺼지니 차이가 나도 원인이 메모리라고 단정할 수는 없다. 맞춤형 지침에 낡은 지시가 들어 있는지도 함께 확인하자.</p>
+
+<h2>메모리 끄는 법</h2>
+<ol>
+<li><strong>설정</strong>을 연다. 웹은 프로필 메뉴, 앱은 사이드바에서 프로필 아이콘을 누른다.</li>
+<li><strong>개인 맞춤 설정</strong>을 선택한다.</li>
+<li><strong>메모리</strong>를 선택한다. 계정에 따라 <strong>메모리</strong>, <strong>저장된 메모리 참조</strong>, <strong>채팅 기록 참조</strong>, <strong>메모리 요약</strong>, <strong>관리</strong> 같은 항목이 보인다.</li>
+<li>전부 끄려면 <strong>메모리</strong> 토글을 끈다. 저장된 항목만 남기고 과거 대화 참조만 끊으려면 <strong>채팅 기록 참조</strong>만 끈다. <strong>저장된 메모리 참조</strong>를 끄면 채팅 기록 참조도 함께 꺼진다.</li>
+<li>기억 자체를 지우고 끄려면 <strong>메모리 요약</strong>의 더보기(•••) 메뉴에서 <strong>삭제하고 메모리 끄기</strong>를 선택한다. 요약에 표시된 기억이 삭제되고 메모리가 꺼진다.</li>
+</ol>
+<p><img src="/assets/images/articles/ai-news/28/codex-memory-settings.webp" alt="개인 맞춤 설정 화면 스크린샷. ChatGPT 메모리 활성화 토글은 켜져 있고, 아래 Codex 메모리 활성화 토글은 꺼져 있으며, 도구를 사용한 채팅에서 메모리 생성 허용 토글은 켜져 있다"></p>
+<p><em>직접 찍은 데스크톱 앱 개인 맞춤 설정 화면이다. 위쪽 ChatGPT 메모리 활성화와 아래쪽 Codex 메모리 활성화가 별도 토글로 나뉘어 있는 게 보인다. 이 화면에서는 ChatGPT 메모리는 켜져 있고 Codex 메모리는 꺼져 있다.</em></p>
+
+<h2>다시 켜는 법</h2>
+<p>같은 경로다. <strong>설정 &gt; 개인 맞춤 설정 &gt; 메모리</strong>에서 토글을 다시 켜면 된다. 다시 켜면 ChatGPT가 기록에 남아 있는 채팅을 바탕으로 기억할 정보를 새로 만들 수 있다.</p>
+
+<h2>끄기 전에 알아둘 것</h2>
+<ul>
+<li><strong>메모리를 꺼도 과거 채팅은 지워지지 않는다.</strong> 채팅 삭제와 기억 삭제는 별개다.</li>
+<li><strong>채팅 기록 참조를 끄면</strong> 이전 채팅에서 기억한 정보가 30일 이내에 삭제되도록 예약된다. 원래 채팅과 저장된 메모리는 남는다.</li>
+<li>메뉴 구성은 계정·플랜·지역·기기·워크스페이스 설정마다 다를 수 있다. 항목이 안 보이면 그 때문이다.</li>
+<li><strong>Codex 메모리는 별개다.</strong> 로컬 Codex의 메모리는 기본이 꺼짐이라, ChatGPT 메모리를 꺼도 Codex에는 영향이 거의 없을 수 있다.</li>
+<li>모델 슬라이더가 모델을 바꿀 수 있으니, 비교할 때는 Astra를 이름으로 직접 고르고 추론 레벨도 고정하자.</li>
+</ul>
+
+<h2>체크리스트</h2>
+<ul>
+<li>임시 채팅 + Unpersonalized로 같은 질문 비교했는가</li>
+<li>모델을 Astra로 직접 선택하고 추론 레벨을 고정했는가</li>
+<li>맞춤형 지침에 낡은 지시가 없는가</li>
+<li>차이가 있을 때만 설정 &gt; 개인 맞춤 설정 &gt; 메모리에서 끄기</li>
+<li>채팅 기록 참조를 끄면 기억 정보 30일 내 삭제 예약됨을 감안했는가</li>
+</ul>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://digialps.com/gpt-6-3-astra-nerfed/">GPT-6.3 Astra Nerfed? What OpenAI Says and What to Try (Digialps, 2026-12-31)</a></li>
+<li><a href="https://aiaulis.com/en/juttu/past-use-affects-gpt-6-3-astra-s-answers-says-openai-s-codex-lead-2eff2b1556a6/">Past use affects GPT-6.3 Astra's answers, says OpenAI's Codex lead (AI Aulis)</a></li>
+<li><a href="https://help.openai.com/ko-kr/articles/8590148-memory-in-chatgpt">ChatGPT의 메모리 (OpenAI 공식 도움말)</a></li>
+</ul>
+<p>관련 글: <a href="/articles/ai-news/24/">Blood: AI 에이전트가 쓰기 좋게 만든 프로그래밍 언어</a></p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>News posts are circulating saying that if GPT-6.3 Astra feels dumber, you should turn off the memory feature. None of them explain how. This post fills that gap. <strong>The short version: do not touch your settings first. Test in a temporary chat, and only turn memory off if you actually feel a difference.</strong> The settings path follows OpenAI's official help article, checked on January 2, 2027.</p>
+<p><img src="/assets/images/articles/ai-news/28/cover.webp" alt="Photorealistic image of a woman at a desk at night looking tired at a laptop chat screen while reaching for a toggle switch"></p>
+<p><em>Cover image is a photorealistic image generated for this post.</em></p>
+
+<h2>What happened</h2>
+<p>On December 30, 2026, Epic Games CEO Tim Sweeney said Astra had spent 10 to 30 minutes on hard problems a week earlier, but was now answering quickly and wrongly even at Extra High reasoning effort. He had turned memory (history) on that morning to find old chats, and <strong>after turning it off, the model seemed smart again</strong>. He also cited an obscure mathematical notation from another chat showing up in a new answer.</p>
+<p>OpenAI's Codex lead Thibault Sottiaux acknowledged that <strong>history definitely influences behavior</strong>, while saying the change Sweeney described was bigger than expected and asking for details. He also said the time of day (Sweeney wondered if lower late-night demand helped) should not matter. OpenAI denies changing the model's reasoning levels or capabilities after launch.</p>
+<p>To be honest about the evidence: <strong>nobody has proven that turning memory off makes Astra smarter.</strong> Sweeney's case is one person's experience, and he changed the setting and the time of day at once. One user's log analysis found fluctuating reasoning but no lasting drop. Still, past context mixing into new answers is real, and for work where that hurts, turning it off is reasonable. The related articles are linked below.</p>
+
+<h2>Test in a temporary chat first</h2>
+<ol>
+<li>Open a new chat and choose <strong>Temporary Chat</strong>.</li>
+<li>If the option appears, choose <strong>Unpersonalized</strong>. This also turns off custom instructions and plugins, not just memory.</li>
+<li>Ask the same question that felt dumb. Select <strong>GPT-6.3 Astra by name</strong> rather than trusting the slider, because on the default setting the slider can change the model too.</li>
+<li>For multi-step work, try Medium reasoning effort instead of Light.</li>
+</ol>
+<p>A temporary chat does not create or change memories, so you can compare without touching your settings. But since custom instructions are off too, a difference does not prove memory was the cause. Check your custom instructions for stale directions as well.</p>
+
+<h2>How to turn memory off</h2>
+<ol>
+<li>Open <strong>Settings</strong>. On the web it is in the profile menu; in the app, open the sidebar and tap your profile icon.</li>
+<li>Select <strong>Personalization</strong>.</li>
+<li>Select <strong>Memory</strong>. Depending on your account you may see <strong>Memory</strong>, <strong>Reference saved memories</strong>, <strong>Reference chat history</strong>, <strong>Memory summary</strong>, or <strong>Manage</strong>.</li>
+<li>To turn everything off, switch off the <strong>Memory</strong> toggle. To keep saved items but stop referencing past conversations, turn off only <strong>Reference chat history</strong>. Turning off <strong>Reference saved memories</strong> also turns off chat history referencing.</li>
+<li>To delete the memories and turn the feature off, open the <strong>Memory summary</strong>, tap the more options menu (•••), and choose <strong>Delete and turn off memory</strong>. The remembered information shown in the summary is deleted and memory is switched off.</li>
+</ol>
+<p><img src="/assets/images/articles/ai-news/28/codex-memory-settings.webp" alt="Screenshot of the Personalization settings screen in Korean. The ChatGPT memory toggle is on, the Codex memory toggle below is off, and the allow memory generation in tool-using chats toggle is on"></p>
+<p><em>My own screenshot of the desktop app's Personalization screen. ChatGPT memory and Codex memory are separate toggles; here ChatGPT memory is on and Codex memory is off.</em></p>
+
+<h2>How to turn it back on</h2>
+<p>Same path: <strong>Settings &gt; Personalization &gt; Memory</strong>, then switch the toggle back on. When you turn it back on, ChatGPT can create new remembered information from chats that remain in your history.</p>
+
+<h2>Know before you switch</h2>
+<ul>
+<li><strong>Turning memory off does not delete past chats.</strong> Deleting chats and deleting memories are separate.</li>
+<li><strong>Turning off Reference chat history</strong> schedules the information remembered from past chats for deletion within 30 days. The original chats and saved memories remain.</li>
+<li>Menu items vary by account, plan, region, device, and workspace settings. If an item is missing, that is usually why.</li>
+<li><strong>Codex memory is separate.</strong> Local Codex memory is off by default, so turning off ChatGPT memory may make little difference to Codex.</li>
+<li>The model slider can switch models, so for a fair comparison select Astra by name and fix the reasoning level.</li>
+</ul>
+
+<h2>Checklist</h2>
+<ul>
+<li>Compared the same question in a temporary, unpersonalized chat</li>
+<li>Selected Astra by name and fixed the reasoning level</li>
+<li>Checked custom instructions for stale directions</li>
+<li>Only then turned memory off in Settings &gt; Personalization &gt; Memory</li>
+<li>Noted that turning off chat history referencing schedules remembered information for deletion within 30 days</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://digialps.com/gpt-6-3-astra-nerfed/">GPT-6.3 Astra Nerfed? What OpenAI Says and What to Try (Digialps, Dec 31, 2026)</a></li>
+<li><a href="https://aiaulis.com/en/juttu/past-use-affects-gpt-6-3-astra-s-answers-says-openai-s-codex-lead-2eff2b1556a6/">Past use affects GPT-6.3 Astra's answers, says OpenAI's Codex lead (AI Aulis)</a></li>
+<li><a href="https://help.openai.com/ko-kr/articles/8590148-memory-in-chatgpt">Memory in ChatGPT (OpenAI Help Center)</a></li>
+</ul>
+<p>Related: <a href="/articles/ai-news/24/">Blood: a programming language built for AI agents</a></p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="crayon humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 crayon humans tested: model topology, performance, 2,119 animations and license traps crayon humans 3d 캐릭터 오픈소스 게임 에셋 애니메이션 glb vrm lod 3d character editor open source ai news"><a class="card-link" href="/articles/ai-news/26"><div class="card-image"><img src="/assets/images/articles/ai-news/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/26">—</span> reads</span></div><h2 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h2><p>로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="glb 파일 크기 줄이기 실측: 32mb 캐릭터 모델을 3.4mb로, 범인은 폴리곤이 아니라 텍스처였다 how to reduce glb file size: shrinking a 32mb character model to 3.4mb with meshopt and webp glb 최적화 gltf meshopt draco ktx2 three.js 3d 모델링 게임 에셋 reduce glb file size ai news"><a class="card-link" href="/articles/ai-news/25"><div class="card-image"><img src="/assets/images/articles/ai-news/25/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T00:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/25">—</span> reads</span></div><h2 data-site-title data-ko="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다" data-en="How to Reduce GLB File Size: Shrinking a 32MB Character Model to 3.4MB with Meshopt and WebP">GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다</h2><p>AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Excel Copilot으로 월별 매출·비용 표를 분석할 때 필요한 표 정리 조건, Chat·Plan·Edit 모드 선택, 이상값·피벗·차트 프롬프트 예시와 숫자 검수 체크리스트를 Microsoft 공식 문서 기준으로 정리했다. Practical guide t"><link rel="canonical" href="https://hiperz.github.io/articles/daily/22/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지"><meta property="og:description" content="Excel Copilot으로 월별 매출·비용 표를 분석할 때 필요한 표 정리 조건, Chat·Plan·Edit 모드 선택, 이상값·피벗·차트 프롬프트 예시와 숫자 검수 체크리스트를 Microsoft 공식 문서 기준으로 정리했다. Practical guide t"><meta property="og:url" content="https://hiperz.github.io/articles/daily/22/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/daily/22/cover.webp"><meta property="og:image:alt" content="Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지"><meta property="article:published_time" content="2026-12-30T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-30T00:00:00.000Z"><meta property="article:tag" content="Excel Copilot"><meta property="article:tag" content="Microsoft 365 Copilot"><meta property="article:tag" content="엑셀 데이터 분석"><meta property="article:tag" content="직장인 AI 활용"><meta property="article:tag" content="피벗테이블"><meta property="article:tag" content="이상값 찾기"><meta property="article:tag" content="Copilot in Excel"><meta property="article:tag" content="Excel data analysis"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지"><meta name="twitter:description" content="Excel Copilot으로 월별 매출·비용 표를 분석할 때 필요한 표 정리 조건, Chat·Plan·Edit 모드 선택, 이상값·피벗·차트 프롬프트 예시와 숫자 검수 체크리스트를 Microsoft 공식 문서 기준으로 정리했다. Practical guide t"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/daily/22/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" aria-current="location" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지","datePublished":"2026-12-30T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/daily/22/","dateModified":"2026-12-30T00:00:00.000Z","description":"Excel Copilot으로 월별 매출·비용 표를 분석할 때 필요한 표 정리 조건, Chat·Plan·Edit 모드 선택, 이상값·피벗·차트 프롬프트 예시와 숫자 검수 체크리스트를 Microsoft 공식 문서 기준으로 정리했다. Practical guide t","image":"https://hiperz.github.io/assets/images/articles/daily/22/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/daily">Daily</a></div><header class="article-header"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-30T00:00:00.000Z">2026년 12월 30일</time><span>24 min read</span><span><b data-post-views="/articles/daily/22">—</b> reads</span></div><h1 data-site-title data-ko="Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지" data-en="Copilot in Excel for Data Analysis: From Clean Tables to Outliers, PivotTables, and Verification">Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지</h1><p class="deck" data-site-title data-ko="Copilot in Excel for Data Analysis: From Clean Tables to Outliers, PivotTables, and Verification" data-en="Excel Copilot 데이터 분석 실전: 표 정리부터 이상값 찾기, 피벗·차트 검수까지">Copilot in Excel for Data Analysis: From Clean Tables to Outliers, PivotTables, and Verification</p><div class="article-tags"><span>Excel Copilot</span><span>Microsoft 365 Copilot</span><span>엑셀 데이터 분석</span><span>직장인 AI 활용</span><span>피벗테이블</span><span>이상값 찾기</span><span>Copilot in Excel</span><span>Excel data analysis</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>Excel Copilot이 안 먹히는 가장 흔한 이유는 프롬프트가 아니라 표 모양이다. 제목 행이 두 줄이고, 중간에 소계가 끼어 있고, 병합 셀이 섞인 보고서 양식에서는 Copilot이 데이터를 제대로 읽지 못한다. 반대로 표만 제대로 정리하면 이상값 찾기, 수식 열 추가, 피벗테이블과 차트 만들기까지 자연어로 시킬 수 있다. 이 글은 2026년 12월 30일 Microsoft 공식 지원 문서와 Microsoft Learn을 확인해 정리한 실전 순서다. 회사 계정으로 직접 테스트한 후기가 아니며, 라이선스와 관리자 정책에 따라 달라지는 부분은 조건을 함께 적었다.</p>
+<p><img src="/assets/images/articles/daily/22/cover.webp" alt="직장인이 모니터의 스프레드시트 표에서 강조된 이상값 행과 차트, 검수 체크리스트를 확인하는 모습을 그린 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다.</em></p>
+
+<h2>1단계: 시작 전에 라이선스, 파일 위치, 표 모양부터 맞춘다</h2>
+<p>공식 문서가 먼저 짚는 것은 라이선스다. Excel에서 Copilot이 보이지 않으면 Microsoft 365 구독에 포함되지 않았거나 조직 설정으로 막혀 있을 수 있다. 큰 기업에서는 관리자가 라이선스 할당과 기능을 통제하므로, 버튼이 없으면 프롬프트를 고민하기 전에 사내 안내와 IT 담당 확인이 먼저다.</p>
+<p>파일은 OneDrive나 SharePoint에 저장된 클라우드 파일이 기본 전제다. 자동 저장(AutoSave)에 대해서는 문서마다 설명이 조금 다르다. 오래된 안내에서는 자동 저장이 켜진 파일에서만 동작한다고 했지만, 최신 팁 문서는 자동 저장을 끈 통합 문서에서도 실행되며 실험할 때는 자동 저장을 끄라고 안내한다. 회사 테넌트에서 어느 쪽인지 직접 확인하기 전까지는 <strong>클라우드에 저장하고 자동 저장을 켠 상태</strong>가 가장 안전한 출발점이다. 공유 파일이라면 Copilot의 수정이 다른 사람에게도 바로 보일 수 있으니, 복사본에서 먼저 연습하는 편이 좋다.</p>
+<p>데이터는 Excel 표(Table)이거나 지원되는 범위여야 한다. 표로 변환하면 정렬·필터·강조·수식 생성 같은 동작을 온전히 쓸 수 있다. 표로 만들지 않으려면 아래 조건을 모두 만족해야 한다.</p>
+<table>
+<thead><tr><th>조건</th><th>흔한 실패 예</th><th>고치는 법</th></tr></thead>
+<tbody>
+<tr><td>헤더 행은 한 줄</td><td>표 위에 보고서 제목 행, 두 줄짜리 그룹 헤더</td><td>제목은 다른 시트로 옮기고 헤더는 한 줄로 합친다</td></tr>
+<tr><td>헤더는 중복·공백 없이 열마다 하나</td><td>같은 이름의 열 두 개, 빈 헤더</td><td>날짜·지역·매출처럼 서로 다른 이름으로 바꾼다</td></tr>
+<tr><td>병합 셀 없음</td><td>지역명을 여러 행에 병합</td><td>병합을 풀고 각 행에 값을 채운다</td></tr>
+<tr><td>빈 행·빈 열 없음</td><td>월 사이 구분용 빈 행</td><td>빈 행을 지우고 구분은 서식으로 한다</td></tr>
+<tr><td>소계 없음</td><td>표 중간에 월 소계 행 삽입</td><td>소계는 피벗테이블에 맡기고 원본은 거래 행만 남긴다</td></tr>
+<tr><td>열마다 같은 형식</td><td>숫자가 텍스트로 저장, 날짜 형식이 섞임</td><td>숫자·날짜 형식을 열 단위로 통일한다</td></tr>
+</tbody>
+</table>
+<p>표 변환은 데이터 안 셀을 클릭하고 홈 &gt; 표 서식(또는 Ctrl+T)으로 한다. 핵심은 <strong>한 행은 한 건, 한 열은 한 종류의 값</strong>이라는 원칙이다. 이 원칙이 무너지면 Copilot뿐 아니라 피벗테이블과 수식도 함께 틀어진다.</p>
+
+<h2>2단계: 모드를 골라서 쓴다 — 기본값이 Edit라는 점이 함정이다</h2>
+<p>Excel Copilot에는 Edit(편집 허용), Plan(계획), Chat only(채팅 전용) 세 가지 모드가 있고, 기본으로 Edit 모드로 열린다. Edit 모드에서는 Copilot이 통합 문서를 직접 수정한다. 수정은 이미 적용된 상태이며, 응답 아래 Review edits에서 무엇이 바뀌었는지 확인하고 필요하면 Undo this edit나 Undo all로 되돌리는 방식이다. 다만 Review edits는 순차 배포 중이라 모든 사용자에게 보이지 않을 수 있고, 그 경우 버전 기록(Version History)으로 되돌려야 한다.</p>
+<table>
+<thead><tr><th>모드</th><th>하는 일</th><th>언제 쓰나</th></tr></thead>
+<tbody>
+<tr><td>Chat only</td><td>통합 문서를 바꾸지 않고 분석·인사이트만 답한다</td><td>처음 데이터를 파악할 때, 공유 파일에서 탐색만 할 때</td></tr>
+<tr><td>Plan</td><td>실행 전에 단계별 계획을 보여 주고 확인받는다</td><td>피벗·차트·수식 열을 한 번에 만들 큰 작업 전</td></tr>
+<tr><td>Edit</td><td>요청대로 통합 문서를 직접 수정한다</td><td>계획을 확인했거나 복사본에서 실험할 때</td></tr>
+</tbody>
+</table>
+<p>플랫폼별 지원도 다르다. 공식 문서 기준으로 Windows·Mac·웹 Excel은 세 모드를 모두 지원하고, iPad는 Chat과 Plan, iPhone과 Android는 Chat 중심이며 Edit는 순차 배포 중이다. 회사에서 모바일로 안 되는 기능이 있어도 계정 문제가 아닐 수 있다.</p>
+
+<h2>3단계: 월별 매출 표로 보는 프롬프트 순서</h2>
+<p>공식 팁의 핵심은 세 가지다. 구체적으로 쓸 것, 열이나 범위를 이름으로 지목할 것, 넓게 시작해 좁혀 갈 것. 예를 들어 날짜·지역·제품·매출·비용 열이 있는 표라면 아래 순서가 안전하다.</p>
+<pre><code>[1. Chat only로 탐색]
+이 표에서 지역별 매출 합계와 평균을 알려 주고,
+매출이 비용보다 낮은 행이 몇 개인지 세어 줘. 표는 수정하지 마.
+
+[2. Chat only로 이상값 확인]
+매출 열에서 다른 행과 크게 다른 이상값이 있으면
+날짜·지역·제품과 함께 목록으로 보여 줘. 근거가 된 행도 표시해 줘.
+
+[3. Plan으로 작업 계획 받기]
+지역별·월별 매출 합계 피벗테이블과 막대 차트를 새 시트에 만들고,
+원본 표에 이익률 열(매출-비용)/매출 수식을 추가하는 계획을 세워 줘.
+아직 실행하지 마.
+
+[4. Edit로 실행]
+위 계획대로 실행해 줘. 원본 데이터 행은 삭제하거나 순서를 바꾸지 마.</code></pre>
+<p>이 순서의 장점은 숫자를 먼저 채팅으로 받아 보고, 실행 전에 계획을 눈으로 확인한다는 점이다. Copilot은 표, 차트, 피벗테이블, 수식 같은 Excel 기본 기능으로 결과를 만들기 때문에, 결과물은 일반 Excel 개체로 남아 직접 열어 검수할 수 있다. 반대로 직접 답변(direct answers) 방식의 분석은 정적 표나 이미지로 삽입되는 경우가 있어 새로고침이 안 될 수 있으니, 매달 갱신할 보고서라면 피벗테이블처럼 원본과 연결된 결과를 요구하는 편이 낫다.</p>
+
+<h2>4단계: 숫자는 반드시 사람이 대조한다</h2>
+<p>Copilot의 답이 그럴듯하다는 것과 숫자가 맞다는 것은 다른 문제다. 특히 필터가 걸린 상태, 숨은 행, 중복 행, 텍스트로 저장된 숫자는 사람도 놓치기 쉽다. 보고에 쓰기 전에 아래를 확인한다.</p>
+<table>
+<thead><tr><th>검수 항목</th><th>확인 방법</th></tr></thead>
+<tbody>
+<tr><td>합계 대조</td><td>피벗테이블 총합과 원본 표 매출 열 합계(SUM)를 비교한다</td></tr>
+<tr><td>수식 확인</td><td>새로 생긴 열의 셀 몇 개를 눌러 수식 입력줄에서 참조 범위를 본다</td></tr>
+<tr><td>행 수 확인</td><td>원본 행 수가 작업 전후로 같은지, 삭제·이동이 없었는지 본다</td></tr>
+<tr><td>이상값 근거</td><td>이상값으로 지목된 행을 원본에서 직접 열어 실제 값인지 확인한다</td></tr>
+<tr><td>변경 내역</td><td>Review edits가 보이면 변경 목록을 읽고, 없으면 버전 기록과 비교한다</td></tr>
+</tbody>
+</table>
+<p>재무·법무·의료처럼 민감한 판단은 Copilot 분석만으로 결정하지 않는 것이 공식 안내의 취지이기도 하다. Copilot은 탐색과 초안 속도를 올려 주는 도구이고, 최종 숫자의 책임은 여전히 담당자에게 있다.</p>
+
+<h2>FAQ</h2>
+<h3>Copilot 버튼이 안 보이면?</h3>
+<p>구독에 Copilot이 포함되지 않았거나 조직 설정으로 비활성화됐을 가능성이 크다. 파일이 로컬에만 있거나 형식이 오래된 경우도 원인이 될 수 있으니, 클라우드 저장과 라이선스를 먼저 확인한다.</p>
+<h3>보고서 양식 그대로 분석할 수 있나?</h3>
+<p>제목 행·소계·병합 셀이 있는 양식은 지원 범위 조건에 맞지 않는다. 원본 데이터 시트와 보고서 시트를 분리해, 분석은 원본 표에서 하고 보고서는 피벗·차트 결과를 붙이는 구조가 오래간다.</p>
+<h3>공유 파일에서 바로 Edit 모드로 써도 되나?</h3>
+<p>수정이 즉시 적용되고 다른 사람에게 보일 수 있다. Chat only로 탐색하거나 복사본에서 Plan과 Edit를 거친 뒤, 검수된 결과만 원본에 반영하는 편이 안전하다.</p>
+
+<p>이 블로그의 직장인 AI 활용 시리즈로, 회의 자동화는 <a href="/articles/daily/20">Teams Copilot 요약에서 Power Automate 승인·알림까지</a>, 개발자용 에이전트 활용은 <a href="/articles/daily/21">GitHub Copilot Agent Mode로 레거시 코드 고치기</a>를 함께 보면 좋다.</p>
+<p>이 글은 2026년 12월 30일 Microsoft 공식 문서를 확인해 작성했다. 기능과 화면은 버전, 라이선스, 조직 정책에 따라 달라질 수 있다.</p>
+<ul>
+<li><a href="https://support.microsoft.com/article/d7110502-0334-4b4f-a175-a73abdfc118a">Microsoft Support: Get started with Copilot in Excel</a></li>
+<li><a href="https://support.microsoft.com/en-US/Excel/copilot/copilot-in-excel-tips">Microsoft Support: Copilot in Excel tips</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/get-direct-answers-to-your-data-analysis-questions">Microsoft Support: Get direct answers to your data analysis questions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/uncover-new-data-insights-ai/2-simplify-data-analysis">Microsoft Learn: Analyze data with context and precision</a></li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>The most common reason Copilot in Excel fails is not the prompt — it is the shape of the table. A report layout with two header rows, subtotals in the middle, and merged cells is not data Copilot can read reliably. Clean the table up, though, and you can ask for outlier detection, formula columns, PivotTables, and charts in plain language. This post follows Microsoft's official support docs and Microsoft Learn, checked on December 30, 2026. It is not a hands-on review from a company account, and anything that depends on licensing or admin policy is stated as a condition.</p>
+<p><img src="/assets/images/articles/daily/22/cover.webp" alt="Illustration of an office worker checking a spreadsheet with highlighted outlier rows, a chart, and a verification checklist"></p>
+<p><em>The cover image is an illustration generated for explanation.</em></p>
+
+<h2>Step 1: License, file location, and table shape first</h2>
+<p>The official docs start with licensing. If Copilot does not appear in Excel, it may not be included in your Microsoft 365 subscription or may be disabled by your organization's settings. In a large company, admins control license assignment and features, so a missing button is an IT question before it is a prompting question.</p>
+<p>The file should live in OneDrive or SharePoint. Guidance on AutoSave differs between documents: older pages said Copilot only works with AutoSave on, while the current tips page says it also runs with AutoSave off and even suggests turning AutoSave off to experiment. Until you confirm how your tenant behaves, <strong>a cloud file with AutoSave on</strong> is the safest starting point. In a shared workbook, Copilot's edits can be visible to everyone immediately, so practice on a copy first.</p>
+<p>Your data must be an Excel table or a supported range. A formatted table unlocks the full set of actions — sorting, filtering, highlighting, and formula generation. A plain range must meet all of these rules:</p>
+<table>
+<thead><tr><th>Rule</th><th>Common failure</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>One header row</td><td>Report title above the data, two stacked header rows</td><td>Move titles to another sheet; merge headers into one row</td></tr>
+<tr><td>Unique, non-blank headers</td><td>Two columns with the same name, an empty header</td><td>Rename columns distinctly, e.g. Date, Region, Revenue</td></tr>
+<tr><td>No merged cells</td><td>Region label merged down several rows</td><td>Unmerge and fill the value into every row</td></tr>
+<tr><td>No blank rows or columns</td><td>Spacer rows between months</td><td>Delete spacers; use formatting for visual separation</td></tr>
+<tr><td>No subtotals</td><td>Monthly subtotal rows inside the data</td><td>Leave subtotals to a PivotTable; keep only transaction rows</td></tr>
+<tr><td>Consistent format per column</td><td>Numbers stored as text, mixed date formats</td><td>Standardize number and date formats column by column</td></tr>
+</tbody>
+</table>
+<p>Convert with Home &gt; Format as Table (or Ctrl+T). The principle is simple: <strong>one row is one record, one column is one kind of value</strong>. Break it and PivotTables and formulas go wrong along with Copilot.</p>
+
+<h2>Step 2: Choose the mode — the default is Edit</h2>
+<p>Copilot in Excel offers edit, plan, and chat modes, and it opens in edit mode by default. In edit mode Copilot modifies your workbook directly; changes are already applied, and you review them afterwards with Review edits, using Undo this edit or Undo all where available. Review edits is still rolling out, so if you do not see it, Version History is your fallback.</p>
+<table>
+<thead><tr><th>Mode</th><th>What it does</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td>Chat only</td><td>Analyzes and answers without changing the workbook</td><td>First look at unfamiliar data; exploring a shared file</td></tr>
+<tr><td>Plan</td><td>Shows a step-by-step plan for review before acting</td><td>Before a big job: PivotTable, chart, and formula column at once</td></tr>
+<tr><td>Edit</td><td>Edits the workbook directly as requested</td><td>After reviewing a plan, or experimenting on a copy</td></tr>
+</tbody>
+</table>
+<p>Platform support varies too. Per the official docs, Excel on Windows, Mac, and the web support all three modes; iPad supports chat and plan; iPhone and Android are chat-first with edit mode rolling out. A missing feature on mobile is not necessarily an account problem.</p>
+
+<h2>Step 3: A prompt sequence for a monthly sales table</h2>
+<p>The official tips boil down to three habits: be specific, name the columns or ranges, and start broad then refine. For a table with Date, Region, Product, Revenue, and Cost columns, this sequence keeps you in control:</p>
+<pre><code>[1. Explore in Chat only]
+Tell me total and average revenue by region, and count rows
+where revenue is lower than cost. Do not modify the table.
+
+[2. Check outliers in Chat only]
+List any outliers in the Revenue column with their date,
+region, and product, and show which rows you based this on.
+
+[3. Ask for a plan]
+Plan a PivotTable of revenue by region and month plus a bar
+chart on a new sheet, and a profit-margin formula column
+(revenue-cost)/revenue on the source table. Do not run it yet.
+
+[4. Execute in Edit mode]
+Run the plan above. Do not delete or reorder source data rows.</code></pre>
+<p>The point of the sequence is that you see the numbers in chat first and approve the plan before anything changes. Because Copilot builds results with native Excel features — tables, charts, PivotTables, formulas — the output stays editable and inspectable. Direct-answer analysis, by contrast, can insert static tables or images that do not refresh, so for a monthly report ask for results linked to the source data.</p>
+
+<h2>Step 4: Verify the numbers yourself</h2>
+<p>A plausible answer is not the same as a correct number. Active filters, hidden rows, duplicates, and numbers stored as text trip up people and AI alike. Before the result goes into a report:</p>
+<table>
+<thead><tr><th>Check</th><th>How</th></tr></thead>
+<tbody>
+<tr><td>Totals</td><td>Compare the PivotTable grand total with SUM of the source Revenue column</td></tr>
+<tr><td>Formulas</td><td>Click a few cells in the new column and read the references in the formula bar</td></tr>
+<tr><td>Row count</td><td>Confirm the source row count is unchanged, with no deletions or moves</td></tr>
+<tr><td>Outlier evidence</td><td>Open each flagged row in the source data and confirm the value</td></tr>
+<tr><td>Change list</td><td>Read Review edits if available; otherwise compare against Version History</td></tr>
+</tbody>
+</table>
+<p>For sensitive finance, legal, or medical decisions, Copilot analysis alone should not decide the outcome. It speeds up exploration and drafting; accountability for the final number stays with the person signing the report.</p>
+
+<h2>FAQ</h2>
+<h3>What if the Copilot button is missing?</h3>
+<p>It is probably not in your subscription or is disabled by organization settings. A local-only file or an old file format can also be the cause, so check cloud storage and licensing first.</p>
+<h3>Can I analyze a formatted report as-is?</h3>
+<p>Title rows, subtotals, and merged cells break the supported-range rules. Separate the raw data sheet from the report sheet: analyze the source table, then present PivotTable and chart results.</p>
+<h3>Should I use Edit mode in a shared workbook?</h3>
+<p>Edits apply immediately and can be visible to everyone. Explore in Chat only, or run Plan and Edit on a copy and only bring verified results back to the original.</p>
+
+<p>This blog's workplace AI series also covers <a href="/articles/daily/20">Teams Copilot summaries through Power Automate approvals</a> and <a href="/articles/daily/21">using GitHub Copilot Agent Mode on legacy code</a>.</p>
+<p>Checked against Microsoft's official documentation on December 30, 2026. Features and screens may vary by version, license, and organization policy.</p>
+<ul>
+<li><a href="https://support.microsoft.com/article/d7110502-0334-4b4f-a175-a73abdfc118a">Microsoft Support: Get started with Copilot in Excel</a></li>
+<li><a href="https://support.microsoft.com/en-US/Excel/copilot/copilot-in-excel-tips">Microsoft Support: Copilot in Excel tips</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/get-direct-answers-to-your-data-analysis-questions">Microsoft Support: Get direct answers to your data analysis questions</a></li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/uncover-new-data-insights-ai/2-simplify-data-analysis">Microsoft Learn: Analyze data with context and precision</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="내신 시험장에 금속탐지기가 들어왔다: ai 스마트글래스 부정시험, 학교는 어떻게 막나 metal detectors in school exams: how korea is fighting ai smart-glasses cheating ai 부정시험 스마트글래스 부정행위 내신 시험 금속탐지기 수능 10년 응시 제한 교육부 부정행위 대책 ai glasses cheating exam cheating korea smart glasses ban daily"><a class="card-link" href="/articles/daily/26"><div class="card-image"><img src="/assets/images/articles/daily/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-02T10:01:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/daily/26">—</span> reads</span></div><h2 data-site-title data-ko="내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나" data-en="Metal Detectors in School Exams: How Korea Is Fighting AI Smart-Glasses Cheating">내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나</h2><p>수능과 자격시험에서 시작된 AI 스마트글래스 부정행위 대응이 고등학교 내신 시험장까지 내려왔다. 금속탐지기 7,989대 배포, 전 과목 0점, 최대 퇴학까지. 학교 현장의 대응과 학생·학부모가 알아야 할 체크리스트를 정리했다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 oecd 평균보다 97시간 많다 minimum wage, average wage and working hours by country 2025: korea vs the oecd 국가별 최저임금 oecd 평균임금 oecd 근무시간 2025 최저임금 순위 한국 근무시간 1833 ppp 임금 비교 minimum wage by country oecd average wage 2025 hours worked oecd daily"><a class="card-link" href="/articles/daily/25"><div class="card-image"><img src="/assets/images/articles/daily/25/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-01T10:00:00.000Z">2027년 1월 1일</time><span class="read-count"><span data-post-views="/articles/daily/25">—</span> reads</span></div><h2 data-site-title data-ko="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다" data-en="Minimum Wage, Average Wage and Working Hours by Country 2025: Korea vs the OECD">국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다</h2><p>OECD 2025년 자료로 주요 12개국의 시간당 최저임금(PPP), 연평균임금(PPP), 연간 실근무시간을 한 표로 비교했다. 한국은 최저임금 시간당 11.40달러로 36개국 중 15위, 평균임금 61,259달러로 OECD 평균 64,803달러보다 낮고, 근</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원 what changes in korea on january 1, 2027: minimum wage, pension 10%, rent credit 2027년 달라지는 것 2027 최저임금 국민연금 10% 4대보험 요율 2027 고용보험 2.0% 월세 세액공제 1400만원 프리랜서 원천징수 2.2% korea minimum wage 2027 korea social insurance 2027 daily"><a class="card-link" href="/articles/daily/24"><div class="card-image"><img src="/assets/images/articles/daily/24/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-31T10:00:00.000Z">2026년 12월 31일</time><span class="read-count"><span data-post-views="/articles/daily/24">—</span> reads</span></div><h2 data-site-title data-ko="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원" data-en="What Changes in Korea on January 1, 2027: Minimum Wage, Pension 10%, Rent Credit">2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원</h2><p>2027년 1월 1일부터 최저임금 시간급 10,700원, 국민연금 보험료율 10%, 고용보험 실업급여 보험료율 2.0%와 가입 기준 월 보수 80만 원, 건강보험료율 7.19% 동결과 장기요양 인상, 월세 세액공제 한도 1,400만 원, 프리랜서 원천징수 2.</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

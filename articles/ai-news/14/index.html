@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Codex가 생성한 캐릭터 원화 한 장을 주고 OpenAI Dots와 Claude 각각에게 Blender를 쓰지 말고 자체 3D 모델 제작 도구를 만들어 보라고 시킨 실험 기록. Dots는 단일 프롬프트로 웹 도구와 모델을 만들었고, GPT-6.2·6.3 As"><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/14/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지"><meta property="og:description" content="Codex가 생성한 캐릭터 원화 한 장을 주고 OpenAI Dots와 Claude 각각에게 Blender를 쓰지 말고 자체 3D 모델 제작 도구를 만들어 보라고 시킨 실험 기록. Dots는 단일 프롬프트로 웹 도구와 모델을 만들었고, GPT-6.2·6.3 As"><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/14/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/14/cover.webp"><meta property="og:image:alt" content="Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지"><meta property="article:published_time" content="2026-12-28T11:42:00.000Z"><meta property="article:modified_time" content="2026-12-28T17:14:48.000Z"><meta property="article:tag" content="OpenAI Dots"><meta property="article:tag" content="Claude Opus"><meta property="article:tag" content="3D 모델링"><meta property="article:tag" content="GLB"><meta property="article:tag" content="AI 에이전트"><meta property="article:tag" content="Blender"><meta property="article:tag" content="Meshy"><meta property="article:tag" content="캐릭터 모델링"><meta property="article:tag" content="agentic AI"><meta property="article:tag" content="3D modeling"><meta property="article:tag" content="AI character"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지"><meta name="twitter:description" content="Codex가 생성한 캐릭터 원화 한 장을 주고 OpenAI Dots와 Claude 각각에게 Blender를 쓰지 말고 자체 3D 모델 제작 도구를 만들어 보라고 시킨 실험 기록. Dots는 단일 프롬프트로 웹 도구와 모델을 만들었고, GPT-6.2·6.3 As"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/14/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지","datePublished":"2026-12-28T11:42:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/14/","dateModified":"2026-12-28T17:14:48.000Z","description":"Codex가 생성한 캐릭터 원화 한 장을 주고 OpenAI Dots와 Claude 각각에게 Blender를 쓰지 말고 자체 3D 모델 제작 도구를 만들어 보라고 시킨 실험 기록. Dots는 단일 프롬프트로 웹 도구와 모델을 만들었고, GPT-6.2·6.3 As","image":"https://hiperz.github.io/assets/images/articles/ai-news/14/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-28T11:42:00.000Z">2026년 12월 28일</time><span>25 min read</span><span><b data-post-views="/articles/ai-news/14">—</b> reads</span></div><h1 data-site-title data-ko="Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지" data-en="I Asked OpenAI Dots and Claude to Build Their Own 3D Modeling Tools Without Blender: One Concept Art to GLB">Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지</h1><p class="deck" data-site-title data-ko="I Asked OpenAI Dots and Claude to Build Their Own 3D Modeling Tools Without Blender: One Concept Art to GLB" data-en="Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다: OpenAI Dots vs Claude, 원화 한 장에서 GLB까지">I Asked OpenAI Dots and Claude to Build Their Own 3D Modeling Tools Without Blender: One Concept Art to GLB</p><div class="article-tags"><span>OpenAI Dots</span><span>Claude Opus</span><span>3D 모델링</span><span>GLB</span><span>AI 에이전트</span><span>Blender</span><span>Meshy</span><span>캐릭터 모델링</span><span>agentic AI</span><span>3D modeling</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>캐릭터 원화 한 장을 AI에게 주고 이렇게 시켜 봤다. <strong>"Blender 쓰지 말고, 자체 3D 모델 제작 도구를 만들어서 이 캐릭터를 3D 모델로 만들어 봐."</strong> 상대는 OpenAI Dots와 Claude, 양쪽 다 같은 원화를 받았다. 결과부터 말하면 둘 다 도구를 만들었고, 둘 다 돌아가는 3D 모델을 내놓았다. 다만 가는 길이 완전히 달랐다. 이 글은 2026년 12월 28일 실험 과정의 화면을 단계별로 정리한 기록이다.</p>
+<p><img src="/assets/images/articles/ai-news/14/cover.webp" alt="파란 드레스를 입은 금발 캐릭터 3D 모델의 정면과 사선 뷰"></p>
+<p><em>표지는 이번 실험에서 나온 3D 모델 렌더다.</em></p>
+
+<h2>출발점: Codex가 생성한 원화</h2>
+<p>기준이 된 원화는 Codex가 생성한 이미지다. 파란색과 흰색 드레스, 금색 자수와 보석 장식, 긴 금발, 티아라까지 디테일이 많은 디자인이라 3D로 옮기기 쉬운 그림은 아니다. 천의 겹, 반투명 소매, 허리 아래로 떨어지는 장식 끈처럼 형상과 재질을 동시에 흉내 내야 하는 요소가 많다.</p>
+<p><img src="/assets/images/articles/ai-news/14/original.webp" alt="Codex가 생성한 원화. 파란 드레스와 흰 치마, 금색 자수를 입은 금발 캐릭터 전신"></p>
+<p><em>이미지 1. Codex가 생성한 원화. 두 AI 모두 이 그림을 기준으로 받았다.</em></p>
+
+<h2>OpenAI Dots: 단일 프롬프트로 도구와 모델이 한 번에</h2>
+<p>Dots 쪽은 단일 프롬프트로 3D 모델과 웹 도구까지 한 번에 생성해 냈다. 아래 화면이 그 도구다. 왼쪽에 에셋과 리비전 목록, 가운데에 GLB 뷰포트와 뼈대, 오른쪽에 삼각형 수와 검증 결과가 보인다. 모델은 315,584 삼각형, 관절 23개, 애니메이션 클립 2개로 표시되고, 걷기 애니메이션 인스펙터까지 붙어 있다. 도구 자체가 "모델을 만드는 도구"라기보다 "만든 모델을 검수하고 다듬는 도구"에 가까운 형태였다.</p>
+<p><img src="/assets/images/articles/ai-news/14/dots-tool.webp" alt="Dots가 생성한 웹 도구 FORGE 화면. 가운데에 파란 드레스 캐릭터 3D 모델과 뼈대가 보이고 오른쪽에 삼각형 수와 검증 결과가 표시된다"></p>
+<p><em>이미지 2. Dots가 단일 프롬프트로 생성한 3D 모델과 웹 도구.</em></p>
+<p>한 번에 나온 것치고는 형태가 잡혀 있지만, 원화와 나란히 놓으면 드레스의 볼륨, 천의 겹, 장식 디테일이 아직 부족하다. 그래서 개선을 요청했다.</p>
+
+<h2>GPT-6.2 Astra, GPT-6.3 Astra로 개선 요청</h2>
+<p>먼저 GPT-6.2 Astra로 개선하라고 요청했다. 원화 4면을 기준으로 다시 제작한 결과와 기존 실험을 나란히 비교한 화면이 아래다. 정면, 사선, 후면에서 드레스의 층과 금색 자수가 원화에 가까워졌다.</p>
+<p><img src="/assets/images/articles/ai-news/14/astra62.webp" alt="기존 FORGE 실험과 Astra 6.2 정면, 사선, 후면 모델을 나란히 비교한 화면"></p>
+<p><em>이미지 3. GPT-6.2 Astra로 개선 요청한 결과.</em></p>
+<p>이어서 GPT-6.3 Astra로 한 번 더 개선을 요청했다. 정면, 34도, 측면, 후면 네 방향 렌더다. 측면 실루엣과 후면 자수까지 갖춰지면서 게임 캐릭터 모델에 가까운 완성도가 됐다.</p>
+<p><img src="/assets/images/articles/ai-news/14/astra63.webp" alt="Astra 6.3 모델의 정면, 34도, 측면, 후면 네 방향 렌더"></p>
+<p><em>이미지 4. GPT-6.3 Astra로 개선 요청한 결과.</em></p>
+<p>솔직히 GPT-6.3 Astra 개선 요청 한 번에 상당히 괜찮은 모델이 나왔다. 더 다듬으면 어디까지 갈지 궁금했지만, 토큰이 부족해서 GPT 쪽은 여기서 그만하기로 했다. 대신 이번 주 사용량을 2배로 주는 Claude 쪽으로 계속 다듬기로 하고, 이후 반복 개선은 Claude로 이어 갔다. 지금도 계속 다듬고 있는 중이라, 원했던 품질에 도달하면 이 글을 다시 업데이트하겠다.</p>
+
+<h2>Claude Opus 5.6: 도구부터 만들고 반복 리뷰로 다듬기</h2>
+<p>Claude 쪽 접근은 달랐다. Claude Opus 5.6에게 3D 모델 제작 도구로 만들라고 했더니, 도구(Kiln)를 먼저 만들고 그 도구로 모델을 생성했다. 아래가 그 모델의 정면, 측면, 후면, 히어로 뷰 네 컷이다. 첫 결과물은 드레스 재질이 거칠고 장식이 단순해서 원화와의 거리가 눈에 띈다.</p>
+<p><img src="/assets/images/articles/ai-news/14/claude-model.webp" alt="Claude Opus 5.6이 자체 3D 모델 제작 도구로 만든 모델의 정면, 측면, 후면, 히어로 뷰"></p>
+<p><em>이미지 5. Claude Opus 5.6으로 만든 3D 모델 제작 도구로 생성한 모델.</em></p>
+<p>그래서 Claude에게는 반복 리뷰 개선을 시켰다. 원화와 모델을 겹쳐 놓고 차이를 지적하며 고치는 과정을 반복한 결과가 아래 가운데 모델이다. 왼쪽이 원화, 오른쪽이 겹쳐 본 비교 화면이다. 드레스의 파란 층과 흰 치마의 경계, 금색 장식 위치가 원화에 훨씬 가까워졌다.</p>
+<p><img src="/assets/images/articles/ai-news/14/claude-review.webp" alt="왼쪽 원화, 가운데 반복 리뷰로 개선된 3D 모델, 오른쪽 원화와 모델을 겹친 비교 화면"></p>
+<p><em>이미지 6. Claude Opus 5.6으로 반복 리뷰 개선한 결과. 가운데가 3D 모델이다.</em></p>
+<p>Claude가 만든 도구 뷰어에서 모델이 실제로 회전하는 모습이다. 정지 화면만으로는 천의 겹과 후면이 어떻게 이어지는지 알 수 없어서, 모델 파일(GLB)을 회전시켜 GIF로 캡처했다.</p>
+<p><img src="/assets/images/articles/ai-news/14/elena-rotate.gif" alt="파란 드레스 캐릭터 3D 모델이 360도 회전하는 GIF"></p>
+<p><em>Claude 도구로 만든 모델(GLB)을 회전시켜 캡처한 GIF.</em></p>
+<p>Opus 5.6으로 몇 시간 더 다듬어 보니, 예전에 Meshy.ai로 3D 모델을 만들 때 겪던 문제들이 여기서는 전혀 없었다. Meshy.ai로 생성하면 치마 속에 다리가 두 개 더 생긴다거나, 자세가 좌우 대칭이 아니어서 리깅을 걸 수 없는 경우가 있었다. 겉보기에는 멀쩡해 보여도 막상 뼈대를 넣고 움직이려고 하면 그런 부분에서 막히곤 했다. 그런데 이번 모델은 그런 리깅 문제들이 보이지 않았다. 이 정도면 이제 정말 Meshy.ai가 필요 없어진 것 같다.</p>
+
+<h2>비교: 한 번에 만드는 쪽과 도구부터 만드는 쪽</h2>
+<table>
+<thead><tr><th>항목</th><th>OpenAI Dots</th><th>Claude Opus 5.6</th></tr></thead>
+<tbody>
+<tr><td>시작 방식</td><td>단일 프롬프트로 모델과 웹 도구를 한 번에 생성</td><td>3D 모델 제작 도구를 먼저 만들고 그 도구로 모델 생성</td></tr>
+<tr><td>도구의 성격</td><td>GLB 뷰포트, 리비전, 검증, 애니메이션 인스펙터 중심</td><td>모델을 생성하고 뷰어에서 회전하며 확인하는 제작 도구</td></tr>
+<tr><td>개선 방식</td><td>GPT-6.2, GPT-6.3 Astra로 단계별 개선 요청</td><td>원화와 겹쳐 보는 반복 리뷰 개선</td></tr>
+<tr><td>인상</td><td>첫 결과물의 완성도와 도구 UI가 강함</td><td>반복할수록 원화에 붙는 과정이 눈에 보임</td></tr>
+</tbody>
+</table>
+<p>어느 쪽이 낫다고 단정하기는 어렵다. Dots는 첫 방에 검수 도구까지 갖춘 결과물을 내놓는 힘이 있었고, Claude는 도구와 모델을 분리해서 반복 개선 루프를 돌리는 방식이 인상적이었다. 공통점은 분명하다. <strong>Blender 같은 기존 도구를 사람이 조작하는 대신, AI가 목적에 맞는 도구를 즉석에서 만들어 쓰는 시대</strong>가 됐다는 것이다. 이전 글에서 다룬 <a href="/articles/ai-news/13/">Humanoit와 Agent Sprite Forge</a>가 "이미 있는 도구"였다면, 이번 실험은 "도구 자체를 생성하는" 쪽이다. 코드만으로 캐릭터를 만드는 <a href="/articles/ai-news/11/">anime-pilot</a> 실험과도 이어지는 흐름이다.</p>
+
+<h2>체크리스트: 따라 해 보려면</h2>
+<ul>
+<li>원화는 전신이 다 나오고 배경이 단순한 그림이 좋다. 정면만 있으면 후면은 AI가 상상해서 채운다.</li>
+<li>"Blender 쓰지 마"처럼 금지 조건을 명시해야 자체 도구를 만드는 방향으로 간다.</li>
+<li>한 번에 완성하려 하지 말고, 원화와 겹쳐 비교하며 지적하는 반복 리뷰가 디테일을 끌어올린다.</li>
+<li>결과물 GLB의 삼각형 수와 텍스처 용량을 확인하라. 이번 모델도 수십만 삼각형이라 게임에 바로 넣으려면 LOD와 최적화가 필요하다.</li>
+<li>생성한 모델을 상업용으로 쓸 때는 각 AI 제공자의 약관을 확인하라.</li>
+</ul>
+<p>다음에는 이 모델을 실제 게임에 넣어 움직여 볼 생각이다. 도구를 만드는 AI와, 그 도구로 만든 자산이 게임에서 버티는지는 또 다른 문제이기 때문이다.</p>
+
+<h2>업데이트 (2026-12-28 저녁): 만족할 만한 퀄리티가 나왔다</h2>
+<p>그 뒤로 Claude Opus 5.6으로 계속 다듬은 끝에, 만족할 만한 퀄리티가 나왔다. 아래 영상이 뷰어에서 최종 모델을 돌려 본 화면이다. 얼굴을 확대해서 눈과 티아라, 목걸이 장식까지 확인하고, idle·curtsy·twirl·walk 애니메이션을 차례로 재생해 봤다. 드레스의 파란 층과 흰 치마, 반투명 소매가 움직일 때도 형태를 유지하고, 앞서 걱정했던 좌우 비대칭이나 치마 속 다리 같은 리깅 문제도 보이지 않는다.</p>
+<p><video controls playsinline preload="metadata" poster="/assets/images/articles/ai-news/14/final-model-poster.webp" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:12px;"><source src="/assets/images/articles/ai-news/14/final-model.mp4" type="video/mp4"></video></p>
+<p><em>Claude Opus 5.6으로 다듬은 최종 모델을 뷰어에서 확인하는 영상. 얼굴 확대와 idle·curtsy·twirl·walk 애니메이션 재생.</em></p>
+<p>원화 한 장에서 시작해 도구 제작, 모델 생성, 반복 리뷰, 애니메이션 확인까지 한 흐름으로 이어진 셈이다. 다음 단계는 앞서 말한 대로 이 모델을 실제 게임에 넣어 움직여 보는 것이다.</p>
+
+<h2>업데이트 (2026-12-29 새벽): GLB로 게임에 넣어 봤다</h2>
+<p>그 다음 단계도 해 봤다. 모델을 GLB로 export해서 확인해 보니 본 201개에 idle·walk·curtsy·twirl·blink 애니메이션 5개가 표준 glTF 스킨으로 들어 있었고, 게임 엔진에 import해도 본 구조가 그대로 유지됐다. 좌우 대칭도 맞아서 리깅 문제는 없었다.</p>
+<p>직접 테스트해 볼 수 있게, 이 모델을 import한 간단한 3D 게임을 블로그 게임란에 추가했다. 정원 맵에서 걸어 다니며 보석을 모으고, 인사·회전·깜빡임 애니메이션도 눌러볼 수 있다. 카메라를 끝까지 확대하면 얼굴 가까이까지 볼 수 있다.</p>
+<p><strong><a href="/games/elena/">Elena Garden 게임 해 보기</a></strong></p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>I gave two AIs one piece of character concept art and one instruction: <strong>"Do not use Blender. Build your own 3D modeling tool and turn this character into a 3D model."</strong> The contenders were OpenAI Dots and Claude, and both received the same artwork. Both built a tool, and both produced a working 3D model — but they took completely different routes. This post records the experiment step by step with screenshots, as run on December 28, 2026.</p>
+<p><img src="/assets/images/articles/ai-news/14/cover.webp" alt="Front and three-quarter views of the resulting 3D model in a blue gown"></p>
+<p><em>Cover: a render of one of the models from this experiment.</em></p>
+
+<h2>Starting point: concept art generated by Codex</h2>
+<p>The reference artwork was generated by Codex: a blue-and-white gown with gold embroidery and gem ornaments, long blonde hair, and a tiara. It is not an easy design to move into 3D — layered fabric, translucent sleeves, and hanging ornaments all demand shape and material at the same time.</p>
+<p><img src="/assets/images/articles/ai-news/14/original.webp" alt="Original concept art generated by Codex: a blonde character in a blue gown with white skirt and gold embroidery"></p>
+<p><em>Image 1. The Codex-generated concept art both AIs started from.</em></p>
+
+<h2>OpenAI Dots: model and web tool in a single prompt</h2>
+<p>Dots generated both the 3D model and a web tool from a single prompt. The tool shows assets and revisions on the left, a GLB viewport with skeleton in the middle, and triangle counts and validation results on the right: 315,584 triangles, 23 joints, 2 animation clips, plus a walk-animation inspector. It felt less like a modeling tool and more like an inspection and refinement tool for a model that already exists.</p>
+<p><img src="/assets/images/articles/ai-news/14/dots-tool.webp" alt="The FORGE web tool generated by Dots, showing the blue-gown character model with skeleton and validation stats"></p>
+<p><em>Image 2. The 3D model and web tool Dots generated from a single prompt.</em></p>
+<p>Impressive for a first shot, but next to the artwork the gown volume, fabric layers, and ornament detail were still lacking — so I asked for improvements.</p>
+
+<h2>Improvement rounds with GPT-6.2 Astra and GPT-6.3 Astra</h2>
+<p>First I asked GPT-6.2 Astra to improve it. Below is the comparison between the earlier experiment and the rebuilt model from front, three-quarter, and back views. The gown layers and gold embroidery moved closer to the artwork.</p>
+<p><img src="/assets/images/articles/ai-news/14/astra62.webp" alt="Comparison of the earlier FORGE experiment with Astra 6.2 front, three-quarter, and back views"></p>
+<p><em>Image 3. After asking GPT-6.2 Astra to improve it.</em></p>
+<p>Then GPT-6.3 Astra took another pass: front, 34-degree, profile, and back renders. With a proper side silhouette and back embroidery, it reached something close to a game-ready character model.</p>
+<p><img src="/assets/images/articles/ai-news/14/astra63.webp" alt="Astra 6.3 model rendered from front, 34 degrees, profile, and back"></p>
+<p><em>Image 4. After asking GPT-6.3 Astra to improve it.</em></p>
+<p>Honestly, a single GPT-6.3 Astra improvement request produced a surprisingly good model. I was curious how far further rounds would take it, but tokens were running short, so I decided to stop on the GPT side. Instead, I kept refining with Claude, which is offering double usage this week, and the iterative improvement from here on continued with Claude. The refinement is still ongoing, and I will update this post once it reaches the quality I am aiming for.</p>
+
+<h2>Claude Opus 5.6: build the tool first, then iterate with reviews</h2>
+<p>Claude took the other route. Asked to make it with a 3D modeling tool, Claude Opus 5.6 first built the tool (Kiln) and then generated the model with it. Below are the front, side, back, and hero views. The first result had rough gown materials and simplified ornaments — visibly far from the artwork.</p>
+<p><img src="/assets/images/articles/ai-news/14/claude-model.webp" alt="Model built by Claude Opus 5.6 with its own 3D modeling tool: front, side, back, and hero views"></p>
+<p><em>Image 5. The model Claude Opus 5.6 produced with its own 3D modeling tool.</em></p>
+<p>So I had Claude iterate: overlay the model on the artwork, point out the differences, fix, repeat. The middle figure below is the result, with the artwork on the left and the overlay comparison on the right. The boundary between the blue gown layers and the white skirt, and the placement of the gold ornaments, landed much closer to the reference.</p>
+<p><img src="/assets/images/articles/ai-news/14/claude-review.webp" alt="Left: original artwork. Center: the 3D model after iterative review. Right: overlay comparison"></p>
+<p><em>Image 6. After iterative review with Claude Opus 5.6. The center figure is the 3D model.</em></p>
+<p>Still images hide how the fabric layers connect around the back, so here is the model from Claude's tool rotating — captured as a GIF from the model file (GLB).</p>
+<p><img src="/assets/images/articles/ai-news/14/elena-rotate.gif" alt="The blue-gown character 3D model rotating 360 degrees"></p>
+<p><em>The model built with Claude's tool (GLB), rotating.</em></p>
+<p>After a few more hours of refining with Opus 5.6, I noticed none of the problems I used to hit with Meshy.ai showed up here. With Meshy.ai, a generated model might grow an extra pair of legs under the skirt, or come out in a pose that was not left-right symmetric, making it impossible to rig. It could look fine at a glance, then fall apart the moment you tried to put a skeleton in it and make it move. This model had none of those rigging problems. At this point, it really feels like I no longer need Meshy.ai.</p>
+
+<h2>Comparison: one-shot generation vs tool-first iteration</h2>
+<table>
+<thead><tr><th>Aspect</th><th>OpenAI Dots</th><th>Claude Opus 5.6</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>Model and web tool generated in a single prompt</td><td>Modeling tool built first, model generated with it</td></tr>
+<tr><td>Tool character</td><td>GLB viewport, revisions, validation, animation inspector</td><td>Generation tool with a viewer for rotating and checking</td></tr>
+<tr><td>Improvement</td><td>Stepwise requests to GPT-6.2 and GPT-6.3 Astra</td><td>Iterative review against overlays of the artwork</td></tr>
+<tr><td>Impression</td><td>Strong first result and tool UI</td><td>Visible convergence toward the artwork each round</td></tr>
+</tbody>
+</table>
+<p>Declaring a winner would be premature. Dots showed real strength in producing a complete package — model plus inspection tool — in one shot. Claude's separation of tool and model, with an explicit review loop, was equally compelling. The common thread is clear: instead of a human operating an existing tool like Blender, <strong>the AI now builds a purpose-made tool on the spot</strong>. If <a href="/articles/ai-news/13/">Humanoit and Agent Sprite Forge</a> were ready-made tools, this experiment is about generating the tool itself — the same direction as the <a href="/articles/ai-news/11/">anime-pilot</a> code-only character experiment.</p>
+
+<h2>Checklist if you try this yourself</h2>
+<ul>
+<li>Use full-body artwork on a simple background. With only a front view, the AI invents the back.</li>
+<li>State the constraint explicitly — "do not use Blender" is what pushes the AI to build its own tool.</li>
+<li>Do not expect one-shot perfection. Overlay comparisons and pointed feedback raise the detail level.</li>
+<li>Check triangle counts and texture sizes. These models run to hundreds of thousands of triangles; games will need LODs and optimization.</li>
+<li>Before commercial use of generated models, check each AI provider's terms.</li>
+</ul>
+<p>Next I want to put this model into an actual game and see it move. An AI that builds tools is one thing; whether its assets survive in a game is another.</p>
+
+<h2>Update (evening of December 28, 2026): it reached a quality I am happy with</h2>
+<p>After more rounds of refinement with Claude Opus 5.6, the model reached a quality I am happy with. The video below shows the final model in the viewer: zooming in on the face to check the eyes, tiara, and necklace ornament, then playing the idle, curtsy, twirl, and walk animations in turn. The blue gown layers, white skirt, and translucent sleeves hold their shape in motion, and the rigging problems I worried about earlier — left-right asymmetry, extra legs under the skirt — are nowhere to be seen.</p>
+<p><video controls playsinline preload="metadata" poster="/assets/images/articles/ai-news/14/final-model-poster.webp" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:12px;"><source src="/assets/images/articles/ai-news/14/final-model.mp4" type="video/mp4"></video></p>
+<p><em>Checking the final model, refined with Claude Opus 5.6, in the viewer: face close-up plus idle, curtsy, twirl, and walk animations.</em></p>
+<p>One piece of concept art carried the whole flow: building the tool, generating the model, iterating with reviews, and verifying the animations. The next step, as mentioned above, is putting this model into an actual game and watching it move there.</p>
+
+<h2>Update (early December 29, 2026): the GLB went into a game</h2>
+<p>That next step is done. Exporting the model to GLB showed 201 bones with five animations — idle, walk, curtsy, twirl, and blink — in a standard glTF skin, and importing it into a game engine kept the bone structure intact. Left-right symmetry held up too, so there were no rigging problems.</p>
+<p>So you can test it yourself, I added a small 3D game that imports this model to the blog's game section. Walk around a garden collecting gems, trigger the curtsy, twirl, and blink animations, and zoom the camera all the way in for a face close-up.</p>
+<p><strong><a href="/games/elena/">Play Elena Garden</a></strong></p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gpt-6.3 astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 gpt-6.3 astra feels dumber? how to turn chatgpt memory off and on gpt-6.3 astra chatgpt 메모리 chatgpt memory openai codex ai 에이전트 ai news"><a class="card-link" href="/articles/ai-news/28"><div class="card-image"><img src="/assets/images/articles/ai-news/28/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/28">—</span> reads</span></div><h2 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h2><p>Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="crayon humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 crayon humans tested: model topology, performance, 2,119 animations and license traps crayon humans 3d 캐릭터 오픈소스 게임 에셋 애니메이션 glb vrm lod 3d character editor open source ai news"><a class="card-link" href="/articles/ai-news/26"><div class="card-image"><img src="/assets/images/articles/ai-news/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/26">—</span> reads</span></div><h2 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h2><p>로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

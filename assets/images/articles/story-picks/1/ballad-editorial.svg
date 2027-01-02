@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#19293c"/><stop offset=".46" stop-color="#536467"/><stop offset="1" stop-color="#edc294"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffe9b5" stop-opacity=".95"/><stop offset="1" stop-color="#f9c58a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#425654"/><stop offset="1" stop-color="#19292f"/></linearGradient>
+ <linearGradient id="coat" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#51676c"/><stop offset=".4" stop-color="#182d3a"/><stop offset="1" stop-color="#101c28"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".14"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/><ellipse cx="1190" cy="290" rx="410" ry="360" fill="url(#sun)"/><circle cx="1200" cy="290" r="67" fill="#ffe5ac" opacity=".65"/>
+<path d="M0 470L139 346 271 407 402 284 548 402 684 344 820 419 932 358 1075 415 1275 312 1419 370 1600 289V650H0Z" fill="#607173" opacity=".62"/>
+<path d="M0 580L151 446 294 524 493 431 623 530 767 472 908 552 1060 436 1260 510 1470 420 1600 473V688H0Z" fill="#697773" opacity=".83"/>
+<path d="M0 620Q270 505 502 584T958 556T1600 569V900H0Z" fill="url(#hill)"/>
+<path d="M929 569Q1080 486 1240 522T1600 493V628Q1320 589 1120 651Z" fill="#728178"/>
+<g fill="#35484b" stroke="#6b7770" stroke-width="2" transform="translate(1070 364)"><path d="M0 170V105h57V66h40v104h45V86h45v84h44V54h41v116H0Z"/><path d="M29 105l28-35 28 35M52 65l25-38 25 39M135 86l30-43 29 43M222 54l29-48 30 48" fill="#283b43"/><path d="M50 169v-27q16-30 30 0v27m94 0v-30q12-27 26 0v30" fill="#a18b67"/></g>
+<path d="M0 717Q178 605 344 638Q539 672 727 685Q974 683 1203 640T1600 655V900H0Z" fill="#263a3b"/>
+<path d="M0 769Q250 700 425 753Q627 836 800 750Q1010 681 1600 759V900H0Z" fill="#182b31"/>
+<path d="M755 900Q821 792 950 690Q1058 605 1165 548" stroke="#bcaa84" stroke-width="8" fill="none" opacity=".35"/>
+<g transform="translate(654 342) rotate(12 0 260)">
+<path d="M-9 146L-9 384 0 437 10 384 10 146Z" fill="#b9c2b6" stroke="#304751" stroke-width="2"/>
+<path d="M0 146V427" stroke="#e9d9b6" opacity=".75"/>
+<path d="M-44 148Q-35 132-12 136H12Q35 132 45 148L40 155Q24 147 10 153H-10Q-23 147-40 155Z" fill="#a18b61" stroke="#463e34" stroke-width="3"/>
+<path d="M-8 135V67H8V135" fill="#25313a" stroke="#6f786e" stroke-width="2"/>
+<path d="M-8 75l16 7m-16 3 16 7m-16 3 16 7m-16 3 16 7m-16 3 16 7" stroke="#9e8664" stroke-width="2"/>
+<path d="M-13 67q-12-10 0-20 13-11 26 0 12 10 0 20z" fill="#9b8a64" stroke="#4a4c43" stroke-width="3"/>
+<path d="M-52 427q30-21 54-15l47 15 16 27-91 9-40-14z" fill="#17282d"/>
+</g>
+<g fill="#1e3339" opacity=".8">
+<path d="M597 815q26-95 37-113-8 61-5 105-4-56-25-37zM668 819q20-133 36-149-11 82-7 139 13-71 34-89-10 66-24 100zM735 822q20-91 49-110-9 60-34 115z"/>
+<path d="M397 837q-14-85-31-105 12 69 7 101-14-39-31-56l13 60zM433 841q10-98 19-110-1 83 4 110zM475 830q18-64 43-90-14 56-19 92z"/>
+<path d="M1050 806q14-61 33-77-6 38-12 80zM1091 810q17-90 36-109-9 63-11 107zM1157 813q-1-60-20-80l5 81z"/>
+</g>
+<g opacity=".32" stroke="#e3d2a8" stroke-width="1"><path d="M0 628Q450 500 820 595T1600 572" fill="none"/><path d="M0 640Q450 512 820 607T1600 585" fill="none"/></g>
+<path d="M0 838Q235 780 365 846T704 836T1058 835T1600 813V900H0Z" fill="#142328"/>
+<g fill="#f1ddbb" opacity=".8"><circle cx="133" cy="192" r="1.8"/><circle cx="267" cy="133" r="1.2"/><circle cx="435" cy="228" r="1.4"/><circle cx="810" cy="184" r="1.5"/></g>
+<rect width="1600" height="900" fill="transparent" filter="url(#grain)" opacity=".18"/>
+<path d="M70 70h94M70 70v48M1530 830h-94M1530 830v-48" stroke="#f5d6a7" stroke-width="2" opacity=".55" fill="none"/>
+</svg>

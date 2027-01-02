@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측"><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/25/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다"><meta property="og:description" content="AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측"><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/25/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/25/cover.webp"><meta property="og:image:alt" content="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다"><meta property="article:published_time" content="2027-01-02T00:00:00.000Z"><meta property="article:modified_time" content="2027-01-02T00:00:00.000Z"><meta property="article:tag" content="GLB 최적화"><meta property="article:tag" content="glTF"><meta property="article:tag" content="Meshopt"><meta property="article:tag" content="Draco"><meta property="article:tag" content="KTX2"><meta property="article:tag" content="Three.js"><meta property="article:tag" content="3D 모델링"><meta property="article:tag" content="게임 에셋"><meta property="article:tag" content="reduce GLB file size"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다"><meta name="twitter:description" content="AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/25/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다","datePublished":"2027-01-02T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/25/","dateModified":"2027-01-02T00:00:00.000Z","description":"AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측","image":"https://hiperz.github.io/assets/images/articles/ai-news/25/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T00:00:00.000Z">2027년 1월 2일</time><span>25 min read</span><span><b data-post-views="/articles/ai-news/25">—</b> reads</span></div><h1 data-site-title data-ko="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다" data-en="How to Reduce GLB File Size: Shrinking a 32MB Character Model to 3.4MB with Meshopt and WebP">GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다</h1><p class="deck" data-site-title data-ko="How to Reduce GLB File Size: Shrinking a 32MB Character Model to 3.4MB with Meshopt and WebP" data-en="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다">How to Reduce GLB File Size: Shrinking a 32MB Character Model to 3.4MB with Meshopt and WebP</p><div class="article-tags"><span>GLB 최적화</span><span>glTF</span><span>Meshopt</span><span>Draco</span><span>KTX2</span><span>Three.js</span><span>3D 모델링</span><span>게임 에셋</span><span>reduce GLB file size</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>AI로 3D 캐릭터를 만들면 모델은 금방 나오는데, 웹에 올리는 순간 파일 크기가 발목을 잡는다. 이 블로그의 Elena 웹 게임에 쓰는 캐릭터 GLB도 그랬다. <strong>원본이 32.12MB, gzip으로 눌러도 28.80MB였다.</strong> 폴리곤이 너무 많은 것 아닌가 싶었지만, 직접 뜯어 보니 범인은 따로 있었다. 이 글은 2027년 1월 2일 glTF Transform 4.5.1로 실제 배포 중인 모델을 단계별로 압축하며 측정한 기록이다. 결론부터 말하면 <strong>텍스처를 2048로 줄이고 WebP로 바꾸고 Meshopt를 적용해 3.39MB, gzip 기준 2.89MB까지 줄였다.</strong> 약 89% 감소다. 다만 아직 라이브 게임에 교체 투입한 것은 아니고, 화면 품질 확인이 남아 있다는 점도 함께 적는다.</p>
+<p><img src="/assets/images/articles/ai-news/25/cover.webp" alt="반쪽은 와이어프레임 메시, 반쪽은 텍스처가 입혀진 3D 캐릭터 모델이 턴테이블 위에 서 있고, 주변의 큰 텍스처 맵과 무거운 파일 블록이 작은 빛나는 패키지로 압축되는 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다. 실제 게임 화면이 아니다.</em></p>
+
+<h2>먼저 재라: inspect가 알려주는 것</h2>
+<p>압축 명령부터 돌리기 전에 어디가 무거운지부터 봐야 한다. glTF Transform의 <code>inspect</code> 명령은 메시·텍스처·애니메이션별 크기를 표로 보여준다.</p>
+<pre><code>npx @gltf-transform/cli@4.5.1 inspect elena.glb</code></pre>
+<p>결과는 예상과 달랐다. 삼각형은 89,353개로 웹 캐릭터치고 많은 편이지만 치명적인 수준은 아니었다. 진짜 문제는 텍스처였다. 컬러·노멀·ORM(오클루전/러프니스/메탈릭 패킹)·이미시브까지 <strong>4096×4096 PNG 4장이 6.48MB, 8.19MB, 9.84MB, 0.07MB로 합계 약 24.6MB, 전체 파일의 76%</strong>를 차지하고 있었다. 게다가 inspect의 GPU 메모리 추정치는 텍스처 한 장당 89.48MB였다. PNG는 다운로드할 때만 작고, GPU에 올라갈 때는 비압축 RGBA로 풀리기 때문이다. 네 장이면 추정 358MB다. 모바일에서 탭이 죽는 이유가 여기 있다.</p>
+<p>즉 이 모델에서 쿼드 리토폴로지나 폴리곤 감축은 우선순위가 아니었다. 본 201개에 스킨 웨이트가 붙은 캐릭터를 다시 손대는 손실이 더 크다. 순서는 텍스처, 그다음 지오메트리 압축이다.</p>
+
+<h2>단계별 실측: 무엇이 얼마나 줄이는가</h2>
+<p>같은 원본에 방법 하나씩만 적용해 크기를 쟀다. 도구는 모두 glTF Transform 4.5.1, MIT 라이선스라 상업 프로젝트에도 쓸 수 있다.</p>
+<table>
+<thead><tr><th>적용</th><th>파일 크기</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>원본</td><td>32.12MB (gzip 28.80MB)</td><td>4096 PNG 텍스처 4장</td></tr>
+<tr><td>Draco만</td><td>27.02MB</td><td>지오메트리만 압축</td></tr>
+<tr><td>Meshopt만</td><td>26.29MB</td><td>지오메트리+애니메이션 압축</td></tr>
+<tr><td>텍스처 WebP 변환만 (4096 유지)</td><td>11.67MB</td><td>가장 큰 단일 효과</td></tr>
+<tr><td>텍스처 2048 리사이즈만 (PNG 유지)</td><td>22.96MB</td><td>GPU 메모리도 1/4로</td></tr>
+<tr><td>2048 리사이즈 + WebP</td><td>9.19MB</td><td></td></tr>
+<tr><td>4096 WebP + Meshopt</td><td>5.87MB (gzip 5.36MB)</td><td>해상도 유지안</td></tr>
+<tr><td>2048 WebP + Meshopt</td><td>3.39MB (gzip 2.89MB)</td><td>원본 대비 약 89% 감소</td></tr>
+</tbody>
+</table>
+<p>읽어낼 점은 세 가지다. 첫째, 지오메트리 압축(Draco·Meshopt)만으로는 32MB가 26~27MB까지밖에 안 준다. 텍스처가 76%인 파일에서는 당연한 결과다. 둘째, PNG를 WebP로 바꾸는 것만으로 11.67MB까지 떨어진다. 셋째, 해상도를 2048로 내리면 다운로드와 GPU 메모리가 함께 준다. 캐릭터가 화면 전체를 차지하는 클로즈업이 아니라면 2048로도 충분한 경우가 많지만, 이건 눈으로 확인해야 하는 부분이라 아래 한계에 적어 둔다.</p>
+
+<h2>실제로 쓴 명령 순서</h2>
+<p>한 번에 다 해 주는 <code>optimize</code> 명령도 있지만, 기본값에 씬 그래프 평탄화(flatten), 메시 병합(join), 메시 단순화(simplify)가 켜져 있어 스킨이 붙은 캐릭터에는 조심스럽다. 그래서 단계별 명령으로 나눠 돌렸다.</p>
+<pre><code>npx @gltf-transform/cli@4.5.1 resize elena.glb step1.glb --width 2048 --height 2048
+npx @gltf-transform/cli@4.5.1 webp step1.glb step2.glb
+npx @gltf-transform/cli@4.5.1 meshopt step2.glb elena-opt.glb
+npx @gltf-transform/cli@4.5.1 validate elena-opt.glb</code></pre>
+<p>검증 결과는 오류 0, 경고 0이었다. 메시 3개와 애니메이션 5개(idle·walk·curtsy·twirl·blink)가 그대로 남아 있는 것도 확인했다. Meshopt 적용 시 스킨이 메시별로 나뉘어 3개로 표시되는데, 애니메이션 채널이 살아 있는지는 실제 로딩 테스트로 다시 확인해야 한다.</p>
+<p>Draco와 Meshopt 중에서는 애니메이션이 있는 캐릭터라 Meshopt를 골랐다. Draco는 메시 지오메트리만 압축하지만, Meshopt는 지오메트리와 함께 모프 타깃과 키프레임 애니메이션까지 압축한다. 공식 문서도 그 차이를 명시한다. 정적인 소품이고 마지막 바이트까지 줄여야 한다면 Draco가 더 작게 나올 수 있다.</p>
+
+<h2>Three.js에서 불러올 때 필요한 것</h2>
+<p>압축한 GLB는 그냥 열리지 않는다. 확장마다 디코더가 필요하다. WebP 텍스처(<code>EXT_texture_webp</code>)는 GLTFLoader가 기본으로 읽지만, Meshopt(<code>EXT_meshopt_compression</code>)는 디코더를 붙여야 한다.</p>
+<pre><code>import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('elena-opt.glb');</code></pre>
+<p>Draco를 썼다면 <code>DRACOLoader</code>와 디코더 파일 경로가, KTX2 텍스처를 썼다면 <code>KTX2Loader</code>와 <code>detectSupport(renderer)</code>가 추가로 필요하다. 압축 방식을 정할 때 로더 쪽 준비까지 같이 정해야 한다.</p>
+
+<h2>WebP의 한계와 KTX2가 필요한 경우</h2>
+<p>여기서 솔직히 적어 둘 한계가 있다. <strong>WebP는 다운로드 크기만 줄이고 GPU 메모리는 줄이지 못한다.</strong> 4096 WebP 텍스처도 GPU에서는 비압축으로 풀려 장당 약 89MB를 쓴다. 이번 측정에서 GPU 메모리를 줄인 것은 WebP가 아니라 2048 리사이즈였다.</p>
+<p>다운로드와 GPU 메모리를 동시에 줄이는 정석은 KTX2(Basis Universal)다. 텍스처가 GPU 블록 압축 포맷으로 메모리 안에 압축된 채 남는다. 다만 glTF Transform의 <code>etc1s</code>/<code>uastc</code> 명령은 KTX-Software의 <code>ktx</code> 도구가 설치돼 있어야 하는데, 이번 측정 환경에는 없어서 실행이 실패했다. 그래서 KTX2 수치는 이 글에 없다. 설치 후 같은 모델로 다시 재는 것이 다음 단계다. 텍스처가 많은 씬이나 모바일·WebXR을 노린다면 KTX2, 캐릭터 한 명이 빨리 도착하는 게 중요하다면 WebP+리사이즈가 현실적인 선택이다.</p>
+<p>또 하나, 2048로 줄인 텍스처가 실제 화면에서 얼마나 뭉개지는지, Meshopt 양자화가 스킨 변형에 영향을 주는지는 아직 눈으로 확인하지 못했다. 라이브 게임에 넣기 전에 클로즈업 캡처로 비교하는 절차가 남아 있다. 수치만으로 교체 투입을 결정하지 않는 이유다.</p>
+
+<h2>체크리스트</h2>
+<ul>
+<li><code>inspect</code>로 텍스처와 지오메트리 중 어디가 무거운지 먼저 확인한다.</li>
+<li>텍스처 해상도는 화면 점유율 기준으로 정한다. 4096이 기본값이라고 그대로 두지 않는다.</li>
+<li>다운로드가 문제면 WebP, GPU 메모리가 문제면 KTX2, 둘 다면 리사이즈부터 한다.</li>
+<li>애니메이션 있는 캐릭터는 Meshopt, 정적 소품은 Draco도 후보에 둔다.</li>
+<li><code>optimize</code> 한 방 명령의 기본값(flatten·join·simplify)이 스킨 모델에 안전한지 확인하고 쓴다.</li>
+<li>압축 후 <code>validate</code>와 실제 로딩, 클로즈업 화면 비교까지 마쳐야 완료다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 폴리곤을 줄이는 게 먼저 아닌가요?</strong><br>모델마다 다르다. 이번 캐릭터는 삼각형 89,353개보다 텍스처가 용량의 76%였다. inspect 수치 없이 감으로 정하면 엉뚱한 곳을 고치게 된다.</p>
+<p><strong>Q. gzip으로 서버에서 압축하면 되지 않나요?</strong><br>원본은 gzip으로도 28.80MB였다. PNG 텍스처는 이미 압축된 데이터라 gzip이 거의 못 줄인다. 최적화본은 gzip 기준 2.89MB로, 전송 압축과 파일 최적화는 같이 가야 한다.</p>
+<p><strong>Q. Unity나 Unreal에서도 열리나요?</strong><br>Meshopt·WebP 확장은 엔진과 임포터 버전에 따라 지원이 갈린다. 웹(Three.js)용과 엔진용 파일을 분리하는 편이 안전하고, 넣기 전에 대상 환경에서 직접 열어 봐야 한다.</p>
+<p>AI로 캐릭터 모델 자체를 만든 과정은 <a href="/articles/ai-news/14">Blender 없이 AI에게 3D 모델 제작 도구를 만들라고 시켰다</a> 글에, 쿼드 토폴로지로 게임 에셋을 만드는 도구는 <a href="/articles/ai-news/18">Meshy T3 글</a>에 정리해 두었다. 실제 모델이 돌아가는 화면은 <a href="/games/elena">Elena 웹 게임</a>에서 볼 수 있다.</p>
+<p>이 글은 2027년 1월 2일 아래 출처와 직접 측정을 바탕으로 정리했다.</p>
+<ul>
+<li><a href="https://gltf-transform.dev/">glTF Transform 공식 문서</a></li>
+<li><a href="https://github.com/donmccurdy/glTF-Transform">glTF Transform GitHub 저장소 (MIT)</a></li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>AI-generated 3D characters arrive quickly; putting them on the web is where file size bites. The character GLB behind this blog's Elena web game was exactly that case. <strong>The original file was 32.12MB, and still 28.80MB after gzip.</strong> The obvious suspect was polygon count, but measuring the file told a different story. This article records a step-by-step compression test run on January 2, 2027, with glTF Transform 4.5.1 on the actual deployed model. The short version: <strong>resizing textures to 2048, converting them to WebP, and applying Meshopt brought the file to 3.39MB, or 2.89MB gzipped</strong> — about 89% smaller. It has not been swapped into the live game yet, and visual quality checks remain; that caveat is included below.</p>
+<p><img src="/assets/images/articles/ai-news/25/cover.webp" alt="Illustration of a 3D character model, half wireframe mesh and half textured, standing on a turntable while large texture maps and a heavy file block compress into a small glowing package"></p>
+<p><em>The cover image is an illustration generated for explanation, not an actual game screenshot.</em></p>
+
+<h2>Measure first: what inspect tells you</h2>
+<p>Before running any compression, find out where the weight is. The <code>inspect</code> command in glTF Transform prints per-mesh, per-texture, and per-animation sizes.</p>
+<pre><code>npx @gltf-transform/cli@4.5.1 inspect elena.glb</code></pre>
+<p>The result was not what intuition suggested. At 89,353 triangles the mesh is heavy for a web character but not extreme. The real problem was textures: color, normal, ORM (occlusion/roughness/metallic packing), and emissive maps as <strong>four 4096×4096 PNGs of 6.48MB, 8.19MB, 9.84MB, and 0.07MB — about 24.6MB combined, 76% of the whole file</strong>. Worse, inspect estimated GPU memory at 89.48MB per texture, because PNGs decode to uncompressed RGBA on the GPU. Four maps means an estimated 358MB. That is how mobile tabs die.</p>
+<p>So quad retopology and polygon reduction were not the priority for this model. Reworking skin weights across 201 bones would cost more than it saves. The order is textures first, geometry compression second.</p>
+
+<h2>Measured step by step</h2>
+<p>Each method was applied alone to the same original. All tooling is glTF Transform 4.5.1, MIT-licensed and usable in commercial projects.</p>
+<table>
+<thead><tr><th>Applied</th><th>File size</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Original</td><td>32.12MB (28.80MB gzip)</td><td>Four 4096 PNG textures</td></tr>
+<tr><td>Draco only</td><td>27.02MB</td><td>Geometry only</td></tr>
+<tr><td>Meshopt only</td><td>26.29MB</td><td>Geometry + animation</td></tr>
+<tr><td>WebP textures only (4096 kept)</td><td>11.67MB</td><td>Biggest single win</td></tr>
+<tr><td>Resize to 2048 only (PNG kept)</td><td>22.96MB</td><td>GPU memory also quartered</td></tr>
+<tr><td>Resize 2048 + WebP</td><td>9.19MB</td><td></td></tr>
+<tr><td>4096 WebP + Meshopt</td><td>5.87MB (5.36MB gzip)</td><td>Full-resolution option</td></tr>
+<tr><td>2048 WebP + Meshopt</td><td>3.39MB (2.89MB gzip)</td><td>About 89% smaller</td></tr>
+</tbody>
+</table>
+<p>Three takeaways. First, geometry compression alone (Draco or Meshopt) only gets 32MB down to 26–27MB, which is expected when textures are 76% of the file. Second, converting PNG to WebP alone reaches 11.67MB. Third, resizing to 2048 cuts both download size and GPU memory. Unless the character fills the screen in close-ups, 2048 is often enough — but that needs a visual check, noted in the limits below.</p>
+
+<h2>The exact command sequence</h2>
+<p>There is an all-in-one <code>optimize</code> command, but its defaults enable scene-graph flattening, mesh joining, and mesh simplification, which deserve caution on a skinned character. The test therefore used individual commands.</p>
+<pre><code>npx @gltf-transform/cli@4.5.1 resize elena.glb step1.glb --width 2048 --height 2048
+npx @gltf-transform/cli@4.5.1 webp step1.glb step2.glb
+npx @gltf-transform/cli@4.5.1 meshopt step2.glb elena-opt.glb
+npx @gltf-transform/cli@4.5.1 validate elena-opt.glb</code></pre>
+<p>Validation reported zero errors and zero warnings, and all three meshes plus five animations (idle, walk, curtsy, twirl, blink) survived. Meshopt splits the skin per mesh, shown as three skins; whether every animation channel still drives correctly needs a real loading test.</p>
+<p>Between Draco and Meshopt, Meshopt fits an animated character: Draco compresses mesh geometry only, while Meshopt also compresses morph targets and keyframe animation, as the official documentation states. For static props where every last byte matters, Draco can come out smaller.</p>
+
+<h2>Loading it in Three.js</h2>
+<p>A compressed GLB does not just open; each extension needs its decoder. WebP textures (<code>EXT_texture_webp</code>) are read by GLTFLoader out of the box, but Meshopt (<code>EXT_meshopt_compression</code>) needs its decoder attached.</p>
+<pre><code>import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('elena-opt.glb');</code></pre>
+<p>Draco would additionally require <code>DRACOLoader</code> with a decoder path, and KTX2 textures require <code>KTX2Loader</code> with <code>detectSupport(renderer)</code>. Decide the loader setup together with the compression choice.</p>
+
+<h2>WebP's limit, and when KTX2 is the answer</h2>
+<p>One limit deserves honesty: <strong>WebP reduces download size, not GPU memory.</strong> A 4096 WebP texture still expands to roughly 89MB on the GPU. In this test, GPU memory dropped because of the 2048 resize, not the WebP conversion.</p>
+<p>The format that cuts both is KTX2 (Basis Universal), which stays block-compressed in GPU memory. However, glTF Transform's <code>etc1s</code>/<code>uastc</code> commands need the <code>ktx</code> tool from KTX-Software installed, which the test environment lacked, so the command failed and this article has no KTX2 numbers. Re-measuring after installing it is the next step. For texture-heavy scenes, mobile, or WebXR, KTX2 is the right call; when one character needs to arrive fast, WebP plus resizing is the pragmatic choice.</p>
+<p>Also unverified: how much the 2048 textures soften in close-ups, and whether Meshopt quantization affects skin deformation. A side-by-side capture comparison comes before any live swap. Numbers alone do not justify shipping it.</p>
+
+<h2>Checklist</h2>
+<ul>
+<li>Run <code>inspect</code> first to see whether textures or geometry carry the weight.</li>
+<li>Choose texture resolution by screen coverage; do not keep 4096 just because it is the default.</li>
+<li>Download problem: WebP. GPU memory problem: KTX2. Both: resize first.</li>
+<li>Animated characters: Meshopt. Static props: Draco is also a candidate.</li>
+<li>Check the <code>optimize</code> defaults (flatten, join, simplify) before using them on skinned models.</li>
+<li>Finish with <code>validate</code>, a real load test, and a close-up visual comparison.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Q. Shouldn't polygon reduction come first?</strong><br>It depends on the model. Here, textures were 76% of the file against 89,353 triangles. Guessing without inspect numbers means fixing the wrong thing.</p>
+<p><strong>Q. Can't the server just gzip it?</strong><br>The original was 28.80MB even gzipped, because PNG texture data is already compressed and barely shrinks further. The optimized file is 2.89MB gzipped; transfer compression and file optimization have to work together.</p>
+<p><strong>Q. Will it open in Unity or Unreal?</strong><br>Meshopt and WebP extension support varies by engine and importer version. Keeping separate web (Three.js) and engine files is safer, and opening the file in the target environment first is essential.</p>
+<p>How the character model itself was built is covered in <a href="/articles/ai-news/14">asking AI to build its own 3D modeling tool without Blender</a>, and quad-topology game asset tooling in the <a href="/articles/ai-news/18">Meshy T3 article</a>. The model running live is in the <a href="/games/elena">Elena web game</a>.</p>
+<p>This article is based on direct measurement and the sources below, checked on January 2, 2027.</p>
+<ul>
+<li><a href="https://gltf-transform.dev/">glTF Transform official documentation</a></li>
+<li><a href="https://github.com/donmccurdy/glTF-Transform">glTF Transform GitHub repository (MIT)</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gpt-6.3 astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 gpt-6.3 astra feels dumber? how to turn chatgpt memory off and on gpt-6.3 astra chatgpt 메모리 chatgpt memory openai codex ai 에이전트 ai news"><a class="card-link" href="/articles/ai-news/28"><div class="card-image"><img src="/assets/images/articles/ai-news/28/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/28">—</span> reads</span></div><h2 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h2><p>Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="crayon humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 crayon humans tested: model topology, performance, 2,119 animations and license traps crayon humans 3d 캐릭터 오픈소스 게임 에셋 애니메이션 glb vrm lod 3d character editor open source ai news"><a class="card-link" href="/articles/ai-news/26"><div class="card-image"><img src="/assets/images/articles/ai-news/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/26">—</span> reads</span></div><h2 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h2><p>로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

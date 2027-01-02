@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="GitHub Copilot Agent Mode로 레거시 코드를 수정할 때 회사 계정·관리자 정책 확인부터 작업 범위 제한, 계획 수립, 승인 관리, diff 검수까지 안전하게 쓰는 실전 순서를 정리했다. Safe workflow for using GitHub "><link rel="canonical" href="https://hiperz.github.io/articles/daily/21/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트"><meta property="og:description" content="GitHub Copilot Agent Mode로 레거시 코드를 수정할 때 회사 계정·관리자 정책 확인부터 작업 범위 제한, 계획 수립, 승인 관리, diff 검수까지 안전하게 쓰는 실전 순서를 정리했다. Safe workflow for using GitHub "><meta property="og:url" content="https://hiperz.github.io/articles/daily/21/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/daily/21/cover.webp"><meta property="og:image:alt" content="GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트"><meta property="article:published_time" content="2026-12-30T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-30T00:00:00.000Z"><meta property="article:tag" content="GitHub Copilot"><meta property="article:tag" content="Copilot Agent Mode"><meta property="article:tag" content="레거시 코드 리팩터링"><meta property="article:tag" content="VS Code AI 에이전트"><meta property="article:tag" content="직장인 AI 활용"><meta property="article:tag" content="코드 리뷰 체크리스트"><meta property="article:tag" content="GitHub Copilot agent mode"><meta property="article:tag" content="legacy code refactoring"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트"><meta name="twitter:description" content="GitHub Copilot Agent Mode로 레거시 코드를 수정할 때 회사 계정·관리자 정책 확인부터 작업 범위 제한, 계획 수립, 승인 관리, diff 검수까지 안전하게 쓰는 실전 순서를 정리했다. Safe workflow for using GitHub "><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/daily/21/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" aria-current="location" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트","datePublished":"2026-12-30T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/daily/21/","dateModified":"2026-12-30T00:00:00.000Z","description":"GitHub Copilot Agent Mode로 레거시 코드를 수정할 때 회사 계정·관리자 정책 확인부터 작업 범위 제한, 계획 수립, 승인 관리, diff 검수까지 안전하게 쓰는 실전 순서를 정리했다. Safe workflow for using GitHub ","image":"https://hiperz.github.io/assets/images/articles/daily/21/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/daily">Daily</a></div><header class="article-header"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-30T00:00:00.000Z">2026년 12월 30일</time><span>26 min read</span><span><b data-post-views="/articles/daily/21">—</b> reads</span></div><h1 data-site-title data-ko="GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트" data-en="GitHub Copilot Agent Mode for Legacy Code: A Safe Workflow for Enterprise Developers">GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트</h1><p class="deck" data-site-title data-ko="GitHub Copilot Agent Mode for Legacy Code: A Safe Workflow for Enterprise Developers" data-en="GitHub Copilot Agent Mode로 레거시 코드 고치기: 회사에서 안전하게 쓰는 순서와 체크리스트">GitHub Copilot Agent Mode for Legacy Code: A Safe Workflow for Enterprise Developers</p><div class="article-tags"><span>GitHub Copilot</span><span>Copilot Agent Mode</span><span>레거시 코드 리팩터링</span><span>VS Code AI 에이전트</span><span>직장인 AI 활용</span><span>코드 리뷰 체크리스트</span><span>GitHub Copilot agent mode</span><span>legacy code refactoring</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>레거시 코드 수정은 AI 에이전트에게 맡기기 가장 무서운 작업이다. 파일이 여러 개 얽혀 있고, 왜 이렇게 짰는지 아는 사람은 퇴사했고, 테스트는 절반만 있다. 그런데 GitHub Copilot의 Agent Mode는 바로 이런 다중 파일 작업을 위해 만들어졌다. VS Code에서 Copilot Agent는 도구를 써서 계획을 세우고, 파일을 수정하고, 터미널 명령을 실행하고, 결과를 검증한다. 문제는 기능이 아니라 <strong>어디까지 맡기고 어디서 사람이 끊을 것인가</strong>다. 이 글은 2026년 12월 30일 VS Code 공식 문서를 확인해 정리한 실전 순서다. 회사 계정으로 직접 테스트한 후기가 아니며, 라이선스와 관리자 정책에 따라 달라지는 부분은 조건을 함께 적었다.</p>
+<p><img src="/assets/images/articles/daily/21/cover.webp" alt="개발자가 모니터에서 AI 에이전트가 제안한 레거시 코드 변경을 체크리스트와 함께 검토하는 모습을 그린 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다.</em></p>
+
+<h2>먼저 확인할 것: 회사 계정, 정책, 신뢰</h2>
+<p>큰 기업에서 Copilot을 쓸 때는 개인 계정과 조건이 다르다. 조직이 Copilot Business나 Enterprise 라이선스를 지급한 경우, 관리자가 특정 에이전트·모델·도구 사용을 정책으로 제한할 수 있다. 화면에 Agent가 안 보이면 내 설정 문제가 아니라 조직 정책일 수 있으니, 먼저 사내 안내를 확인하는 편이 빠르다.</p>
+<p>두 번째는 폴더 신뢰다. VS Code의 제한 모드(Restricted Mode)에서는 Copilot 설정 자체가 막히고 에이전트가 파일을 수정하거나 도구를 실행할 수 없다. 회사 저장소라면 폴더를 신뢰 상태로 여는 것이 전제다. 세 번째는 크레딧이다. 에이전트 요청은 Copilot 플랜의 AI 크레딧을 소모하므로, 큰 작업을 무계획으로 돌리면 한도를 먼저 태울 수 있다. 그래서 아래 순서의 핵심은 <strong>작게 자르고, 계획부터 받고, 검증 방법을 프롬프트에 넣는 것</strong>이다.</p>
+
+<h2>1단계: 작업 범위를 자르고 Git으로 기준선을 만든다</h2>
+<p>공식 베스트 프랙티스의 첫 단계는 단순하다. 신뢰하는 프로젝트를 열고, 관련 없는 내 변경은 먼저 커밋하거나 스태시해서 에이전트의 수정과 내 수정을 구분할 수 있게 하라는 것이다. 레거시 코드에서는 이게 특히 중요하다. 에이전트가 바꾼 것과 원래 있던 미커밋 변경이 섞이면 diff 검수가 불가능해진다.</p>
+<ul>
+<li>작업 전에 현재 상태를 커밋하거나 별도 브랜치를 만든다. 에이전트 작업 전용 브랜치가 가장 안전하다.</li>
+<li>한 번에 하나의 관찰 가능한 결과만 맡긴다. "이 모듈 전체 리팩터링"이 아니라 "이 함수의 빈 입력 처리 추가" 수준으로 자른다.</li>
+<li>인증, 결제, 되돌릴 수 없는 마이그레이션처럼 검증 수단이 없는 고위험 수정은 에이전트에게 맡기지 않는다. 테스트나 확인 방법이 없으면 사람이 직접 짜는 편이 낫다고 공식 문서도 말한다.</li>
+</ul>
+
+<h2>2단계: 바로 고치지 말고 탐색과 계획부터 받는다</h2>
+<p>레거시 코드에서는 에이전트가 엉뚱한 문제를 푸는 경우가 많다. 그래서 공식 문서는 복잡한 다중 파일 변경일수록 탐색 → 계획 → 구현 → 리뷰를 분리하라고 권한다. 먼저 Ask 모드로 관련 코드를 읽고 동작 방식을 설명하게 하고, 그다음 <code>/plan</code>으로 구현 계획을 받아 사람이 검토한 뒤에야 Agent로 구현을 넘긴다.</p>
+<p>이 단계에서 확인할 것은 세 가지다. 에이전트가 지목한 파일이 실제로 관련 있는 파일인지, 바꾸지 말아야 할 공개 API나 데이터 형식을 건드릴 계획은 아닌지, 검증 방법이 계획에 들어 있는지다. 계획이 틀렸으면 구현 전에 고치는 것이 크레딧과 시간을 모두 아낀다.</p>
+
+<h2>3단계: 프롬프트에 범위·제약·검증을 함께 넣는다</h2>
+<p>"이 파일 고쳐 줘" 같은 모호한 프롬프트는 에이전트가 목표와 범위를 추측하게 만든다. 공식 문서가 권하는 형태는 목표, 제약, 검증 기준을 한 번에 주는 것이다. 레거시 코드용으로 바꾸면 아래 틀이 된다.</p>
+<pre><code>목표: #OrderService.cs 의 재시도 로직에서 빈 응답일 때 예외 대신
+      기본값을 반환하도록 수정
+범위: 이 파일과 관련 테스트 파일만 수정. 공개 메서드 시그니처는 바꾸지 말 것
+제약: 기존 로깅 형식과 에러 메시지 유지, 새 패키지 추가 금지
+검증: 관련 단위 테스트를 실행하고, 통과한 테스트 이름과 결과를 요약할 것
+질문: 요구사항이 모호하면 추측하지 말고 먼저 질문할 것</code></pre>
+<p>파일은 <code>#파일명</code> 형태로 직접 참조하면 에이전트가 엉뚱한 파일을 뒤지는 일을 줄일 수 있다. 기대 출력이나 테스트 케이스를 함께 주면 에이전트가 자기 작업을 스스로 검증할 수 있는데, 공식 문서는 이걸 가장 효과가 큰 습관 중 하나로 꼽는다.</p>
+
+<h2>4단계: 권한은 수동으로 두고 승인 요청을 읽는다</h2>
+<p>세션 설정은 Session Target을 Copilot, Agent를 Agent로 두고, 권한은 <strong>Manual permissions</strong>를 유지하는 것이 공식 권장이다. 수동 권한에서는 도구 실행이나 리소스 접근에 승인이 필요하지만, 프로젝트 폴더 안의 파일 수정은 에이전트가 직접 저장할 수 있다는 점을 알아야 한다. 즉 "승인 안 했으니 안 바뀌었겠지"가 성립하지 않는다. 그래서 1단계의 Git 기준선이 중요하다.</p>
+<table>
+<thead><tr><th>상황</th><th>대응</th></tr></thead>
+<tbody>
+<tr><td>터미널 명령 승인 요청</td><td>명령 내용을 읽고, 삭제·네트워크·배포가 섞였으면 거절하거나 범위를 좁혀 다시 시킨다</td></tr>
+<tr><td>방향이 어긋나기 시작함</td><td>실행 중에 Steer with Message로 방향을 틀거나 Stop and Send로 끊고 다시 지시한다</td></tr>
+<tr><td>수정이 잘못됐음</td><td>이전 요청에 마우스를 올려 Restore Checkpoint로 파일과 대화 기록을 되돌린다</td></tr>
+<tr><td>두세 번 고쳐도 안 맞음</td><td>프롬프트를 더 쌓지 말고 체크포인트로 되돌린 뒤 핵심 수정은 직접 하거나 작업을 더 잘게 자른다</td></tr>
+</tbody>
+</table>
+<p>주의할 점은 체크포인트의 범위다. 체크포인트는 워크스페이스 파일과 대화 기록만 되돌린다. 이미 실행된 터미널 명령, 네트워크 요청, 배포, 외부 서비스 변경은 되돌리지 못한다. 그런 부작용은 Git이나 해당 시스템의 복구 수단으로 따로 처리해야 한다.</p>
+
+<h2>5단계: diff에서 "거의 맞는" 수정을 걸러낸다</h2>
+<p>AI가 만든 코드는 컴파일되고 그럴듯해 보이면서 미묘하게 틀린 경우가 많다. 커밋 전에 변경 파일 전체를 열어 diff를 읽고, 관련 테스트를 직접 다시 실행하는 것이 마지막 관문이다. 공식 문서가 꼽는 반복 패턴은 아래와 같다.</p>
+<ul>
+<li><strong>약해진 테스트:</strong> 테스트를 통과시키려고 단언(assertion)을 지우거나 기대값을 느슨하게 하거나 과도한 목(mock)을 넣지 않았는지 확인한다.</li>
+<li><strong>요청하지 않은 범위 변경:</strong> 관련 없는 리팩터링, 이름 변경, 포맷팅 대량 수정이 섞이지 않았는지 본다.</li>
+<li><strong>지어낸 API:</strong> 새로 등장한 라이브러리 호출·설정 키·패키지가 프로젝트에 설치된 버전과 맞는지 확인한다.</li>
+<li><strong>빠진 예외 경로:</strong> 빈 입력, 타임아웃, 네트워크 실패, 예상 못 한 상태에서 어떻게 동작하는지 본다.</li>
+<li><strong>설명 못 하는 로직:</strong> 왜 맞는지 추적할 수 없으면 Ask 모드로 흐름과 가정을 설명하게 한 뒤 커밋한다.</li>
+</ul>
+<p>보안 검수도 빠지면 안 된다. 인젝션 취약점, 하드코딩된 비밀값, 입력 검증 누락을 확인하고, 자격 증명이나 민감한 데이터를 프롬프트에 붙여 넣지 않는다. 회사 코드라면 사내 보안 규정과 데이터 경계가 개인 사용보다 먼저다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>Agent가 화면에 안 보이면 어떻게 하나요?</h3>
+<p>로그인 상태와 조직 정책을 먼저 확인한다. 조직 정책이 특정 에이전트·모델·도구를 제한할 수 있고, 제한 모드에서는 에이전트 자체가 동작하지 않는다. 개인 계정에서는 되는데 회사 계정에서 안 되면 정책 문제일 가능성이 크다.</p>
+<h3>수동 권한이면 파일이 안 바뀌나요?</h3>
+<p>아니다. 수동 권한은 도구 실행과 리소스 접근에 승인을 요구하지만, 프로젝트 폴더 안 파일 수정은 에이전트가 저장할 수 있다. 그래서 작업 전 Git 커밋이나 전용 브랜치가 필요하다.</p>
+<h3>체크포인트로 되돌리면 명령 실행도 취소되나요?</h3>
+<p>아니다. 체크포인트는 워크스페이스 파일과 대화 기록만 복원한다. 터미널 명령, 네트워크 요청, 배포 같은 부작용은 되돌리지 못하므로 승인 단계에서 걸러야 한다.</p>
+
+<p>직장인 AI 활용 글은 이 블로그에서 계속 이어간다. 회의록 자동화는 <a href="/articles/daily/20">Teams Copilot 요약에서 Power Automate 승인까지</a> 글을, VS Code 기본기는 <a href="/articles/jsts/58">사용하지 않는 import 제거</a>와 <a href="/articles/jsts/93">저장 시 import 정리가 안 될 때</a> 글을 참고하자. AI 주도 개발의 리뷰 반복 문제는 <a href="/articles/daily/13">끝없는 리뷰와 수정 반복</a> 글에서 다뤘다.</p>
+<p>이 글은 2026년 12월 30일 기준으로 VS Code 공식 문서의 에이전트 베스트 프랙티스와 퀵스타트를 확인해 정리했다. 기능과 화면은 버전, 라이선스, 조직 정책에 따라 달라질 수 있다.</p>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/agents/best-practices">VS Code Docs: Best practices for using AI in VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/agents/quickstart">VS Code Docs: Quickstart — Complete your first task with an agent</a></li>
+<li><a href="https://code.visualstudio.com/docs/agents/guides/get-agent-back-on-track">VS Code Docs: Get an agent back on track</a></li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>Legacy code is the scariest thing to hand to an AI agent. Files are tangled together, the person who knew why it was written that way has left, and only half of it has tests. Yet GitHub Copilot's Agent Mode was built for exactly this kind of multi-file work: in VS Code, the Copilot Agent uses tools to plan, edit files, run terminal commands, and validate the result. The question is not whether it can edit, but <strong>where you let it run and where a human cuts in</strong>. This post is a practical workflow checked against the official VS Code documentation on December 30, 2026. It is not a hands-on report from a company account, and parts that depend on licensing or admin policy are marked as conditions.</p>
+<p><img src="/assets/images/articles/daily/21/cover.webp" alt="Illustration of a developer reviewing an AI agent's proposed legacy code changes on a monitor with a checklist"></p>
+<p><em>The cover image is a generated illustration.</em></p>
+
+<h2>Check first: company account, policy, and trust</h2>
+<p>Using Copilot inside a large company is not the same as using a personal account. With Copilot Business or Enterprise licenses, administrators can restrict specific agents, models, or tools by policy. If Agent does not appear on your screen, it may be organization policy rather than your settings, so check internal guidance first.</p>
+<p>Second is folder trust. In VS Code Restricted Mode, Copilot setup is blocked and agents cannot edit files or run tools. Opening the company repository as a trusted folder is a prerequisite. Third is credits: agent requests consume AI credits from your Copilot plan, so running a huge unplanned task can burn the allowance first. That is why the workflow below is built on <strong>cutting the task small, getting a plan first, and putting verification into the prompt</strong>.</p>
+
+<h2>Step 1: Bound the task and set a Git baseline</h2>
+<p>The first step in the official best practices is simple: open a trusted project and commit or stash unrelated work so you can tell the agent's edits apart from your own. On legacy code this matters even more. If the agent's changes mix with your uncommitted edits, diff review becomes impossible.</p>
+<ul>
+<li>Commit the current state or create a dedicated branch before starting. A branch reserved for agent work is the safest option.</li>
+<li>Delegate one observable result at a time: not "refactor this whole module" but "add empty-input handling to this function."</li>
+<li>Do not delegate high-risk edits without a way to verify them, such as authentication, billing, or irreversible migrations. The official docs say direct editing is better when you have no tests or checks.</li>
+</ul>
+
+<h2>Step 2: Explore and plan before editing</h2>
+<p>On legacy code, agents often solve the wrong problem. For complex multi-file changes, the official guidance separates explore, plan, implement, and review. Use Ask mode to read the relevant code and explain how it works, then use <code>/plan</code> to get an implementation plan, review it yourself, and only then hand implementation to Agent.</p>
+<p>Check three things at this stage: whether the files the agent identified are actually relevant, whether the plan touches public APIs or data formats that must not change, and whether the plan includes a verification method. Fixing a wrong plan before implementation saves both credits and time.</p>
+
+<h2>Step 3: Put scope, constraints, and verification in the prompt</h2>
+<p>A vague prompt like "fix this file" forces the agent to guess the goal and scope. The recommended shape gives the goal, constraints, and verification criteria at once. Adapted for legacy code, it looks like this:</p>
+<pre><code>Goal: In #OrderService.cs, make the retry logic return a default
+      value instead of throwing when the response is empty
+Scope: Edit only this file and its tests. Do not change public
+       method signatures
+Constraints: Keep existing log format and error messages, add no
+             new packages
+Verify: Run the related unit tests and summarize which tests
+        passed and the results
+Questions: If requirements are ambiguous, ask before guessing</code></pre>
+<p>Referencing files directly with <code>#filename</code> reduces the chance the agent digs through the wrong files. Giving expected output or test cases lets the agent verify its own work, which the official docs call one of the highest-leverage habits.</p>
+
+<h2>Step 4: Keep manual permissions and read approval requests</h2>
+<p>For session settings, the official recommendation is Session Target set to Copilot, Agent set to Agent, and permissions kept on <strong>Manual permissions</strong>. Manual permissions require approval for tool execution and resource access, but the agent can still save file edits inside your project folder. "I never approved it, so nothing changed" does not hold — which is why the Git baseline in Step 1 matters.</p>
+<table>
+<thead><tr><th>Situation</th><th>Response</th></tr></thead>
+<tbody>
+<tr><td>Terminal command approval</td><td>Read the command; if it mixes in deletion, network calls, or deployment, reject it or narrow the task</td></tr>
+<tr><td>Heading in the wrong direction</td><td>Use Steer with Message while it runs, or Stop and Send to cut it off and redirect</td></tr>
+<tr><td>Edits went wrong</td><td>Hover over an earlier request and use Restore Checkpoint to rewind files and chat history</td></tr>
+<tr><td>Two or three fixes still miss</td><td>Stop stacking prompts; restore a checkpoint, make the core edit yourself, or cut the task smaller</td></tr>
+</tbody>
+</table>
+<p>Know the limits of checkpoints: they restore workspace files and chat history only. They do not reverse completed terminal commands, network requests, deployments, or changes to external services. Those side effects need Git or the external system's own recovery controls.</p>
+
+<h2>Step 5: Filter out "almost right" changes in the diff</h2>
+<p>AI-generated code often compiles and looks plausible while hiding subtle defects. Before committing, open every changed file, read the diff, and re-run the relevant tests yourself. The recurring patterns from the official docs:</p>
+<ul>
+<li><strong>Weakened tests:</strong> Check the agent did not delete assertions, relax expectations, or add overly broad mocks just to make tests pass.</li>
+<li><strong>Unrequested scope changes:</strong> Look for unrelated refactoring, renames, or formatting churn outside the files you asked to change.</li>
+<li><strong>Invented APIs:</strong> Verify new library calls, configuration keys, and package imports against the versions installed in your project.</li>
+<li><strong>Missing error paths:</strong> Check empty inputs, timeouts, network failures, and unexpected states.</li>
+<li><strong>Logic you cannot explain:</strong> If you cannot trace why a change works, switch to Ask and have the agent walk through the flow and assumptions before committing.</li>
+</ul>
+<p>Do not skip the security pass: check for injection flaws, hardcoded secrets, and missing input validation, and never paste credentials or sensitive data into prompts. With company code, internal security rules and data boundaries come before personal convenience.</p>
+
+<h2>FAQ</h2>
+<h3>What if Agent does not appear?</h3>
+<p>Check your sign-in and organization policy first. Organization policy can restrict specific agents, models, or tools, and agents do not run at all in Restricted Mode. If it works on a personal account but not the company account, policy is the likely cause.</p>
+<h3>Do manual permissions prevent file changes?</h3>
+<p>No. Manual permissions require approval for tool execution and resource access, but the agent can save edits inside your project folder. That is why a Git commit or dedicated branch before starting is essential.</p>
+<h3>Does restoring a checkpoint undo executed commands?</h3>
+<p>No. Checkpoints restore workspace files and chat history only. Terminal commands, network requests, and deployments are not reversed, so they must be caught at the approval step.</p>
+
+<p>This blog continues its workplace AI series. For meeting automation, see <a href="/articles/daily/20">From Teams Copilot summaries to Power Automate approvals</a>; for VS Code basics, see <a href="/articles/jsts/58">Remove unused imports in VS Code</a> and <a href="/articles/jsts/93">Organize imports on save not working</a>. The review-loop problem in AI-driven development is covered in <a href="/articles/daily/13">Endless review-and-fix cycles</a>.</p>
+<p>This post was checked against the official VS Code agent best practices and quickstart on December 30, 2026. Features and screens may vary by version, license, and organization policy.</p>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/agents/best-practices">VS Code Docs: Best practices for using AI in VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/agents/quickstart">VS Code Docs: Quickstart — Complete your first task with an agent</a></li>
+<li><a href="https://code.visualstudio.com/docs/agents/guides/get-agent-back-on-track">VS Code Docs: Get an agent back on track</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="내신 시험장에 금속탐지기가 들어왔다: ai 스마트글래스 부정시험, 학교는 어떻게 막나 metal detectors in school exams: how korea is fighting ai smart-glasses cheating ai 부정시험 스마트글래스 부정행위 내신 시험 금속탐지기 수능 10년 응시 제한 교육부 부정행위 대책 ai glasses cheating exam cheating korea smart glasses ban daily"><a class="card-link" href="/articles/daily/26"><div class="card-image"><img src="/assets/images/articles/daily/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-02T10:01:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/daily/26">—</span> reads</span></div><h2 data-site-title data-ko="내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나" data-en="Metal Detectors in School Exams: How Korea Is Fighting AI Smart-Glasses Cheating">내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나</h2><p>수능과 자격시험에서 시작된 AI 스마트글래스 부정행위 대응이 고등학교 내신 시험장까지 내려왔다. 금속탐지기 7,989대 배포, 전 과목 0점, 최대 퇴학까지. 학교 현장의 대응과 학생·학부모가 알아야 할 체크리스트를 정리했다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 oecd 평균보다 97시간 많다 minimum wage, average wage and working hours by country 2025: korea vs the oecd 국가별 최저임금 oecd 평균임금 oecd 근무시간 2025 최저임금 순위 한국 근무시간 1833 ppp 임금 비교 minimum wage by country oecd average wage 2025 hours worked oecd daily"><a class="card-link" href="/articles/daily/25"><div class="card-image"><img src="/assets/images/articles/daily/25/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-01T10:00:00.000Z">2027년 1월 1일</time><span class="read-count"><span data-post-views="/articles/daily/25">—</span> reads</span></div><h2 data-site-title data-ko="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다" data-en="Minimum Wage, Average Wage and Working Hours by Country 2025: Korea vs the OECD">국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다</h2><p>OECD 2025년 자료로 주요 12개국의 시간당 최저임금(PPP), 연평균임금(PPP), 연간 실근무시간을 한 표로 비교했다. 한국은 최저임금 시간당 11.40달러로 36개국 중 15위, 평균임금 61,259달러로 OECD 평균 64,803달러보다 낮고, 근</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원 what changes in korea on january 1, 2027: minimum wage, pension 10%, rent credit 2027년 달라지는 것 2027 최저임금 국민연금 10% 4대보험 요율 2027 고용보험 2.0% 월세 세액공제 1400만원 프리랜서 원천징수 2.2% korea minimum wage 2027 korea social insurance 2027 daily"><a class="card-link" href="/articles/daily/24"><div class="card-image"><img src="/assets/images/articles/daily/24/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-31T10:00:00.000Z">2026년 12월 31일</time><span class="read-count"><span data-post-views="/articles/daily/24">—</span> reads</span></div><h2 data-site-title data-ko="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원" data-en="What Changes in Korea on January 1, 2027: Minimum Wage, Pension 10%, Rent Credit">2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원</h2><p>2027년 1월 1일부터 최저임금 시간급 10,700원, 국민연금 보험료율 10%, 고용보험 실업급여 보험료율 2.0%와 가입 기준 월 보수 80만 원, 건강보험료율 7.19% 동결과 장기요양 인상, 월세 세액공제 한도 1,400만 원, 프리랜서 원천징수 2.</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

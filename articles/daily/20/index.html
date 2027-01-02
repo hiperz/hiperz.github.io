@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="Teams 회의에서 Microsoft 365 Copilot으로 결정 사항과 할 일을 뽑고, Power Automate 승인 흐름으로 담당자 확인과 알림까지 자동화하는 실전 절차를 정리했다. 라이선스·전사 조건, 회의 옵션 3가지, 승인 유형 선택 기준과 주의점"><link rel="canonical" href="https://hiperz.github.io/articles/daily/20/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법"><meta property="og:description" content="Teams 회의에서 Microsoft 365 Copilot으로 결정 사항과 할 일을 뽑고, Power Automate 승인 흐름으로 담당자 확인과 알림까지 자동화하는 실전 절차를 정리했다. 라이선스·전사 조건, 회의 옵션 3가지, 승인 유형 선택 기준과 주의점"><meta property="og:url" content="https://hiperz.github.io/articles/daily/20/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/daily/20/cover.webp"><meta property="og:image:alt" content="회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법"><meta property="article:published_time" content="2026-12-29T10:00:00.000Z"><meta property="article:modified_time" content="2026-12-29T10:00:00.000Z"><meta property="article:tag" content="Microsoft 365 Copilot"><meta property="article:tag" content="Teams 회의록"><meta property="article:tag" content="Copilot 회의 요약"><meta property="article:tag" content="Power Automate 승인"><meta property="article:tag" content="회의록 자동화"><meta property="article:tag" content="직장인 AI 활용"><meta property="article:tag" content="Microsoft Teams Copilot"><meta property="article:tag" content="Power Automate approvals"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법"><meta name="twitter:description" content="Teams 회의에서 Microsoft 365 Copilot으로 결정 사항과 할 일을 뽑고, Power Automate 승인 흐름으로 담당자 확인과 알림까지 자동화하는 실전 절차를 정리했다. 라이선스·전사 조건, 회의 옵션 3가지, 승인 유형 선택 기준과 주의점"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/daily/20/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" aria-current="location" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법","datePublished":"2026-12-29T10:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/daily/20/","dateModified":"2026-12-29T10:00:00.000Z","description":"Teams 회의에서 Microsoft 365 Copilot으로 결정 사항과 할 일을 뽑고, Power Automate 승인 흐름으로 담당자 확인과 알림까지 자동화하는 실전 절차를 정리했다. 라이선스·전사 조건, 회의 옵션 3가지, 승인 유형 선택 기준과 주의점","image":"https://hiperz.github.io/assets/images/articles/daily/20/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/daily">Daily</a></div><header class="article-header"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-29T10:00:00.000Z">2026년 12월 29일</time><span>22 min read</span><span><b data-post-views="/articles/daily/20">—</b> reads</span></div><h1 data-site-title data-ko="회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법" data-en="Automating Meeting Notes: From Teams Copilot Summaries to Power Automate Approvals">회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법</h1><p class="deck" data-site-title data-ko="Automating Meeting Notes: From Teams Copilot Summaries to Power Automate Approvals" data-en="회의록 자동 정리 실전: Teams Copilot 요약에서 Power Automate 승인·알림까지 잇는 법">Automating Meeting Notes: From Teams Copilot Summaries to Power Automate Approvals</p><div class="article-tags"><span>Microsoft 365 Copilot</span><span>Teams 회의록</span><span>Copilot 회의 요약</span><span>Power Automate 승인</span><span>회의록 자동화</span><span>직장인 AI 활용</span><span>Microsoft Teams Copilot</span><span>Power Automate approvals</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>회의가 끝난 뒤 회의록을 쓰는 시간은 생각보다 길다. 누가 무엇을 맡았는지 다시 묻고, 결정이 바뀐 줄 모르고 옛날 메일을 뒤지는 일이 반복된다. Microsoft 365를 쓰는 회사라면 이 과정을 두 단계로 줄일 수 있다. <strong>Teams 회의에서 Copilot으로 결정 사항과 할 일을 뽑고, Power Automate 승인 흐름으로 담당자 확인까지 자동으로 받는 것</strong>이다. 이 글은 2026년 12월 29일 Microsoft 공식 문서를 확인해 정리한 실전 절차다. 회사 계정으로 직접 테스트한 후기가 아니며, 라이선스와 관리자 정책에 따라 화면과 가능 여부가 달라지는 부분은 조건을 함께 적었다.</p>
+<p><img src="/assets/images/articles/daily/20/cover.webp" alt="회의실 대형 화면의 회의 요약 체크리스트가 승인 카드와 알림으로 이어지는 모습을 그린 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다.</em></p>
+
+<h2>먼저 확인할 것: 라이선스와 전사</h2>
+<p>Teams 회의에서 Copilot을 쓰려면 Microsoft 365 계정에 Microsoft Copilot 라이선스가 있어야 한다. 회의 주최자에게만 라이선스가 있다고 참석자 전원이 AI 요약을 받는 구조가 아니므로, 본인 계정에 라이선스가 할당됐는지부터 확인해야 한다. 지능형 요약(intelligent recap)은 Teams Premium 라이선스로도 제공되지만, 회의 중 Copilot에게 질문하는 기능은 Copilot 라이선스 쪽이다.</p>
+<p>두 번째 조건은 전사(transcription)다. Copilot은 회의 음성을 텍스트로 바꾼 전사를 근거로 답한다. 주최자는 회의 옵션의 Copilot 허용 방식을 세 가지 중에서 고를 수 있다.</p>
+<table>
+<thead><tr><th>회의 옵션</th><th>동작</th><th>회의 후 사용</th></tr></thead>
+<tbody>
+<tr><td>회의 중 및 회의 후</td><td>전사가 필요하고, Copilot 버튼을 누르면 전사 시작 안내가 뜬다</td><td>전사된 구간은 회의 후에도 질문 가능</td></tr>
+<tr><td>회의 중에만</td><td>임시 음성-텍스트 데이터로 동작하고 전사는 저장되지 않는다</td><td>회의가 끝나면 데이터와 Copilot 대화가 사라짐</td></tr>
+<tr><td>끄기</td><td>Copilot이 꺼지고 녹화·전사도 함께 막힌다</td><td>사용 불가</td></tr>
+</tbody>
+</table>
+<p>민감한 회의라면 주최자가 끄기를 선택할 수 있고, 다른 조직이 주최한 회의에서는 Copilot이 동작하지 않는다. AI 요약은 지원 언어로 전사되고 회의가 5분 이상일 때 생성되며, 한국어는 지원 언어에 포함된다. 전사를 저장하지 않고 회의 오디오만으로 요약을 만드는 방식도 있지만, 예약된 회의에서만 되고 관리자 정책에 따라 달라진다.</p>
+
+<h2>1단계: 회의 중·후에 Copilot으로 뽑을 것</h2>
+<p>회의 중에는 회의 컨트롤에서 Copilot을 열고, 전사가 꺼져 있으면 켜라는 안내를 따른다. 모든 참석자에게 전사 중이라는 알림이 가므로, 몰래 기록하는 방식이 아니다. 늦게 들어갔다면 5분 이상 지난 회의에서 지금까지의 요약을 제안받을 수 있고, 종료 10분 전쯤에는 회의록과 다음 단계를 정리하라는 제안이 뜬다.</p>
+<p>그냥 "요약해 줘"보다 아래처럼 산출물 형태를 지정하는 편이 회의록으로 바로 쓰기 좋다.</p>
+<ul>
+<li>"지금까지 확정된 결정, 아직 결정되지 않은 안건, 담당자와 기한이 있는 할 일을 표로 나눠 줘. 발언자가 불명확하면 추측하지 말고 미정으로 표시해 줘."</li>
+<li>"의견이 갈린 주제별로 누가 어떤 근거를 댔는지 정리해 줘."</li>
+<li>"내 이름이 언급된 부분과 나에게 요청된 일을 모아 줘."</li>
+</ul>
+<p>회의가 끝나면 회의 채팅이나 일정에서 요약(Recap) 탭을 열어 AI 요약, 할 일, 멘션, 전사를 확인한다. 여기서 중요한 검수 습관은 하나다. <strong>숫자·날짜·담당자는 전사 원문과 대조</strong>하는 것이다. AI 요약은 전사를 근거로 만들지만, 이름이 비슷하거나 숫자가 빠르게 오간 대목에서는 틀릴 수 있다. 확정본으로 공유하기 전에 결정 사항만이라도 사람이 한 번 확인해야 한다.</p>
+
+<h2>2단계: Power Automate 승인으로 확인받기</h2>
+<p>요약을 공유하는 데서 끝나면 "봤는지"를 다시 물어야 한다. 결정 사항에 담당자 확인이 필요하면 Power Automate 승인 흐름을 붙이는 편이 낫다. 승인 커넥터 자체에는 트리거가 없으므로, SharePoint 목록에 새 항목이 생기거나 양식이 제출되는 등 다른 트리거 뒤에 승인 단계를 넣는 구조다. 가장 단순한 액션은 <strong>승인 시작 및 대기(Start and wait for an approval)</strong>로, 승인 요청을 보내고 응답이 올 때까지 흐름이 멈춰 있다가 결과(Outcome)를 다음 단계로 넘긴다.</p>
+<p>승인 유형은 상황에 맞게 고른다.</p>
+<table>
+<thead><tr><th>승인 유형</th><th>동작</th><th>어울리는 경우</th></tr></thead>
+<tbody>
+<tr><td>승인/거부 - 모두 승인해야 함</td><td>전원이 승인해야 진행, 한 명이라도 거부하면 거부로 종료</td><td>팀장+상위 관리자 확인이 모두 필요한 결정</td></tr>
+<tr><td>승인/거부 - 먼저 응답한 사람</td><td>첫 응답으로 결정</td><td>대리 확인이 가능하고 속도가 중요한 경우</td></tr>
+<tr><td>사용자 지정 응답 - 모든 응답 대기</td><td>"수정 필요", "상위 보고" 같은 선택지를 직접 정의</td><td>승인/거부만으로 부족한 검토</td></tr>
+<tr><td>사용자 지정 응답 - 응답 1개 대기</td><td>사용자 지정 선택지 중 첫 응답으로 결정</td><td>담당자 중 한 명의 판단이면 되는 경우</td></tr>
+</tbody>
+</table>
+<p>승인자는 Outlook 메일, Teams 적응형 카드, Power Automate 승인 허브 중 편한 곳에서 응답할 수 있다. 흐름에서는 승인 결과에 따라 조건 분기를 걸어, 승인되면 Teams 채널에 확정 공지를 올리고 SharePoint 목록 상태를 바꾸고, 거부되면 요청자에게 사유와 함께 알림을 보내는 식으로 잇는다. 승인 요청 제목에는 "무엇을, 누가, 언제까지"가 보이게 쓰고, 세부 정보에 회의 요약 링크를 넣으면 승인자가 원문을 바로 확인할 수 있다.</p>
+
+<h2>붙여서 쓰는 예시 흐름</h2>
+<ol>
+<li>주간 회의에서 전사를 켜고 Copilot으로 결정·할 일 표를 만든다.</li>
+<li>사람이 숫자·담당자를 검수한 뒤, 할 일을 SharePoint 목록에 항목으로 등록한다.</li>
+<li>목록에 항목이 생기면 Power Automate가 담당자에게 승인 요청을 보낸다. 담당자가 "수락" 또는 "일정 조정 필요"로 응답한다.</li>
+<li>수락하면 채널에 확정 알림이 가고, 조정 필요면 주최자에게 알림이 가서 다음 회의 안건으로 올린다.</li>
+</ol>
+<p>이 구조의 핵심은 AI가 결정을 대신하는 게 아니라, <strong>기록과 확인의 마찰을 줄이는 것</strong>이다. 요약은 초안이고, 승인은 사람의 응답이며, 자동화는 그 사이를 잇는 배달 역할만 한다.</p>
+
+<h2>주의점</h2>
+<ul>
+<li>회사 계정·라이선스·관리자 정책이 전제다. 개인 계정이나 라이선스 없는 계정에서는 회의 Copilot 버튼 자체가 안 보일 수 있다.</li>
+<li>전사와 녹화는 참석자에게 알림이 간다. 사내 규정상 기록이 금지된 회의에서는 주최자가 Copilot을 끄는 옵션을 써야 한다.</li>
+<li>AI 요약의 담당자·기한은 확정 전에 전사와 대조한다. 잘못 배정된 할 일이 자동 알림으로 퍼지면 오히려 혼란이 커진다.</li>
+<li>승인 흐름을 처음 만들 때는 본인에게만 보내는 테스트 흐름으로 결과 분기가 맞는지 확인한 뒤 실제 담당자를 넣는 편이 안전하다.</li>
+</ul>
+<p>직장인 AI 활용 글은 이 블로그에서 계속 이어갈 예정이다. 연봉·취업 같은 생활 데이터는 <a href="/articles/daily/15">2027년 연봉 실수령액 표</a>와 <a href="/articles/daily/18">대학생 취업시장 2026</a> 글을 참고하자.</p>
+<p>이 글은 2026년 12월 29일 기준으로 Microsoft 지원 문서의 Teams 회의 Copilot·요약 안내와 Microsoft Learn의 Power Automate 승인 문서를 확인해 정리했다. 기능 제공 범위는 테넌트 정책과 라이선스에 따라 달라질 수 있다.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/teams/meetings-events/use-copilot-in-microsoft-teams-meetings">Microsoft Support: Use Copilot in Microsoft Teams meetings</a></li>
+<li><a href="https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams">Microsoft Support: Recap in Microsoft Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/build-approval-flows/1-introduction">Microsoft Learn: Introduction to approval flows</a></li>
+<li><a href="https://learn.microsoft.com/ko-kr/power-automate/approvals-howto">Microsoft Learn: 자주 사용되는 승인 흐름 시나리오</a></li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>Writing up meeting notes takes longer than it should. People ask again who owns what, and decisions change without anyone noticing. If your company uses Microsoft 365, you can cut this down to two steps: <strong>extract decisions and action items with Copilot in the Teams meeting, then get owner confirmation automatically through a Power Automate approval flow</strong>. This article is based on Microsoft's official documentation checked on December 29, 2026. It is not a hands-on review with a corporate account, and where availability depends on licensing or admin policy, the conditions are stated.</p>
+<p><img src="/assets/images/articles/daily/20/cover.webp" alt="Illustration of a meeting summary checklist on a large screen flowing into approval cards and notifications"></p>
+<p><em>The cover image is an illustration generated for explanation.</em></p>
+
+<h2>Check first: license and transcription</h2>
+<p>Using Copilot in a Teams meeting requires a Microsoft Copilot license on your Microsoft 365 account. The organizer having a license does not give every attendee an AI summary, so check your own assignment first. Intelligent recap is also available with a Teams Premium license, but asking Copilot questions during the meeting belongs to the Copilot license.</p>
+<p>The second condition is transcription. Copilot answers from the transcript of the meeting audio. The organizer chooses one of three Copilot settings in the meeting options.</p>
+<table>
+<thead><tr><th>Meeting option</th><th>Behavior</th><th>After the meeting</th></tr></thead>
+<tbody>
+<tr><td>During and after the meeting</td><td>Transcription is required; selecting Copilot prompts you to start it</td><td>Transcribed portions stay available for questions</td></tr>
+<tr><td>Only during the meeting</td><td>Uses temporary speech-to-text data; no transcript is saved</td><td>The data and Copilot conversation disappear when the meeting ends</td></tr>
+<tr><td>Off</td><td>Copilot is off, and recording and transcription are blocked too</td><td>Unavailable</td></tr>
+</tbody>
+</table>
+<p>For sensitive meetings the organizer can turn Copilot off, and Copilot does not work in meetings hosted by another organization. AI summaries require a supported transcription language and a meeting of at least five minutes; Korean is a supported language. A summary can also be generated from meeting audio without saving a transcript, but only for scheduled meetings and depending on admin policy.</p>
+
+<h2>Step 1: What to pull out with Copilot</h2>
+<p>During the meeting, open Copilot from the meeting controls and follow the prompt to start transcription if it is off. All participants are notified that transcription is on, so this is not silent recording. If you join more than five minutes late, Copilot can offer a summary so far, and near the end it suggests wrapping up with notes and next steps.</p>
+<p>Specifying the output format works better than a plain "summarize this".</p>
+<ul>
+<li>"Split this into confirmed decisions, undecided items, and action items with owners and deadlines, as a table. If the speaker is unclear, mark it as undecided instead of guessing."</li>
+<li>"For each topic where people disagreed, list who argued what and on what grounds."</li>
+<li>"Collect every mention of my name and every request directed at me."</li>
+</ul>
+<p>After the meeting, open the Recap tab from the meeting chat or calendar to check the AI summary, tasks, mentions, and transcript. One review habit matters most: <strong>verify numbers, dates, and owners against the transcript</strong>. The summary is grounded in the transcript, but similar names and fast-spoken numbers can still be wrong. A person should confirm at least the decisions before sharing them as final.</p>
+
+<h2>Step 2: Get confirmation with a Power Automate approval</h2>
+<p>Sharing a summary still leaves you asking whether anyone saw it. When decisions need owner confirmation, attach a Power Automate approval flow. The Approvals connector has no trigger of its own, so the approval step sits behind another trigger, such as a new SharePoint list item or a form submission. The simplest action is <strong>Start and wait for an approval</strong>: it sends the request, pauses the flow until responses arrive, then passes the Outcome to the next step.</p>
+<table>
+<thead><tr><th>Approval type</th><th>Behavior</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Approve/Reject, everyone must approve</td><td>All must approve; one rejection ends it as rejected</td><td>Decisions needing both a lead and a senior manager</td></tr>
+<tr><td>Approve/Reject, first to respond</td><td>The first response decides</td><td>When any delegate can confirm and speed matters</td></tr>
+<tr><td>Custom responses, wait for all</td><td>You define options such as "needs revision" or "escalate"</td><td>Reviews where approve/reject is not enough</td></tr>
+<tr><td>Custom responses, wait for one response</td><td>The first custom response decides</td><td>When one owner's judgment is enough</td></tr>
+</tbody>
+</table>
+<p>Approvers can respond from an Outlook email, a Teams adaptive card, or the Power Automate approvals hub. Branch on the outcome: on approval, post the confirmed notice to a Teams channel and update the SharePoint list status; on rejection, notify the requester with the reason. Put "what, who, by when" in the approval title and link the meeting summary in the details so approvers can check the source.</p>
+
+<h2>A combined example</h2>
+<ol>
+<li>Turn on transcription in the weekly meeting and generate a decisions-and-actions table with Copilot.</li>
+<li>A person verifies numbers and owners, then registers the action items in a SharePoint list.</li>
+<li>When an item is created, Power Automate sends the owner an approval request to accept or ask for a schedule change.</li>
+<li>Acceptance posts a confirmation to the channel; a change request notifies the organizer and becomes an agenda item for the next meeting.</li>
+</ol>
+<p>The point is not that AI makes the decision. <strong>It reduces the friction of recording and confirming</strong>: the summary is a draft, the approval is a human response, and automation only carries messages between them.</p>
+
+<h2>Caveats</h2>
+<ul>
+<li>This assumes a corporate account, the right license, and permissive admin policy. Without a license, the Copilot button may not appear at all.</li>
+<li>Transcription and recording notify participants. If internal rules forbid recording a meeting, the organizer should use the Off option.</li>
+<li>Verify owners and deadlines against the transcript before finalizing. A wrongly assigned action item spread by automatic notifications creates more confusion, not less.</li>
+<li>Test a new approval flow on yourself first to check the outcome branches before adding real approvers.</li>
+</ul>
+<p>More workplace AI guides will follow on this blog. For Korean salary and job-market data, see the <a href="/articles/daily/15">2027 take-home pay table</a> and <a href="/articles/daily/18">Korea's university job market 2026</a>.</p>
+<p>This article was checked on December 29, 2026, against Microsoft Support documentation on Copilot and recap in Teams meetings and Microsoft Learn documentation on Power Automate approvals. Availability varies by tenant policy and license.</p>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/teams/meetings-events/use-copilot-in-microsoft-teams-meetings">Microsoft Support: Use Copilot in Microsoft Teams meetings</a></li>
+<li><a href="https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams">Microsoft Support: Recap in Microsoft Teams</a></li>
+<li><a href="https://learn.microsoft.com/en-us/training/modules/build-approval-flows/1-introduction">Microsoft Learn: Introduction to approval flows</a></li>
+<li><a href="https://learn.microsoft.com/ko-kr/power-automate/approvals-howto">Microsoft Learn: Common approval flow scenarios (Korean)</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="내신 시험장에 금속탐지기가 들어왔다: ai 스마트글래스 부정시험, 학교는 어떻게 막나 metal detectors in school exams: how korea is fighting ai smart-glasses cheating ai 부정시험 스마트글래스 부정행위 내신 시험 금속탐지기 수능 10년 응시 제한 교육부 부정행위 대책 ai glasses cheating exam cheating korea smart glasses ban daily"><a class="card-link" href="/articles/daily/26"><div class="card-image"><img src="/assets/images/articles/daily/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-02T10:01:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/daily/26">—</span> reads</span></div><h2 data-site-title data-ko="내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나" data-en="Metal Detectors in School Exams: How Korea Is Fighting AI Smart-Glasses Cheating">내신 시험장에 금속탐지기가 들어왔다: AI 스마트글래스 부정시험, 학교는 어떻게 막나</h2><p>수능과 자격시험에서 시작된 AI 스마트글래스 부정행위 대응이 고등학교 내신 시험장까지 내려왔다. 금속탐지기 7,989대 배포, 전 과목 0점, 최대 퇴학까지. 학교 현장의 대응과 학생·학부모가 알아야 할 체크리스트를 정리했다. English version in</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 oecd 평균보다 97시간 많다 minimum wage, average wage and working hours by country 2025: korea vs the oecd 국가별 최저임금 oecd 평균임금 oecd 근무시간 2025 최저임금 순위 한국 근무시간 1833 ppp 임금 비교 minimum wage by country oecd average wage 2025 hours worked oecd daily"><a class="card-link" href="/articles/daily/25"><div class="card-image"><img src="/assets/images/articles/daily/25/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2027-01-01T10:00:00.000Z">2027년 1월 1일</time><span class="read-count"><span data-post-views="/articles/daily/25">—</span> reads</span></div><h2 data-site-title data-ko="국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다" data-en="Minimum Wage, Average Wage and Working Hours by Country 2025: Korea vs the OECD">국가별 최저임금·평균임금·근무시간 2025: 한국은 최저임금 15위, 근무시간은 OECD 평균보다 97시간 많다</h2><p>OECD 2025년 자료로 주요 12개국의 시간당 최저임금(PPP), 연평균임금(PPP), 연간 실근무시간을 한 표로 비교했다. 한국은 최저임금 시간당 11.40달러로 36개국 중 15위, 평균임금 61,259달러로 OECD 평균 64,803달러보다 낮고, 근</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원 what changes in korea on january 1, 2027: minimum wage, pension 10%, rent credit 2027년 달라지는 것 2027 최저임금 국민연금 10% 4대보험 요율 2027 고용보험 2.0% 월세 세액공제 1400만원 프리랜서 원천징수 2.2% korea minimum wage 2027 korea social insurance 2027 daily"><a class="card-link" href="/articles/daily/24"><div class="card-image"><img src="/assets/images/articles/daily/24/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Daily</span><time datetime="2026-12-31T10:00:00.000Z">2026년 12월 31일</time><span class="read-count"><span data-post-views="/articles/daily/24">—</span> reads</span></div><h2 data-site-title data-ko="2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원" data-en="What Changes in Korea on January 1, 2027: Minimum Wage, Pension 10%, Rent Credit">2027년 1월 1일부터 달라지는 것: 최저임금 10,700원, 국민연금 10%, 월세 공제 1,400만 원</h2><p>2027년 1월 1일부터 최저임금 시간급 10,700원, 국민연금 보험료율 10%, 고용보험 실업급여 보험료율 2.0%와 가입 기준 월 보수 80만 원, 건강보험료율 7.19% 동결과 장기요양 인상, 월세 세액공제 한도 1,400만 원, 프리랜서 원천징수 2.</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

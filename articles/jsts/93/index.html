@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="VS Code에서 editor.codeActionsOnSave에 source.organizeImports를 넣었는데 저장해도 사용하지 않는 import가 사라지지 않을 때, explicit과 always의 차이, 워크스페이스·언어별 설정 덮어쓰기, 부수효과 i"><link rel="canonical" href="https://hiperz.github.io/articles/jsts/93/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인"><meta property="og:description" content="VS Code에서 editor.codeActionsOnSave에 source.organizeImports를 넣었는데 저장해도 사용하지 않는 import가 사라지지 않을 때, explicit과 always의 차이, 워크스페이스·언어별 설정 덮어쓰기, 부수효과 i"><meta property="og:url" content="https://hiperz.github.io/articles/jsts/93/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/jsts/93/cover.webp"><meta property="og:image:alt" content="VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인"><meta property="article:published_time" content="2026-12-29T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-29T00:00:00.000Z"><meta property="article:tag" content="vscode organize imports on save not working"><meta property="article:tag" content="editor.codeActionsOnSave"><meta property="article:tag" content="source.organizeImports explicit always"><meta property="article:tag" content="remove unused imports vscode"><meta property="article:tag" content="TypeScript"><meta property="article:tag" content="JavaScript"><meta property="article:tag" content="저장 시 import 정리"><meta property="article:tag" content="사용하지 않는 import 제거"><meta property="article:tag" content="VS Code 설정"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인"><meta name="twitter:description" content="VS Code에서 editor.codeActionsOnSave에 source.organizeImports를 넣었는데 저장해도 사용하지 않는 import가 사라지지 않을 때, explicit과 always의 차이, 워크스페이스·언어별 설정 덮어쓰기, 부수효과 i"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/jsts/93/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" aria-current="location" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인","datePublished":"2026-12-29T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/jsts/93/","dateModified":"2026-12-29T00:00:00.000Z","description":"VS Code에서 editor.codeActionsOnSave에 source.organizeImports를 넣었는데 저장해도 사용하지 않는 import가 사라지지 않을 때, explicit과 always의 차이, 워크스페이스·언어별 설정 덮어쓰기, 부수효과 i","image":"https://hiperz.github.io/assets/images/articles/jsts/93/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/jsts">JavaScript/TypeScript</a></div><header class="article-header"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2026-12-29T00:00:00.000Z">2026년 12월 29일</time><span>17 min read</span><span><b data-post-views="/articles/jsts/93">—</b> reads</span></div><h1 data-site-title data-ko="VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인" data-en="VS Code Organize Imports on Save Not Working? Fix explicit, always, and Workspace Overrides">VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인</h1><p class="deck" data-site-title data-ko="VS Code Organize Imports on Save Not Working? Fix explicit, always, and Workspace Overrides" data-en="VS Code 저장 시 import 정리가 안 될 때: explicit·always와 워크스페이스 설정 덮어쓰기 확인">VS Code Organize Imports on Save Not Working? Fix explicit, always, and Workspace Overrides</p><div class="article-tags"><span>vscode organize imports on save not working</span><span>editor.codeActionsOnSave</span><span>source.organizeImports explicit always</span><span>remove unused imports vscode</span><span>TypeScript</span><span>JavaScript</span><span>저장 시 import 정리</span><span>사용하지 않는 import 제거</span><span>VS Code 설정</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p><code>settings.json</code>에 <code>"source.organizeImports": "explicit"</code>를 분명히 넣었는데, 저장해도 사용하지 않는 import가 그대로 남아 있는 경우가 있습니다. 단축키 <code>Shift+Alt+O</code>로 직접 정리하면 잘 되는데 저장할 때만 안 된다면, 문제는 import 정리 기능 자체가 아니라 <strong>저장 시점에 그 코드 액션이 실행되는 조건</strong>에 있습니다. 이 글은 원인을 좁히는 순서를 정리합니다. 기본 사용법은 <a href="/articles/jsts/58">VS Code에서 사용하지 않는 import 제거하기</a>를 먼저 보세요.</p>
+<p><img src="/assets/images/articles/jsts/93/cover.webp" alt="코드 편집기의 import 줄이 저장 아이콘과 자석 모양 정리 도구로 청소되는 삽화"></p>
+<p><em>이 글을 위해 생성한 표지 삽화입니다. 실제 화면 캡처는 아닙니다.</em></p>
+
+<h2>1단계: 수동 실행이 되는지부터 분리하기</h2>
+<p>먼저 파일에서 우클릭해 <strong>Source Action → Organize Imports</strong>를 실행하거나 <code>Shift+Alt+O</code>(macOS <code>Shift+Option+O</code>)를 눌러 보세요. VS Code 공식 문서는 Organize Imports가 import를 정렬하고 사용하지 않는 import를 제거하는 소스 액션이라고 설명합니다.</p>
+<ul>
+<li><strong>수동 실행은 된다</strong> → 언어 서비스는 정상입니다. 아래 2·3단계의 저장 조건과 설정 덮어쓰기를 확인하세요.</li>
+<li><strong>수동 실행도 안 된다</strong> → 저장 설정 문제가 아닙니다. 파일이 JavaScript/TypeScript로 인식되는지(오른쪽 아래 언어 모드), <code>.vue</code>·<code>.svelte</code>처럼 별도 확장 프로그램의 언어 서비스가 필요한 파일인지, 내장 TypeScript/JavaScript 언어 기능이 비활성화되어 있지 않은지 확인하세요.</li>
+</ul>
+
+<h2>2단계: explicit은 자동 저장이 아니라 명시적 저장이다</h2>
+<p>가장 흔한 오해가 이것입니다. 공식 문서 기준 <code>editor.codeActionsOnSave</code>의 값은 다음과 같습니다.</p>
+<table>
+<thead><tr><th>값</th><th>실행 시점</th></tr></thead>
+<tbody>
+<tr><td><code>explicit</code> (기본값)</td><td>사용자가 직접 저장할 때만 (<code>Ctrl+S</code> / <code>Cmd+S</code>)</td></tr>
+<tr><td><code>always</code></td><td>명시적 저장 + 창·포커스 변경으로 인한 자동 저장</td></tr>
+<tr><td><code>never</code></td><td>저장 시 실행하지 않음</td></tr>
+</tbody>
+</table>
+<p>즉 <code>files.autoSave</code>를 켜 놓고 <code>explicit</code>로 두면, 자동 저장만으로는 import가 정리되지 않는 것이 정상 동작입니다. 테스트할 때는 반드시 <code>Ctrl+S</code>를 직접 눌러 확인하세요. 예전 글에서 흔히 보이는 <code>true</code>/<code>false</code> 불리언 값은 아직 동작하지만 공식 문서는 <code>explicit</code>/<code>always</code>/<code>never</code>로 바꿀 것을 안내합니다. <code>true</code>는 <code>explicit</code>와 같습니다.</p>
+<p>자동 저장에서도 정리되길 원하면 이렇게 바꿉니다. 다만 타이핑 도중 포커스가 바뀔 때마다 import 순서가 바뀌어 diff가 커질 수 있으니, 팀 프로젝트에서는 <code>explicit</code>을 권장합니다.</p>
+<pre><code class="language-json">{
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always"
+  }
+}</code></pre>
+
+<h2>3단계: 워크스페이스·언어별 설정이 덮어쓰고 있는지 확인</h2>
+<p>사용자 설정에 넣었는데도 안 된다면, 더 우선순위가 높은 설정이 같은 키를 덮고 있을 가능성이 큽니다. 프로젝트의 <code>.vscode/settings.json</code>(워크스페이스 설정)은 사용자 설정보다 우선하고, <code>[typescript]</code> 같은 언어별 블록은 일반 설정보다 우선합니다. 특히 다른 사람이 만든 프로젝트 템플릿에 아래처럼 <code>never</code>나 언어별 블록이 들어 있는 경우가 많습니다.</p>
+<pre><code class="language-json">{
+  "[typescript]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never"
+    }
+  }
+}</code></pre>
+<p>확인 방법은 명령 팔레트에서 <strong>Preferences: Open Workspace Settings (JSON)</strong>과 <strong>Preferences: Open User Settings (JSON)</strong>을 각각 열어 <code>codeActionsOnSave</code>를 검색하는 것입니다. 설정 UI(<code>Ctrl+,</code>)에서 <code>code actions on save</code>를 검색하면 어느 범위에서 수정됐는지도 표시됩니다. JSON에 같은 키가 두 번 적혀 있거나 쉼표 오류로 파일 전체가 무효가 된 경우도 있으니, 설정 파일에 빨간 밑줄이 없는지 함께 보세요.</p>
+<p>TypeScript와 JavaScript에만 적용하고 싶다면 언어별 블록으로 범위를 좁히는 편이 안전합니다.</p>
+<pre><code class="language-json">{
+  "[typescript][typescriptreact][javascript][javascriptreact]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
+}</code></pre>
+
+<h2>원래 지워지지 않는 import도 있다</h2>
+<ul>
+<li><strong>부수효과 import</strong>: <code>import './polyfill';</code>처럼 바인딩이 없는 import는 모듈 실행 자체가 목적이라 제거되지 않습니다. 지우면 동작이 바뀔 수 있으니 정상입니다.</li>
+<li><strong>타입으로만 쓰는 import</strong>: 타입 위치에서 참조 중이면 사용 중인 것으로 봅니다. 정말 안 쓰는데 남는다면 해당 이름이 다른 곳(예: JSX, 데코레이터, 템플릿)에서 참조되는지 검색해 보세요.</li>
+<li><strong>정렬만 되고 제거는 안 되는 느낌</strong>: Organize Imports는 정렬과 제거를 함께 합니다. 순서를 바꾸고 싶지 않은 프로젝트라면 저장 시 자동 실행 대신 수동 실행으로 운용하거나, 팀 규칙(예: ESLint import 플러그인)과 충돌하지 않는지 먼저 맞추세요. 두 도구가 서로 다른 순서로 정렬하면 저장할 때마다 파일이 바뀝니다.</li>
+</ul>
+
+<h2>체크리스트</h2>
+<ul>
+<li>☐ <code>Shift+Alt+O</code> 수동 실행이 되는가 (안 되면 언어 모드·확장 프로그램부터)</li>
+<li>☐ <code>Ctrl+S</code>로 직접 저장해 테스트했는가 (<code>explicit</code>은 자동 저장에서 실행 안 됨)</li>
+<li>☐ <code>.vscode/settings.json</code>과 언어별 블록에 <code>never</code>가 없는가</li>
+<li>☐ 설정 JSON에 문법 오류나 중복 키가 없는가</li>
+<li>☐ 남은 import가 부수효과 import가 아닌가</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Q. 저장할 때 ESLint 자동 수정과 함께 돌릴 수 있나요?</strong><br>네. <code>"source.fixAll.eslint": "explicit"</code>를 같은 객체에 나란히 넣으면 됩니다. 코드 액션은 적힌 순서대로 실행됩니다.</p>
+<p><strong>Q. 파일 전체가 아니라 프로젝트 전체를 한 번에 정리할 수 있나요?</strong><br>내장 Organize Imports는 현재 파일 단위입니다. 프로젝트 전체 정리는 ESLint 같은 린터의 자동 수정으로 운용하는 편이 일반적입니다.</p>
+<p>출처: <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring" target="_blank" rel="noopener">VS Code TypeScript 리팩터링 문서</a>, <a href="https://code.visualstudio.com/docs/languages/javascript" target="_blank" rel="noopener">VS Code JavaScript 문서</a> (2026-12-29 확인). 기본 단축키와 설정은 <a href="/articles/jsts/58">이전 글</a>을 참고하세요.</p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>You added <code>"source.organizeImports": "explicit"</code> to <code>settings.json</code>, but unused imports still survive every save. If <code>Shift+Alt+O</code> cleans them up manually and only saving fails, the problem is not the import organizer itself — it is <strong>the condition under which the code action runs on save</strong>. This post walks through the checks in order. For the basics, see <a href="/articles/jsts/58">Remove Unused Imports in VS Code</a> first.</p>
+<p><img src="/assets/images/articles/jsts/93/cover.webp" alt="Illustration of import lines in a code editor being swept clean by a save icon and a magnet-shaped cleanup tool"></p>
+<p><em>Cover illustration generated for this post. It is not a real screenshot.</em></p>
+
+<h2>Step 1: Separate manual runs from save runs</h2>
+<p>First, right-click in the file and run <strong>Source Action → Organize Imports</strong>, or press <code>Shift+Alt+O</code> (<code>Shift+Option+O</code> on macOS). The official VS Code docs describe Organize Imports as a source action that sorts imports and removes unused ones.</p>
+<ul>
+<li><strong>Manual run works</strong> → the language service is fine. Check the save condition and setting overrides in steps 2 and 3.</li>
+<li><strong>Manual run also fails</strong> → it is not a save setting. Check that the file is recognized as JavaScript/TypeScript (language mode in the bottom right), whether it is a <code>.vue</code> or <code>.svelte</code> file that needs an extension's language service, and whether the built-in TypeScript/JavaScript language features are disabled.</li>
+</ul>
+
+<h2>Step 2: explicit means explicit save, not Auto Save</h2>
+<p>This is the most common misunderstanding. Per the official docs, the values for <code>editor.codeActionsOnSave</code> are:</p>
+<table>
+<thead><tr><th>Value</th><th>When it runs</th></tr></thead>
+<tbody>
+<tr><td><code>explicit</code> (default)</td><td>Only when you save explicitly (<code>Ctrl+S</code> / <code>Cmd+S</code>)</td></tr>
+<tr><td><code>always</code></td><td>Explicit save plus Auto Saves from window or focus changes</td></tr>
+<tr><td><code>never</code></td><td>Never on save</td></tr>
+</tbody>
+</table>
+<p>So with <code>files.autoSave</code> on and the value set to <code>explicit</code>, imports not being cleaned on Auto Save is expected behavior. Always test with a real <code>Ctrl+S</code>. The boolean <code>true</code>/<code>false</code> values from older guides still work, but the docs recommend switching to <code>explicit</code>/<code>always</code>/<code>never</code>; <code>true</code> behaves like <code>explicit</code>.</p>
+<p>If you do want cleanup on Auto Save, switch the value — but note that import order can then change whenever focus moves, which grows diffs. For team projects, <code>explicit</code> is the safer default.</p>
+<pre><code class="language-json">{
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always"
+  }
+}</code></pre>
+
+<h2>Step 3: Check workspace and language-specific overrides</h2>
+<p>If your user settings look right and it still does not run, a higher-priority setting is probably overriding the same key. A project's <code>.vscode/settings.json</code> (workspace settings) beats user settings, and a language-specific block such as <code>[typescript]</code> beats the general setting. Project templates often ship something like this:</p>
+<pre><code class="language-json">{
+  "[typescript]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never"
+    }
+  }
+}</code></pre>
+<p>Open <strong>Preferences: Open Workspace Settings (JSON)</strong> and <strong>Preferences: Open User Settings (JSON)</strong> from the Command Palette and search each for <code>codeActionsOnSave</code>. The Settings UI (<code>Ctrl+,</code>) also shows which scope modified a setting when you search for <code>code actions on save</code>. While you are there, check for duplicate keys or a JSON syntax error invalidating the whole file — look for red underlines.</p>
+<p>To scope the behavior to TypeScript and JavaScript only, use a language-specific block:</p>
+<pre><code class="language-json">{
+  "[typescript][typescriptreact][javascript][javascriptreact]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
+}</code></pre>
+
+<h2>Some imports are intentionally kept</h2>
+<ul>
+<li><strong>Side-effect imports</strong>: <code>import './polyfill';</code> has no binding; executing the module is the point, so it is not removed. Deleting it could change behavior.</li>
+<li><strong>Type-only usage</strong>: a name referenced in a type position counts as used. If it still remains, search for references in JSX, decorators, or templates.</li>
+<li><strong>Sorting without removing, or constant reordering</strong>: Organize Imports sorts and removes together. If your project does not want reordering, run it manually instead of on save, and make sure it does not fight your team's lint rules (for example an ESLint import plugin) — two tools sorting differently will rewrite the file on every save.</li>
+</ul>
+
+<h2>Checklist</h2>
+<ul>
+<li>☐ Does manual <code>Shift+Alt+O</code> work? (If not, fix language mode / extensions first.)</li>
+<li>☐ Did you test with an explicit <code>Ctrl+S</code>? (<code>explicit</code> does not run on Auto Save.)</li>
+<li>☐ Is there a <code>never</code> in <code>.vscode/settings.json</code> or a language block?</li>
+<li>☐ Is the settings JSON free of syntax errors and duplicate keys?</li>
+<li>☐ Is the remaining import a side-effect import?</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Q. Can I run ESLint auto-fix on save at the same time?</strong><br>Yes. Add <code>"source.fixAll.eslint": "explicit"</code> next to it in the same object. Code actions run in the order listed.</p>
+<p><strong>Q. Can I organize imports across the whole project at once?</strong><br>The built-in Organize Imports works on the current file. For project-wide cleanup, a linter's auto-fix (such as ESLint) is the usual approach.</p>
+<p>Sources: <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring" target="_blank" rel="noopener">VS Code TypeScript refactoring docs</a> and <a href="https://code.visualstudio.com/docs/languages/javascript" target="_blank" rel="noopener">VS Code JavaScript docs</a> (checked 2026-12-29). See the <a href="/articles/jsts/58">earlier post</a> for the shortcut and basic setup.</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="nextjs + prisma + planetscale 사용 방법 how to use nextjs + prisma + planetscale planetscale nextjs prisma installation guide database connection 설치 가이드 데이터베이스 연결 next.js 튜토리얼 javascript/typescript"><a class="card-link" href="/articles/jsts/6"><div class="card-image"><img src="/assets/images/articles/jsts/6/5VEZE_btrUL7iGXPE_98Gb1t9Df3w0d2MBoYjZl0_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/6">—</span> reads</span></div><h2 data-site-title data-ko="NextJS + Prisma + PlanetScale 사용 방법" data-en="How to use NextJS + Prisma + PlanetScale">NextJS + Prisma + PlanetScale 사용 방법</h2><p>NextJS 프로젝트에 Prisma를 설정하고 PlanetScale 데이터베이스에 연결하는 방법, CLI 설치와 스키마 정의, db push까지 정리했습니다. English version included: how to use Next.js with Prisma</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[angular][google search console] 리디렉션 문제 해결 [angular][google search console] redirect issue seo angular github redirection error lighthouse custom url serializer 리디렉션 오류 검색 콘솔 javascript/typescript"><a class="card-link" href="/articles/jsts/92"><div class="card-image"><img src="/assets/images/articles/jsts/92/NKnVF_btsL3lLdYrZ_tUFgSGndzi0DJrGBBiTgOK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-04T12:27:35.490Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/jsts/92">—</span> reads</span></div><h2 data-site-title data-ko="[Angular][Google Search Console] 리디렉션 문제 해결" data-en="[Angular][Google Search Console] Redirect issue">[Angular][Google Search Console] 리디렉션 문제 해결</h2><p>Angular 앱을 GitHub에 호스팅할 때 Google Search Console에서 발생한 리디렉션 오류의 원인과 CustomUrlSerializer로 trailing slash를 붙여 해결하는 방법을 정리했습니다. English version inclu</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="vs code: javascript/typescript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리) vs code: remove unused imports in javascript and typescript (shortcut and on save) javascript typescript vscode unused imports shortcuts 사용하지 않는 import 제거 단축키 저장 시 자동 정리 javascript/typescript"><a class="card-link" href="/articles/jsts/58"><div class="card-image code-art"><span>JavaScript/TypeScript</span><strong>⌘</strong><small>FIELD NOTES / 2025</small></div><div class="card-body"><div class="meta"><span class="tag">JavaScript/TypeScript</span><time datetime="2025-02-03T11:30:15.625Z">2025년 2월 3일</time><span class="read-count"><span data-post-views="/articles/jsts/58">—</span> reads</span></div><h2 data-site-title data-ko="VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)" data-en="VS Code: Remove Unused Imports in JavaScript and TypeScript (Shortcut and On Save)">VS Code: JavaScript/TypeScript에서 사용하지 않는 import 제거하기 (단축키와 저장 시 자동 정리)</h2><p>VS Code에서 Shift+Alt+O로 import를 정리해 사용하지 않는 import를 제거하는 방법과 macOS 단축키, 명령 팔레트, 저장 시 코드 액션 설정을 정리했습니다. Use Shift+Alt+O to organize imports and rem</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

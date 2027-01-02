@@ -1,0 +1,9 @@
+Anime Pilot character — copyright (c) 2026 Andrew DiZenzo.
+Source: https://github.com/andrewtdiz/anime-pilot
+Revision: acd77b1dc71295ae664a1c0c40779b85bf34cda2
+MIT license: see LICENSE in this directory.
+
+The character is baked from the licensed upstream geometry, rig, animation and shading source using a browser-oriented Three.js modeling adapter. Upstream prompt/reference images are not included.
+
+Browser engine: Three.js 0.188.0 (MIT); bundled fflate (MIT).
+Baking only: three-bvh-csg / three-mesh-bvh (MIT), clipper-lib (Boost Software License 1.0).

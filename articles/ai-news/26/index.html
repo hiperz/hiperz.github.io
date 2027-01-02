@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고"><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/26/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정"><meta property="og:description" content="로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고"><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/26/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/26/cover.webp"><meta property="og:image:alt" content="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정"><meta property="article:published_time" content="2027-01-02T03:45:00.000Z"><meta property="article:modified_time" content="2027-01-02T04:02:52.000Z"><meta property="article:tag" content="Crayon Humans"><meta property="article:tag" content="3D 캐릭터"><meta property="article:tag" content="오픈소스"><meta property="article:tag" content="게임 에셋"><meta property="article:tag" content="애니메이션"><meta property="article:tag" content="GLB"><meta property="article:tag" content="VRM"><meta property="article:tag" content="LOD"><meta property="article:tag" content="3D character editor"><meta property="article:tag" content="open source"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정"><meta name="twitter:description" content="로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/26/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정","datePublished":"2027-01-02T03:45:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/26/","dateModified":"2027-01-02T04:02:52.000Z","description":"로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고","image":"https://hiperz.github.io/assets/images/articles/ai-news/26/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span>28 min read</span><span><b data-post-views="/articles/ai-news/26">—</b> reads</span></div><h1 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h1><p class="deck" data-site-title data-ko="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps" data-en="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정">Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps</p><div class="article-tags"><span>Crayon Humans</span><span>3D 캐릭터</span><span>오픈소스</span><span>게임 에셋</span><span>애니메이션</span><span>GLB</span><span>VRM</span><span>LOD</span><span>3D character editor</span><span>open source</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p><strong>Crayon Humans</strong>는 브라우저에서 도는 오픈소스 3D 캐릭터 에디터다. 소개만 읽고 넘기기 아쉬워서 로컬에서 직접 실행하고, 모델 데이터 파일까지 열어 토폴로지와 성능 수치를 재봤다. 결론부터 말하면 삼각형 메시 기반에 LOD 4단계와 공통 리그를 갖춘 구조이고, 애니메이션은 2,119개가 들어 있으며, 라이선스는 생각보다 챙길 게 많고, 익스포트 파일 실물은 아직 검증하지 못했다.</p>
+<p><img src="/assets/images/articles/ai-news/26/cover.webp" alt="3D 캐릭터 에디터 화면에서 캐릭터가 조깅하고 주변에 애니메이션 카드와 LOD 와이어프레임 버전이 떠 있는 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다. 실제 화면은 아래 캡처를 보라.</em></p>
+
+<h2>설치랄 게 없다</h2>
+<p>저장소는 <a href="https://github.com/hyp3rclaw/crayon-humans">github.com/hyp3rclaw/crayon-humans</a>, 2027년 1월 1일 공개됐다. 받아서 풀면 285MB인데, <code>package.json</code> 의존성이 0개라 <code>npm install</code> 자체가 필요 없다. 실행 전에 서버 코드를 확인했는데 <code>127.0.0.1</code>에만 바인딩하고, Host 헤더가 localhost 계열이 아니면 403을 내고, CSP로 외부 네트워크 연결을 막아둔다. 캐릭터가 브라우저 밖으로 나가지 않는 구조다.</p>
+<pre><code>PORT=18080 node serve.mjs</code></pre>
+<p>첫 화면에는 남성 베이스 캐릭터가 후디와 러닝쇼츠를 입고 실제로 렌더링돼 있었다. 프리셋 인물, 남녀 전환, 하단 애니메이션 바까지 바로 쓸 수 있는 상태였다.</p>
+
+<h2>에이전트 API로 직접 조작해봤다</h2>
+<p>이 도구가 재미있는 건 에이전트 조종 API가 문서화돼 있다는 점이다. <code>builder.labels()</code>로 이름 후보를 조회하고 <code>builder.do('kind:name', 값)</code>으로 실행한다. 실제로 근육 슬라이더를 +90으로 올리니 체중 표기가 67kg에서 68kg으로 바뀌었고, Jog 애니메이션을 재생하니 한 발 들린 러닝 포즈가 나왔다.</p>
+<p><img src="/assets/images/articles/ai-news/26/shot-02-muscle-jog.webp" alt="Crayon Humans에서 근육 슬라이더를 올린 캐릭터가 Jog 애니메이션을 재생하는 실제 테스트 캡처"></p>
+<p><em>실제 테스트 캡처. 후디에 가려 근육 변화는 뚜렷하지 않지만 수치와 체중 변화는 확인했다.</em></p>
+
+<h2>수치로 확인한 것</h2>
+<table>
+<thead><tr><th>항목</th><th>실측</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>애니메이션 클립</td><td>2,119개</td><td>문서는 2,113개라고 적음. CMU 1,316 / Rocketbox 434 / HOLD 207 / Mesh2Motion 160 / 자체 2</td></tr>
+<tr><td>LOD 1 (기본)</td><td>81k 삼각형, 16~25MB</td><td>익스포트 화면 표기</td></tr>
+<tr><td>LOD 3 (군중용)</td><td>12k 삼각형, 1~2MB</td><td>익스포트 화면 표기</td></tr>
+<tr><td>리그</td><td>193본, 얼굴 셰이프 52개</td><td>Unreal 마네킹 본 이름, 문서 기준</td></tr>
+<tr><td>커스터마이징</td><td>바디 슬라이더 68, 얼굴 디테일 132</td><td>문서 기준</td></tr>
+<tr><td>익스포트 포맷</td><td>GLB/FBX/USDZ/glTF/VRM/BVH/OBJ/STL/PLY</td><td>문서 기준, 실물 미검증</td></tr>
+</tbody>
+</table>
+<p><img src="/assets/images/articles/ai-news/26/shot-03-export.webp" alt="Crayon Humans 익스포트 화면에서 LOD 단계와 파일 크기, 크레딧 문구가 보이는 실제 테스트 캡처"></p>
+<p>LOD를 0부터 3까지 단계별로 뽑으면서 화면에 삼각형 수와 용량을 미리 보여주는 방식은, 게임에 넣기 전에 예산을 잡기 좋다. 관련 글: <a href="/articles/ai-news/25">GLB 파일 크기 줄이기 실측</a>.</p>
+
+<h2>모델 토폴로지: 데이터 파일을 열어 재봤다</h2>
+<p>메시는 쿼드가 아니라 <strong>삼각형 메시</strong>다. 편집기 코어 데이터(<code>site/q/male.core.json</code>)를 직접 열어 세어보니 남성 바디 원본은 정점 51,839개, 렌더용 정점 54,058개, 인덱스 310,488개로 <strong>삼각형 103,496개</strong>였다. 머티리얼은 머리·몸·몸통 3개 그룹으로 나뉘고, 위치는 u16 양자화, 본 인덱스와 웨이트는 정점당 4개씩 u8로 저장돼 있다. 즉 파일 크기를 줄이려고 정밀도를 낮춘 양자화 포맷을 쓴다.</p>
+<table>
+<thead><tr><th>부위 (남성, LOD 파일 실측)</th><th>LOD 0</th><th>LOD 1</th><th>LOD 2</th><th>LOD 3</th></tr></thead>
+<tbody>
+<tr><td>바디</td><td>42,596</td><td>23,785</td><td>8,168</td><td>2,856</td></tr>
+<tr><td>긴 머리</td><td>37,518</td><td>18,000</td><td>5,656</td><td>1,504</td></tr>
+<tr><td>짧은 머리</td><td>22,840</td><td>11,880</td><td>4,452</td><td>1,372</td></tr>
+<tr><td>수트 상의</td><td>15,000</td><td>4,000</td><td>1,800</td><td>799</td></tr>
+<tr><td>신발</td><td>2,700</td><td>1,600</td><td>560</td><td>180</td></tr>
+<tr><td>눈·치아·속눈썹·눈썹 등 얼굴 부위 합계</td><td>약 10,600</td><td>약 4,300</td><td>약 800</td><td>약 250</td></tr>
+</tbody>
+</table>
+<p>단위는 삼각형 수다. 여성 바디도 비슷해서 LOD 0이 41,087개, LOD 3이 2,712개였다. 주목할 점은 머리카락 비중이다. 긴 머리는 LOD 0에서 바디의 88%에 달하는 삼각형을 먹고, LOD 3에서도 바디의 절반을 넘는다. 군중 장면에서 캐릭터 수를 늘리려면 옷보다 헤어 선택이 먼저다. 얼굴 부위(혀·각막·눈 그림자 등)는 LOD 2~3에서 아예 빠지는 부위가 있어, 멀리서는 얼굴 디테일을 버리는 설계다.</p>
+<p>리그는 전 캐릭터 공통 스켈레톤이다. 코어 데이터의 본 목록은 187개였고, 문서는 움직이는 옷을 뺀 기준 193본(손가락 38본, 발가락 20본, 얼굴 27본, 헬퍼 28본, 헤어 38본 포함)이라고 적는다. 본 이름은 Unreal 마네킹 방식(<code>pelvis</code>, <code>spine_01</code>, <code>upperarm_l</code>)이라 Unity Humanoid·Mixamo 이름 대응표가 문서에 있다. 무릎·팔꿈치가 접힐 때 살이 꺼지는 것을 막는 헬퍼 본(twist/mid)이 따로 있어, 외부 애니메이션을 붙일 때는 헬퍼를 매 프레임 따라가게 해야 한다. 스킨 웨이트는 정점당 최대 4본이다.</p>
+<p>모프는 두 층이다. 바디 변형 타깃이 코어 데이터에 126개(플러스/마이너스 쌍이라 슬라이더로는 약 63개분) 들어 있고, 얼굴 표정은 ARKit 이름의 블렌드셰이프 52개에 동공 2개를 더한 54개다. 얼굴 셰이프는 LOD 0·1에만 있고 LOD 2·3에는 없다. 옷 아래 피부는 처음부터 잘라내서 옷을 뚫고 나오는 것을 막는 대신, 그 바디는 그 옷 전용이 된다.</p>
+<p>UV와 텍스처는 머리와 몸이 분리돼 있다. 피부 컬러·노멀·ORM 맵이 각각 있고, 해상도는 1K·2K·4K 세 단계로 준비돼 단계적으로 로딩한다. 옷 텍스처는 2K가 기본이고 4K 옵션은 약 10MB가 더 붙는다. 4K 맵 한 장은 GPU에서 비압축 기준 약 89MB(밉맵 포함 추정)라, 머리와 몸의 컬러·노멀·ORM 6장을 전부 4K로 올리면 이론상 500MB를 넘는다. 그래서 단계별 로딩이 선택이 아니라 필수인 구조다. 실제 GPU 메모리 사용량은 이번에 측정하지 못했다.</p>
+
+<h2>성능: 패키지 크기와 로딩 구조</h2>
+<p>받아서 풀면 285MB, 그중 웹 자산이 281MB다. 폴더별로는 텍스처 92MB, 카메라·얼굴 인식 자산 50MB, 메시 데이터 36MB, 천 재질 31MB, 의상 20MB 순이었다. 전부 한 번에 받는 게 아니라, 먼저 몸과 작은 텍스처와 애니메이션 몇 개로 사람을 띄우고, 그다음 슬라이더·얼굴 셰이프·LOD를, 마지막으로 선택한 디테일 메시와 선명한 피부·헤어·움직이는 옷을 불러오는 3단계 로딩이다. 애니메이션도 종류별로 필요할 때 불러온다. 무거운 계산은 웹 워커로 빼서 편집기가 멈추지 않게 했고, 천 시뮬레이션은 WebAssembly로 돈다.</p>
+<p>직접 실행한 환경은 헤드리스 소프트웨어 렌더링이라 프레임레이트 수치는 의미가 없어 적지 않는다. 그 환경에서는 에디터가 준비 상태까지 수십 초가 걸렸고, LOD 3 익스포트는 "Saving" 상태가 약 30초 이어졌다. 실 GPU 브라우저에서는 훨씬 빠를 것으로 보이지만, 그건 이번에 검증하지 못한 부분이다. 익스포트 파일 크기는 화면 표기 기준 LOD 1이 16~25MB, LOD 3이 1~2MB였고, 문서 표(후디 입은 남성 기준)는 LOD 0 202k 삼각형·27MB, LOD 1 87k·19MB, LOD 2 38k·5MB, LOD 3 12k·1.5MB다. 삼각형 수보다 텍스처가 파일 크기를 지배한다는 뜻이다.</p>
+<p>애니메이션 재생 자체는 가볍다. Jog 클립은 0.8초 루프였고, 슬라이더 조작과 재생 전환은 즉시 반영됐다. 다만 본이 193개에 헬퍼 본까지 매 프레임 계산하므로, 캐릭터를 수십 명 동시에 움직이는 장면의 CPU 비용은 별도로 재봐야 한다. 이번 테스트는 캐릭터 1명 기준이다.</p>
+
+<h2>라이선스 함정</h2>
+<p>여기가 핵심이다. "오픈소스니까 전부 자유롭게 상업 사용 가능"이라고 쓰면 틀린다.</p>
+<ul>
+<li><strong>코드</strong>는 Apache-2.0이다. 단 <strong>Blender 애드온만 GPL-3.0-or-later</strong>라 애드온 코드를 수정·재배포하면 GPL 조건이 붙는다.</li>
+<li><strong>익스포트한 캐릭터</strong>는 프로젝트 몫에 한해 <strong>CC BY 4.0</strong>이다. 게임 크레딧이나 영상 설명처럼 사람이 볼 수 있는 곳에 "Made with Crayon Humans by Crayon" 표기가 필요하다.</li>
+<li><strong>CMU 모션 1,316개</strong>는 게임 등 상업 제품에 쓸 수 있지만 <strong>모션 데이터 자체를 단독으로 재판매하는 것은 금지</strong>다. 애니메이션 팩으로 모아 팔면 안 된다.</li>
+<li><strong>HOLD 207개</strong>는 CC BY 4.0이라 RAI Institute·Boston Dynamics 크레딧을 게임 포함 모든 사본에 유지해야 한다. <strong>Rocketbox 434개</strong>는 MIT라 Microsoft 저작권 고지를 유지해야 한다.</li>
+<li>바디 원형은 MakeHuman(CC0) 기반이다. 완전 자체 제작은 아니다.</li>
+</ul>
+<p>정리하면 게임에 캐릭터와 애니메이션을 넣어 파는 것은 가능해 보이지만 크레딧 3종을 챙겨야 하고, 애니메이션만 따로 파는 것은 금지로 봐야 한다. 이건 파일 문구 확인이지 법률 검토가 아니니 실제 상업 출시 전에는 원 출처 조건을 다시 확인해야 한다.</p>
+
+<h2>확인 못 한 것</h2>
+<p>솔직히 구분해 둔다. 익스포트 화면에서 LOD 표기와 "Saving" 진행까지는 확인했지만, 헤드리스 환경에서 다운로드된 GLB 파일을 회수하지 못해 <strong>파일 무결성과 엔진 임포트는 미검증</strong>이다. README 스스로도 Unity·Unreal 애드온은 해당 프로그램에서 아직 실행해 보지 않았다고 밝힌다. 천 시뮬레이션, 사진에서 포즈 읽기, VRM 익스포트 실물, 실 GPU 프레임레이트도 이번 테스트 범위 밖이다.</p>
+
+
+<h2>체크리스트</h2>
+<ul>
+<li>로컬 실행은 의존성 없이 된다. 외부 연결 차단 구조도 확인했다.</li>
+<li>애니메이션은 문서보다 6개 많은 2,119개가 실측됐다.</li>
+<li>군중 장면에서는 옷보다 헤어가 삼각형 예산을 먼저 먹는다. 긴 머리는 LOD 3에서도 바디의 절반을 넘는다.</li>
+<li>텍스처가 파일 크기와 GPU 메모리를 지배한다. 4K 옵션은 클로즈업용으로만 켜라.</li>
+<li>상업 사용 시 CC BY 크레딧, HOLD 크레딧, Rocketbox 고지를 챙겨라.</li>
+<li>CMU 모션을 애니메이션 팩으로 재판매하지 마라.</li>
+<li>GLB 실물과 엔진 임포트는 직접 확인한 뒤에 판단하라.</li>
+</ul>
+<p>출처: <a href="https://github.com/hyp3rclaw/crayon-humans">Crayon Humans GitHub</a> (2027-01-02 직접 테스트, 로컬 실행 캡처 포함)</p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p><strong>Crayon Humans</strong> is an open-source 3D character editor that runs in the browser. Instead of just reading the intro, I ran it locally and opened its model data files to measure topology and performance. Short version: it is a triangle-mesh model with four LOD levels and one shared rig, it ships 2,119 animations, the licensing needs more care than expected, and I have not yet verified the exported files themselves.</p>
+<p><img src="/assets/images/articles/ai-news/26/cover.webp" alt="Illustration of a 3D character editor with a jogging character, animation cards, and LOD wireframe versions"></p>
+<p><em>Cover image is a generated illustration. See the real captures below.</em></p>
+
+<h2>There is nothing to install</h2>
+<p>The repo is <a href="https://github.com/hyp3rclaw/crayon-humans">github.com/hyp3rclaw/crayon-humans</a>, published January 1, 2027. It unpacks to 285MB, but <code>package.json</code> has zero dependencies, so <code>npm install</code> is not needed at all. I checked the server code before running it: it binds only to <code>127.0.0.1</code>, returns 403 for non-localhost Host headers, and uses CSP to block external network connections. Your character never leaves the browser.</p>
+<pre><code>PORT=18080 node serve.mjs</code></pre>
+<p>The first screen already showed a male base character rendered in a hoodie and running shorts, with presets, male/female switching, and an animation bar ready to use.</p>
+
+<h2>I drove it through the agent API</h2>
+<p>The interesting part is the documented agent API. You query name candidates with <code>builder.labels()</code> and execute with <code>builder.do('kind:name', value)</code>. Raising the muscle slider to +90 changed the displayed weight from 67kg to 68kg, and playing Jog produced a proper running pose.</p>
+<p><img src="/assets/images/articles/ai-news/26/shot-02-muscle-jog.webp" alt="Real test capture of Crayon Humans playing the Jog animation after raising the muscle slider"></p>
+<p><em>Real test capture. The hoodie hides the muscle change, but the numbers and weight changed.</em></p>
+
+<h2>What I measured</h2>
+<table>
+<thead><tr><th>Item</th><th>Measured</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>Animation clips</td><td>2,119</td><td>Docs say 2,113. CMU 1,316 / Rocketbox 434 / HOLD 207 / Mesh2Motion 160 / in-house 2</td></tr>
+<tr><td>LOD 1 (default)</td><td>81k triangles, 16–25MB</td><td>Export screen</td></tr>
+<tr><td>LOD 3 (crowds)</td><td>12k triangles, 1–2MB</td><td>Export screen</td></tr>
+<tr><td>Rig</td><td>193 bones, 52 face shapes</td><td>Unreal mannequin bone names, per docs</td></tr>
+<tr><td>Customization</td><td>68 body sliders, 132 face details</td><td>Per docs</td></tr>
+<tr><td>Export formats</td><td>GLB/FBX/USDZ/glTF/VRM/BVH/OBJ/STL/PLY</td><td>Per docs, files unverified</td></tr>
+</tbody>
+</table>
+<p><img src="/assets/images/articles/ai-news/26/shot-03-export.webp" alt="Real test capture of the Crayon Humans export screen showing LOD levels, file sizes, and the credit line"></p>
+<p>Exporting LOD 0–3 while previewing triangle counts and file sizes makes it easy to budget before putting a character in a game. Related: <a href="/articles/ai-news/25">How to Reduce GLB File Size</a>.</p>
+
+<h2>Model topology: I opened the data files and counted</h2>
+<p>The mesh is <strong>triangles, not quads</strong>. Opening the editor core data (<code>site/q/male.core.json</code>) and counting, the male body source has 51,839 vertices, 54,058 render vertices, and 310,488 indices, which is <strong>103,496 triangles</strong>. Materials split into three groups (head, body, torso), positions are u16-quantized, and bone indices and weights are stored as four u8 values per vertex. It is a quantized format that trades precision for file size.</p>
+<table>
+<thead><tr><th>Part (male, counted from LOD files)</th><th>LOD 0</th><th>LOD 1</th><th>LOD 2</th><th>LOD 3</th></tr></thead>
+<tbody>
+<tr><td>Body</td><td>42,596</td><td>23,785</td><td>8,168</td><td>2,856</td></tr>
+<tr><td>Long hair</td><td>37,518</td><td>18,000</td><td>5,656</td><td>1,504</td></tr>
+<tr><td>Short hair</td><td>22,840</td><td>11,880</td><td>4,452</td><td>1,372</td></tr>
+<tr><td>Suit top</td><td>15,000</td><td>4,000</td><td>1,800</td><td>799</td></tr>
+<tr><td>Shoes</td><td>2,700</td><td>1,600</td><td>560</td><td>180</td></tr>
+<tr><td>Face parts (eyes, teeth, lashes, brows, etc.)</td><td>~10,600</td><td>~4,300</td><td>~800</td><td>~250</td></tr>
+</tbody>
+</table>
+<p>Units are triangles. The female body is similar: 41,087 at LOD 0 and 2,712 at LOD 3. Note the hair share: long hair eats 88% as many triangles as the body at LOD 0, and more than half the body at LOD 3. For crowd scenes, hair choice matters before clothing. Some face parts (tongue, cornea, eye shadow) disappear entirely at LOD 2–3, so facial detail is dropped at distance by design.</p>
+<p>The rig is one shared skeleton for every character. The core data lists 187 bones; the docs say 193 without moving clothes, including 38 finger bones, 20 toe bones, 27 face bones, 28 helper bones, and 38 hair bones. Bone names follow the Unreal mannequin (<code>pelvis</code>, <code>spine_01</code>, <code>upperarm_l</code>), with a documented mapping to Unity Humanoid and Mixamo names. Helper bones (twist/mid) keep knees and elbows from caving in, and they must follow the main bones every frame when you attach outside animations. Skin weights are up to four bones per vertex.</p>
+<p>Morphs come in two layers. The core data holds 126 body deformation targets (plus/minus pairs, so roughly 63 sliders), and the face uses 52 ARKit-named blendshapes plus two pupil shapes, 54 in total. Face shapes exist only at LOD 0 and 1, not at LOD 2 and 3. Skin under clothes is cut away from the start so it never pokes through, which also means that body only fits that outfit.</p>
+<p>UVs and textures split head and body. Skin color, normal, and ORM maps come in 1K, 2K, and 4K tiers loaded progressively. Clothing textures default to 2K, and the 4K option adds about 10MB. One 4K map is roughly 89MB of GPU memory uncompressed with mipmaps (estimate), so six head/body maps at 4K would theoretically exceed 500MB. Progressive loading is not optional in this design. I did not measure actual GPU memory use.</p>
+
+<h2>Performance: package size and loading structure</h2>
+<p>Unpacked it is 285MB, of which 281MB is web assets. By folder: textures 92MB, camera and face-tracking assets 50MB, mesh data 36MB, fabric 31MB, clothing 20MB. It does not load all at once: first the body, small textures, and a few animations to show a person; then sliders, face shapes, and LODs; finally the chosen detail mesh, sharper skin, hair, and moving clothes. Animations load by category on demand. Heavy work runs in web workers so the editor stays responsive, and cloth simulation runs as WebAssembly.</p>
+<p>My test environment was headless software rendering, so frame-rate numbers would be meaningless and I am not reporting any. In that environment the editor took tens of seconds to become ready, and an LOD 3 export stayed in "Saving" for about 30 seconds. A real GPU browser should be far faster, but that is unverified here. Export sizes on screen were 16–25MB at LOD 1 and 1–2MB at LOD 3; the docs table (male in a hoodie) says LOD 0 is 202k triangles and 27MB, LOD 1 is 87k and 19MB, LOD 2 is 38k and 5MB, LOD 3 is 12k and 1.5MB. Textures dominate file size, not triangle count.</p>
+<p>Animation playback itself is light. The Jog clip is a 0.8-second loop, and slider changes and playback switching applied immediately. But with 193 bones plus helpers computed every frame, the CPU cost of dozens of characters moving at once needs separate measurement. This test used one character.</p>
+
+<h2>The license traps</h2>
+<p>This is the important part. "Open source, so everything is free for commercial use" would be wrong.</p>
+<ul>
+<li><strong>Code</strong> is Apache-2.0, except the <strong>Blender add-on, which is GPL-3.0-or-later</strong>. Modifying and redistributing that add-on carries GPL conditions.</li>
+<li><strong>Exported characters</strong> are <strong>CC BY 4.0</strong> for the project's share. You must show "Made with Crayon Humans by Crayon" somewhere humans can see it, such as game credits or a video description.</li>
+<li><strong>The 1,316 CMU motions</strong> can be used in commercial products like games, but <strong>reselling the motion data itself standalone is prohibited</strong>. Do not bundle them into an animation pack for sale.</li>
+<li><strong>The 207 HOLD clips</strong> are CC BY 4.0, so RAI Institute and Boston Dynamics credit must stay in every copy, games included. <strong>The 434 Rocketbox clips</strong> are MIT, so keep the Microsoft copyright notice.</li>
+<li>The body base comes from MakeHuman (CC0). It is not fully in-house.</li>
+</ul>
+<p>Putting characters and animations into a game you sell looks allowed, but you owe three kinds of credit, and selling animations alone should be treated as prohibited. This is a reading of the license files, not legal advice; re-check the original sources before a commercial release.</p>
+
+<h2>What I could not verify</h2>
+<p>To be clear about the limits: I saw the export screen, LOD labels, and a "Saving" state, but in the headless environment I could not retrieve the downloaded GLB, so <strong>file integrity and engine import are unverified</strong>. The README itself says the Unity and Unreal add-ons have not been run in those programs yet. Cloth simulation, photo-to-pose, VRM export files, and real-GPU frame rates were also outside this test.</p>
+
+
+<h2>Checklist</h2>
+<ul>
+<li>It runs locally with zero dependencies, and external connections are blocked by design.</li>
+<li>Animations measured 2,119, six more than the docs claim.</li>
+<li>In crowd scenes, hair eats the triangle budget before clothing. Long hair is over half the body even at LOD 3.</li>
+<li>Textures dominate file size and GPU memory. Use the 4K option only for close-ups.</li>
+<li>For commercial use, keep the CC BY credit, HOLD credit, and Rocketbox notice.</li>
+<li>Do not resell CMU motions as an animation pack.</li>
+<li>Verify the GLB files and engine import yourself before deciding.</li>
+</ul>
+<p>Source: <a href="https://github.com/hyp3rclaw/crayon-humans">Crayon Humans on GitHub</a> (hands-on test on 2027-01-02, with local run captures)</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gpt-6.3 astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 gpt-6.3 astra feels dumber? how to turn chatgpt memory off and on gpt-6.3 astra chatgpt 메모리 chatgpt memory openai codex ai 에이전트 ai news"><a class="card-link" href="/articles/ai-news/28"><div class="card-image"><img src="/assets/images/articles/ai-news/28/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/28">—</span> reads</span></div><h2 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h2><p>Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="glb 파일 크기 줄이기 실측: 32mb 캐릭터 모델을 3.4mb로, 범인은 폴리곤이 아니라 텍스처였다 how to reduce glb file size: shrinking a 32mb character model to 3.4mb with meshopt and webp glb 최적화 gltf meshopt draco ktx2 three.js 3d 모델링 게임 에셋 reduce glb file size ai news"><a class="card-link" href="/articles/ai-news/25"><div class="card-image"><img src="/assets/images/articles/ai-news/25/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T00:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/25">—</span> reads</span></div><h2 data-site-title data-ko="GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다" data-en="How to Reduce GLB File Size: Shrinking a 32MB Character Model to 3.4MB with Meshopt and WebP">GLB 파일 크기 줄이기 실측: 32MB 캐릭터 모델을 3.4MB로, 범인은 폴리곤이 아니라 텍스처였다</h2><p>AI로 만든 3D 캐릭터 GLB가 32MB라 웹 게임 로딩이 무거웠다. glTF Transform 4.5.1로 직접 뜯어 보니 89,353 삼각형보다 4096 PNG 텍스처 4장이 용량의 76%를 차지했다. Meshopt·Draco·WebP·리사이즈를 각각 측</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

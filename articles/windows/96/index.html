@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>무료 HTTPS 인증서 발급: Let&#39;s Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신) | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="무료 도메인을 만들었다면 다음은 HTTPS다. Let's Encrypt 무료 인증서를 Ubuntu에서는 certbot으로, Windows에서는 win-acme로 발급하는 방법, 자동 갱신 설정, Node.js 서버에 인증서를 적용하는 코드 예시, 포트 80/4"><link rel="canonical" href="https://hiperz.github.io/articles/windows/96/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)"><meta property="og:description" content="무료 도메인을 만들었다면 다음은 HTTPS다. Let's Encrypt 무료 인증서를 Ubuntu에서는 certbot으로, Windows에서는 win-acme로 발급하는 방법, 자동 갱신 설정, Node.js 서버에 인증서를 적용하는 코드 예시, 포트 80/4"><meta property="og:url" content="https://hiperz.github.io/articles/windows/96/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/windows/96/cover.webp"><meta property="og:image:alt" content="무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)"><meta property="article:published_time" content="2026-12-31T03:05:00.000Z"><meta property="article:modified_time" content="2026-12-31T03:05:00.000Z"><meta property="article:tag" content="Let's Encrypt"><meta property="article:tag" content="HTTPS"><meta property="article:tag" content="SSL 인증서"><meta property="article:tag" content="certbot"><meta property="article:tag" content="win-acme"><meta property="article:tag" content="홈서버"><meta property="article:tag" content="Node.js"><meta property="article:tag" content="자동 갱신"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)"><meta name="twitter:description" content="무료 도메인을 만들었다면 다음은 HTTPS다. Let's Encrypt 무료 인증서를 Ubuntu에서는 certbot으로, Windows에서는 win-acme로 발급하는 방법, 자동 갱신 설정, Node.js 서버에 인증서를 적용하는 코드 예시, 포트 80/4"><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/windows/96/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" aria-current="location" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)","datePublished":"2026-12-31T03:05:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/windows/96/","dateModified":"2026-12-31T03:05:00.000Z","description":"무료 도메인을 만들었다면 다음은 HTTPS다. Let's Encrypt 무료 인증서를 Ubuntu에서는 certbot으로, Windows에서는 win-acme로 발급하는 방법, 자동 갱신 설정, Node.js 서버에 인증서를 적용하는 코드 예시, 포트 80/4","image":"https://hiperz.github.io/assets/images/articles/windows/96/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/windows">Windows</a></div><header class="article-header"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-31T03:05:00.000Z">2026년 12월 31일</time><span>26 min read</span><span><b data-post-views="/articles/windows/96">—</b> reads</span></div><h1 data-site-title data-ko="무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)" data-en="Free HTTPS Certificates with Let's Encrypt: Windows and Ubuntu Setup with Automatic Renewal for a Home Server">무료 HTTPS 인증서 발급: Let&#39;s Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)</h1><p class="deck" data-site-title data-ko="Free HTTPS Certificates with Let's Encrypt: Windows and Ubuntu Setup with Automatic Renewal for a Home Server" data-en="무료 HTTPS 인증서 발급: Let's Encrypt로 집 서버에 자물쇠 붙이기 (Windows·Ubuntu 설정과 자동 갱신)">Free HTTPS Certificates with Let&#39;s Encrypt: Windows and Ubuntu Setup with Automatic Renewal for a Home Server</p><div class="article-tags"><span>Let&#39;s Encrypt</span><span>HTTPS</span><span>SSL 인증서</span><span>certbot</span><span>win-acme</span><span>홈서버</span><span>Node.js</span><span>자동 갱신</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p><a href="/articles/windows/95/">이전 글</a>에서 FreeDNS로 집 서버에 무료 도메인을 붙이는 방법을 정리했다. 도메인이 생겼으면 다음 단계는 <strong>HTTPS</strong>다. HTTP로 열어 둔 홈서버는 로그인 비밀번호와 사진, 파일이 암호화 없이 오간다. 다행히 인증서는 돈이 들지 않는다. <strong>Let's Encrypt</strong>가 무료로 발급해 주고, 갱신까지 자동화할 수 있다. 이 글은 Ubuntu와 Windows 양쪽에서 발급하는 방법과, Node.js 서버에 적용하는 예시까지 순서대로 정리한다. 2026년 12월 31일 기준으로 확인한 내용이다.</p>
+<p><img src="/assets/images/articles/windows/96/cover.webp" alt="밤의 집 서버와 공유기가 빛나는 초록 자물쇠 방패와 인증서 리본으로 보호되고, 암호화된 빛의 흐름이 밖의 스마트폰으로 이어지는 모습을 그린 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다.</em></p>
+
+<h2>먼저 알아둘 것: 인증서는 도메인 소유 증명이다</h2>
+<p>Let's Encrypt는 인증서를 발급하기 전에 "이 도메인이 정말 당신 것인가"를 확인한다. 대표적인 방식이 두 가지다.</p>
+<ul>
+<li><strong>HTTP-01 챌린지</strong>: 인증 기관이 <code>http://내도메인/.well-known/acme-challenge/...</code> 주소로 접속해 특정 파일을 확인한다. 즉 <strong>포트 80이 밖에서 열려 있어야</strong> 한다. 가장 간단하고 대부분의 홈서버가 이 방식을 쓴다.</li>
+<li><strong>DNS-01 챌린지</strong>: DNS에 TXT 레코드를 추가해 증명한다. 포트를 열지 않아도 되고 와일드카드 인증서도 가능하지만, DNS 서비스가 API나 수동 TXT 추가를 지원해야 한다. FreeDNS는 TXT 레코드 추가를 지원하므로 수동으로는 가능하지만, 자동 갱신까지 걸려면 번거롭다.</li>
+</ul>
+<p>인증서 유효기간은 90일이다. 짧아 보이지만 자동 갱신을 걸어 두면 신경 쓸 일이 없다. 오히려 짧은 유효기간이 보안 사고 시 피해를 줄인다.</p>
+<p>준비물은 이전 글에서 만든 도메인(예: <code>myhome.mooo.com</code>), 공유기 포트포워딩 권한, 그리고 서버 기기다. 도메인이 아직 없다면 <a href="/articles/windows/95/">무료 DNS 등록 글</a>부터 따라 하면 된다.</p>
+
+<h2>Ubuntu에서 발급하기: certbot</h2>
+<p>Ubuntu에서는 공식 도구인 certbot이 가장 무난하다.</p>
+<pre><code># 1) certbot 설치
+sudo apt update
+sudo apt install certbot
+
+# 2) 인증서 발급 (standalone 방식: certbot이 잠시 80포트를 직접 연다)
+sudo certbot certonly --standalone -d myhome.mooo.com</code></pre>
+<p>standalone 방식은 발급 순간에 certbot이 자체 웹서버를 띄워 챌린지에 응답한다. 그래서 발급 전에 포트 80을 쓰는 다른 서비스(웹서버 등)를 잠시 멈춰야 하고, 공유기에서 외부 80 → 서버 80 포트포워딩이 되어 있어야 한다. 이메일 입력과 약관 동의 후 성공하면 인증서가 아래 경로에 저장된다.</p>
+<pre><code>/etc/letsencrypt/live/myhome.mooo.com/fullchain.pem   # 인증서 체인
+/etc/letsencrypt/live/myhome.mooo.com/privkey.pem     # 개인 키 (절대 공유 금지)</code></pre>
+<p>이미 nginx나 Apache를 쓰고 있다면 플러그인이 설정까지 자동으로 해 준다.</p>
+<pre><code>sudo apt install python3-certbot-nginx
+sudo certbot --nginx -d myhome.mooo.com</code></pre>
+<h3>자동 갱신 확인</h3>
+<p>certbot 패키지는 systemd 타이머를 함께 설치해서 하루 두 번 갱신 필요 여부를 확인한다. 제대로 걸렸는지는 이렇게 확인한다.</p>
+<pre><code>systemctl list-timers | grep certbot
+sudo certbot renew --dry-run   # 실제 갱신 없이 테스트</code></pre>
+<p><code>--dry-run</code>이 성공하면 자동 갱신은 걱정하지 않아도 된다. 단, standalone 방식은 갱신 때도 포트 80이 비어 있어야 한다. 웹서버가 80을 상시 점유한다면 webroot 방식(<code>--webroot -w /var/www/html</code>)이나 nginx 플러그인 방식으로 바꾸는 편이 낫다.</p>
+
+<h2>Windows에서 발급하기: win-acme</h2>
+<p>Windows에서는 <strong>win-acme</strong>가 사실상 표준이다. IIS 연동이 강하지만, IIS 없이 파일로만 인증서를 받는 것도 된다.</p>
+<ol>
+<li><a href="https://www.win-acme.com/">win-acme 공식 사이트</a>에서 최신 버전을 내려받아 압축을 푼다. 설치 프로그램이 아니라 폴더에서 바로 실행하는 방식이다.</li>
+<li>관리자 권한 PowerShell에서 <code>wacs.exe</code>를 실행한다.</li>
+<li>메뉴에서 <strong>N: Create certificate (default settings)</strong>를 고르면 IIS 사이트 목록이 나온다. IIS를 쓰지 않는다면 <strong>M: Create certificate (full options)</strong>로 들어가 수동 입력(Manual input)에서 도메인을 적는다.</li>
+<li>검증 방식은 HTTP-01 중 <strong>self-hosting</strong>을 고른다. win-acme가 잠시 80포트를 열어 챌린지에 응답한다. 이때도 공유기 포트포워딩(외부 80 → 이 PC 80)과 Windows 방화벽 허용이 필요하다.</li>
+<li>저장 방식에서 <strong>PEM files</strong>를 선택하고 저장 폴더를 지정하면 <code>-chain.pem</code>, <code>-key.pem</code> 같은 파일이 생긴다. Node 서버는 이 파일을 읽으면 된다.</li>
+</ol>
+<p>win-acme는 인증서를 만들 때 <strong>작업 스케줄러에 자동 갱신 작업을 자동으로 등록</strong>한다. 매일 확인해서 만료가 가까워지면 알아서 갱신한다. 갱신 후 서버 재시작 같은 후처리가 필요하면 win-acme의 스크립트 실행 옵션으로 배치 파일이나 PowerShell을 걸어 둘 수 있다.</p>
+<p>주의할 점은 실행 위치다. win-acme 폴더를 옮기면 스케줄러 작업이 옛 경로를 가리켜 갱신이 조용히 실패한다. 처음부터 고정된 폴더(예: <code>C:\Tools\win-acme</code>)에 두고 옮기지 않는다.</p>
+
+<h2>Node.js 서버에 HTTPS 적용하기</h2>
+<p>인증서 파일을 받았으면 Node 서버에 붙이는 건 몇 줄이면 된다. 아래는 의존성 없는 기본 예시다.</p>
+<pre><code>import https from 'node:https';
+import fs from 'node:fs';
+
+const options = {
+  key: fs.readFileSync('/etc/letsencrypt/live/myhome.mooo.com/privkey.pem'),
+  cert: fs.readFileSync('/etc/letsencrypt/live/myhome.mooo.com/fullchain.pem'),
+};
+
+https.createServer(options, (req, res) =&gt; {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('HTTPS 동작 중');
+}).listen(443);</code></pre>
+<p>Windows라면 경로만 win-acme가 저장한 PEM 파일로 바꾸면 된다. 포트 443은 관리자 권한이 필요할 수 있으니, Linux에서는 <code>sudo</code>로 실행하거나 8443 같은 높은 포트로 열고 공유기에서 외부 443 → 내부 8443으로 포워딩하는 방법이 편하다.</p>
+<p>한 가지 함정: 인증서가 자동 갱신돼도 <strong>이미 떠 있는 Node 프로세스는 옛 인증서를 계속 쓴다.</strong> 갱신 후 서버를 재시작하거나, 인증서 파일을 감시해 다시 읽는 코드를 넣어야 한다. certbot에는 갱신 성공 시 실행할 명령을 거는 <code>--deploy-hook</code> 옵션이 있고, win-acme에도 스크립트 실행 옵션이 있으니 재시작 명령을 거기에 연결해 둔다.</p>
+<pre><code># Ubuntu: 갱신 성공 시 서비스 재시작
+sudo certbot renew --deploy-hook "systemctl restart myserver"</code></pre>
+
+<h2>포트와 방화벽 체크리스트</h2>
+<ul>
+<li><strong>발급·갱신에는 포트 80</strong>이 필요하다(HTTP-01 기준). 공유기에서 외부 80 → 서버 80으로 포워딩하고, 서버 방화벽(UFW, Windows 방화벽)에서도 허용한다.</li>
+<li><strong>서비스에는 포트 443</strong>을 연다. 외부 443 → 서버 443(또는 8443) 포워딩.</li>
+<li><strong>일부 인터넷 사업자는 80 포트를 막아 둔다.</strong> 발급이 계속 실패하면 사업자 차단인지, CGNAT 환경인지부터 확인한다. CGNAT이면 포트포워딩 자체가 안 되므로 <a href="/articles/windows/95/">이전 글</a>의 CGNAT 설명을 참고한다.</li>
+<li><strong>개인 키(privkey)는 비밀번호다.</strong> GitHub, 블로그, 스크린샷에 올리지 않는다. 파일 권한은 서버 실행 계정만 읽게 제한한다.</li>
+<li><strong>HTTP 접속은 HTTPS로 리다이렉트</strong>한다. 80 포트는 챌린지 응답과 리다이렉트 용도로만 남긴다.</li>
+</ul>
+
+<h2>자주 막히는 곳</h2>
+<ul>
+<li><strong>챌린지 실패 (Connection refused / timeout)</strong> — 포트 80 포워딩, 방화벽, 도메인이 현재 집 IP를 가리키는지(<code>nslookup</code>)를 순서대로 확인한다. DDNS 갱신이 멈춰 있으면 인증서 발급부터 막힌다.</li>
+<li><strong>발급은 됐는데 브라우저가 경고한다</strong> — 접속 주소의 도메인과 인증서 도메인이 같은지 본다. IP 주소로 접속하면 인증서와 이름이 달라 경고가 뜨는 게 정상이다.</li>
+<li><strong>90일 뒤 갑자기 만료</strong> — 자동 갱신이 조용히 실패한 경우다. certbot은 <code>certbot certificates</code>로 만료일을, win-acme는 작업 스케줄러의 마지막 실행 결과를 확인한다. 만료 30일 전부터 갱신을 시도하니, 한 달에 한 번 만료일만 봐도 사고를 막을 수 있다.</li>
+<li><strong>갱신됐는데 옛 인증서가 보인다</strong> — 서버 재시작을 안 한 경우다. 위의 deploy-hook/스크립트 연결을 확인한다.</li>
+</ul>
+<p>정리하면, 무료 도메인에 Let's Encrypt 인증서를 붙이는 데 드는 비용은 0원이고, 자동 갱신까지 걸면 유지보수도 거의 없다. 홈서버를 외부에 열 생각이라면 도메인 다음으로 이 설정을 권한다. 사진 백업처럼 개인 데이터가 오가는 서버일수록 HTTPS는 선택이 아니라 기본이다.</p>
+<p>이 글은 2026년 12월 31일 Let's Encrypt, certbot, win-acme 공식 문서를 확인해 정리했다. 화면과 명령 옵션은 버전에 따라 달라질 수 있다.</p>
+<ul>
+<li><a href="https://letsencrypt.org/">Let's Encrypt 공식 사이트</a></li>
+<li><a href="https://certbot.eff.org/">Certbot 공식 사이트</a></li>
+<li><a href="https://www.win-acme.com/">win-acme 공식 사이트</a></li>
+<li><a href="/articles/windows/95/">이전 글: 무료 DNS 등록 방법 (FreeDNS)</a></li>
+</ul>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>In the <a href="/articles/windows/95/">previous article</a> I covered giving a home server a free domain with FreeDNS. Once you have a domain, the next step is <strong>HTTPS</strong>. A home server exposed over plain HTTP sends passwords, photos, and files unencrypted. The good news: the certificate costs nothing. <strong>Let's Encrypt</strong> issues it for free, and renewal can be fully automated. This guide covers issuance on both Ubuntu and Windows, plus applying the certificate to a Node.js server. Checked as of December 31, 2026.</p>
+<p><img src="/assets/images/articles/windows/96/cover.webp" alt="Illustration of a home server and router at night protected by a glowing green padlock shield and certificate ribbon, with encrypted light streams reaching a smartphone outside"></p>
+<p><em>The cover image is an illustration created for this article.</em></p>
+
+<h2>First: a certificate proves you own the domain</h2>
+<p>Before issuing, Let's Encrypt verifies that the domain is really yours. Two challenge types matter here:</p>
+<ul>
+<li><strong>HTTP-01</strong>: the CA fetches a file from <code>http://yourdomain/.well-known/acme-challenge/...</code>. This means <strong>port 80 must be reachable from outside</strong>. It is the simplest option and what most home servers use.</li>
+<li><strong>DNS-01</strong>: you prove ownership with a TXT record. No open ports needed and wildcard certificates are possible, but your DNS provider must support TXT records. FreeDNS does, though automating renewal that way is cumbersome.</li>
+</ul>
+<p>Certificates are valid for 90 days. That sounds short, but with automatic renewal you never think about it, and short lifetimes limit damage if a key ever leaks.</p>
+<p>You need the domain from the previous article (for example <code>myhome.mooo.com</code>), router port-forwarding access, and the server device. No domain yet? Start with the <a href="/articles/windows/95/">free DNS article</a>.</p>
+
+<h2>Ubuntu: certbot</h2>
+<p>On Ubuntu, the official certbot tool is the safe choice.</p>
+<pre><code># 1) Install certbot
+sudo apt update
+sudo apt install certbot
+
+# 2) Issue a certificate (standalone: certbot briefly opens port 80 itself)
+sudo certbot certonly --standalone -d myhome.mooo.com</code></pre>
+<p>In standalone mode certbot runs its own temporary web server to answer the challenge, so stop anything else using port 80 during issuance, and make sure the router forwards external 80 to the server's 80. After entering an email and agreeing to the terms, the certificate lands here:</p>
+<pre><code>/etc/letsencrypt/live/myhome.mooo.com/fullchain.pem   # certificate chain
+/etc/letsencrypt/live/myhome.mooo.com/privkey.pem     # private key (never share)</code></pre>
+<p>Already running nginx or Apache? The plugins configure everything for you:</p>
+<pre><code>sudo apt install python3-certbot-nginx
+sudo certbot --nginx -d myhome.mooo.com</code></pre>
+<h3>Verify automatic renewal</h3>
+<p>The certbot package installs a systemd timer that checks twice a day whether renewal is due. Verify it:</p>
+<pre><code>systemctl list-timers | grep certbot
+sudo certbot renew --dry-run   # test without actually renewing</code></pre>
+<p>If the dry run succeeds, renewal is handled. One caveat: standalone mode needs port 80 free at renewal time too. If a web server owns port 80 permanently, switch to webroot mode (<code>--webroot -w /var/www/html</code>) or the nginx plugin.</p>
+
+<h2>Windows: win-acme</h2>
+<p>On Windows, <strong>win-acme</strong> is the de facto standard. It integrates well with IIS, but it can also just write certificate files without IIS.</p>
+<ol>
+<li>Download the latest release from the <a href="https://www.win-acme.com/">win-acme site</a> and unzip it. It runs from the folder; there is no installer.</li>
+<li>Run <code>wacs.exe</code> from an elevated PowerShell.</li>
+<li>Choose <strong>N: Create certificate (default settings)</strong> for IIS sites, or <strong>M: Create certificate (full options)</strong> and manual input to type the domain yourself.</li>
+<li>For validation, pick HTTP-01 with <strong>self-hosting</strong>: win-acme briefly opens port 80 to answer the challenge. Router forwarding (external 80 to this PC's 80) and a Windows Firewall allowance are required.</li>
+<li>For storage, choose <strong>PEM files</strong> and a folder. You get files like <code>-chain.pem</code> and <code>-key.pem</code>, which a Node server can read directly.</li>
+</ol>
+<p>win-acme <strong>registers a Task Scheduler job for automatic renewal</strong> when it creates the certificate. It checks daily and renews as expiry approaches. If the server must restart after renewal, attach a batch or PowerShell script through win-acme's script option.</p>
+<p>One warning: do not move the win-acme folder afterward. The scheduled task points at the original path, and moving it makes renewal fail silently. Put it somewhere permanent, such as <code>C:\Tools\win-acme</code>, from the start.</p>
+
+<h2>Applying HTTPS to a Node.js server</h2>
+<p>With the certificate files in hand, wiring up Node takes a few lines:</p>
+<pre><code>import https from 'node:https';
+import fs from 'node:fs';
+
+const options = {
+  key: fs.readFileSync('/etc/letsencrypt/live/myhome.mooo.com/privkey.pem'),
+  cert: fs.readFileSync('/etc/letsencrypt/live/myhome.mooo.com/fullchain.pem'),
+};
+
+https.createServer(options, (req, res) =&gt; {
+  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('HTTPS is working');
+}).listen(443);</code></pre>
+<p>On Windows, just point the paths at the PEM files win-acme saved. Port 443 may need elevated privileges; on Linux either run with <code>sudo</code> or listen on a high port such as 8443 and forward external 443 to internal 8443 on the router.</p>
+<p>One trap: even after automatic renewal, <strong>a running Node process keeps serving the old certificate</strong>. Restart the server after renewal, or watch the files and reload them. certbot has a <code>--deploy-hook</code> option that runs a command after successful renewal, and win-acme has its script option; connect your restart command to one of those.</p>
+<pre><code># Ubuntu: restart the service after a successful renewal
+sudo certbot renew --deploy-hook "systemctl restart myserver"</code></pre>
+
+<h2>Ports and firewall checklist</h2>
+<ul>
+<li><strong>Issuance and renewal need port 80</strong> (HTTP-01). Forward external 80 to the server's 80 and allow it in the server firewall (UFW or Windows Firewall).</li>
+<li><strong>The service needs port 443.</strong> Forward external 443 to the server's 443 (or 8443).</li>
+<li><strong>Some ISPs block port 80.</strong> If issuance keeps failing, check for ISP blocking or a CGNAT connection. Behind CGNAT, port forwarding cannot work at all; see the CGNAT section in the <a href="/articles/windows/95/">previous article</a>.</li>
+<li><strong>The private key is a password.</strong> Never post it on GitHub, a blog, or a screenshot, and restrict file permissions to the account running the server.</li>
+<li><strong>Redirect HTTP to HTTPS.</strong> Keep port 80 only for challenge responses and redirects.</li>
+</ul>
+
+<h2>Common sticking points</h2>
+<ul>
+<li><strong>Challenge fails (connection refused / timeout)</strong> — check port 80 forwarding, the firewall, and whether the domain currently points at your home IP (<code>nslookup</code>). If DDNS updates have stopped, issuance fails first.</li>
+<li><strong>Issued, but the browser still warns</strong> — make sure the domain in the address bar matches the certificate. Connecting by IP address legitimately triggers a name-mismatch warning.</li>
+<li><strong>Expired after 90 days</strong> — automatic renewal failed silently. Check expiry with <code>certbot certificates</code>, or the scheduled task's last run result for win-acme. Renewal attempts start 30 days before expiry, so glancing at the expiry date monthly prevents surprises.</li>
+<li><strong>Renewed, but the old certificate still shows</strong> — the server was not restarted. Check the deploy-hook or script connection above.</li>
+</ul>
+<p>In short, attaching a Let's Encrypt certificate to a free domain costs nothing, and with automatic renewal the maintenance is near zero. If you plan to expose a home server, this is the setup I recommend right after the domain. For a server carrying personal data such as photo backups, HTTPS is not optional; it is the baseline.</p>
+<p>This article was checked against the Let's Encrypt, certbot, and win-acme documentation on December 31, 2026. Screens and command options may vary by version.</p>
+<ul>
+<li><a href="https://letsencrypt.org/">Let's Encrypt official site</a></li>
+<li><a href="https://certbot.eff.org/">Certbot official site</a></li>
+<li><a href="https://www.win-acme.com/">win-acme official site</a></li>
+<li><a href="/articles/windows/95/">Previous article: Free DNS with FreeDNS</a></li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="무료 dns 등록 방법: freedns(afraid.org)로 집 서버 도메인 만들고 ip 자동 갱신하기 free dns with freedns (afraid.org): a home server domain with automatic ip updates on linux and windows freedns afraid.org ddns 동적 dns 홈서버 포트포워딩 linux cron windows 작업 스케줄러 무료 도메인 windows"><a class="card-link" href="/articles/windows/95"><div class="card-image"><img src="/assets/images/articles/windows/95/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-30T07:55:00.000Z">2026년 12월 30일</time><span class="read-count"><span data-post-views="/articles/windows/95">—</span> reads</span></div><h2 data-site-title data-ko="무료 DNS 등록 방법: FreeDNS(afraid.org)로 집 서버 도메인 만들고 IP 자동 갱신하기" data-en="Free DNS with FreeDNS (afraid.org): A Home Server Domain with Automatic IP Updates on Linux and Windows">무료 DNS 등록 방법: FreeDNS(afraid.org)로 집 서버 도메인 만들고 IP 자동 갱신하기</h2><p>집 인터넷은 공인 IP가 바뀌어서 도메인을 고정하기 어렵다. 무료 동적 DNS 서비스 FreeDNS(afraid.org)에 가입해 서브도메인을 만들고 A 레코드를 등록하는 단계부터, Linux cron과 Windows 작업 스케줄러로 IP를 주기적으로 자동 갱</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="windows ftp 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정 windows ftp server login works but directory listing fails: fix 425 and passive mode ports windows ftp server 425 cannot open data connection ftp passive mode iis ftp firewall support ftps ftp 서버 수동 모드 425 오류 방화벽 포트 windows"><a class="card-link" href="/articles/windows/94"><div class="card-image"><img src="/assets/images/articles/windows/94/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-26T00:00:00.000Z">2026년 12월 26일</time><span class="read-count"><span data-post-views="/articles/windows/94">—</span> reads</span></div><h2 data-site-title data-ko="Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정" data-en="Windows FTP Server Login Works but Directory Listing Fails: Fix 425 and Passive Mode Ports">Windows FTP 서버 로그인만 되고 목록이 안 뜰 때: 425 오류와 수동 모드 포트 설정</h2><p>Windows IIS FTP 서버에서 로그인은 되지만 폴더 목록이 안 뜨고 425 Cannot open data connection 오류가 날 때, 수동 모드 데이터 포트 범위를 IIS·Windows 방화벽·라우터에 똑같이 설정하는 방법과 FTPS 주의점을 정</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="gethelpcmd officescrubscenario: 명령줄로 microsoft 365 제거하기 gethelpcmd officescrubscenario: uninstall microsoft 365 from the command line gethelpcmd officescrubscenario uninstall microsoft 365 office removal tool sara command line microsoft 365 제거 오피스 제거 명령줄 windows"><a class="card-link" href="/articles/windows/93"><div class="card-image"><img src="/assets/images/articles/windows/93/cover.svg" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">Windows</span><time datetime="2026-12-25T07:47:00.000Z">2026년 12월 25일</time><span class="read-count"><span data-post-views="/articles/windows/93">—</span> reads</span></div><h2 data-site-title data-ko="GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기" data-en="GetHelpCmd OfficeScrubScenario: Uninstall Microsoft 365 from the Command Line">GetHelpCmd OfficeScrubScenario: 명령줄로 Microsoft 365 제거하기</h2><p>SaRA가 폐지됐습니다. GetHelpCmd OfficeScrubScenario로 Microsoft 365와 Office 2024/2021을 관리자 권한 명령 프롬프트에서 제거하는 방법, 버전 스위치와 결과 코드를 정리했습니다. English version i</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

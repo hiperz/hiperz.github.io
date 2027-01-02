@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="GitHub에서 화제인 azakhary/humanoit과 0x0funky/agent-sprite-forge를 공식 저장소 기준으로 조사했다. Humanoit은 몸·얼굴 조형, 가닥 단위 헤어 그루밍, 2D 패턴 옷 제작을 브라우저 한 탭에 모은 오픈소스 3D "><link rel="canonical" href="https://hiperz.github.io/articles/ai-news/13/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교"><meta property="og:description" content="GitHub에서 화제인 azakhary/humanoit과 0x0funky/agent-sprite-forge를 공식 저장소 기준으로 조사했다. Humanoit은 몸·얼굴 조형, 가닥 단위 헤어 그루밍, 2D 패턴 옷 제작을 브라우저 한 탭에 모은 오픈소스 3D "><meta property="og:url" content="https://hiperz.github.io/articles/ai-news/13/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/ai-news/13/cover.webp"><meta property="og:image:alt" content="Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교"><meta property="article:published_time" content="2026-12-28T05:35:00.000Z"><meta property="article:modified_time" content="2026-12-28T05:46:09.000Z"><meta property="article:tag" content="Humanoit"><meta property="article:tag" content="Agent Sprite Forge"><meta property="article:tag" content="GitHub"><meta property="article:tag" content="오픈소스"><meta property="article:tag" content="3D 캐릭터"><meta property="article:tag" content="2D 스프라이트"><meta property="article:tag" content="AI 게임 개발"><meta property="article:tag" content="agentic AI"><meta property="article:tag" content="Three.js"><meta property="article:tag" content="Godot"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교"><meta name="twitter:description" content="GitHub에서 화제인 azakhary/humanoit과 0x0funky/agent-sprite-forge를 공식 저장소 기준으로 조사했다. Humanoit은 몸·얼굴 조형, 가닥 단위 헤어 그루밍, 2D 패턴 옷 제작을 브라우저 한 탭에 모은 오픈소스 3D "><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/ai-news/13/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" aria-current="location" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교","datePublished":"2026-12-28T05:35:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/ai-news/13/","dateModified":"2026-12-28T05:46:09.000Z","description":"GitHub에서 화제인 azakhary/humanoit과 0x0funky/agent-sprite-forge를 공식 저장소 기준으로 조사했다. Humanoit은 몸·얼굴 조형, 가닥 단위 헤어 그루밍, 2D 패턴 옷 제작을 브라우저 한 탭에 모은 오픈소스 3D ","image":"https://hiperz.github.io/assets/images/articles/ai-news/13/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/ai-news">AI News</a></div><header class="article-header"><div class="meta"><span class="tag">AI News</span><time datetime="2026-12-28T05:35:00.000Z">2026년 12월 28일</time><span>35 min read</span><span><b data-post-views="/articles/ai-news/13">—</b> reads</span></div><h1 data-site-title data-ko="Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교" data-en="Humanoit vs Agent Sprite Forge: Browser 3D Character Editor and AI Agent 2D Sprite Workshop">Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교</h1><p class="deck" data-site-title data-ko="Humanoit vs Agent Sprite Forge: Browser 3D Character Editor and AI Agent 2D Sprite Workshop" data-en="Humanoit와 Agent Sprite Forge: 브라우저 3D 캐릭터 편집기와 AI 에이전트 2D 스프라이트 공방 비교">Humanoit vs Agent Sprite Forge: Browser 3D Character Editor and AI Agent 2D Sprite Workshop</p><div class="article-tags"><span>Humanoit</span><span>Agent Sprite Forge</span><span>GitHub</span><span>오픈소스</span><span>3D 캐릭터</span><span>2D 스프라이트</span><span>AI 게임 개발</span><span>agentic AI</span><span>Three.js</span><span>Godot</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>게임 캐릭터를 만드는 도구가 두 방향에서 동시에 가벼워지고 있다. 하나는 <strong>Humanoit</strong>이다. 몸과 얼굴을 조형하고, 머리카락을 가닥 단위로 다듬고, 2D 패턴으로 옷을 꿰매 입히는 일을 브라우저 한 탭에서 한다. 다른 하나는 <strong>Agent Sprite Forge</strong>다. AI 에이전트에게 말로 요청하면 2D 캐릭터와 동작, 맵, 심지어 브라우저에서 플레이할 수 있는 게임까지 만들어 준다. 둘 다 GitHub에서 빠르게 별을 모으고 있고, 둘 다 코드 라이선스는 MIT다. 그런데 정작 중요한 주의점은 같다. <strong>MIT가 덮는 것은 코드이지, 그 도구로 만든 결과물 전부가 아니다.</strong></p>
+<p><img src="/assets/images/articles/ai-news/13/cover.webp" alt="왼쪽에서는 3D 캐릭터 편집 화면과 옷 패턴 패널, 재봉틀이 보이고 오른쪽에서는 같은 캐릭터가 픽셀아트 스프라이트 프레임과 작은 2D 게임 맵으로 변해 있으며 AI 로봇이 붓으로 스프라이트를 벼리는 삽화"></p>
+<p><em>표지 이미지는 설명을 위해 생성한 삽화다. 두 프로젝트의 실제 화면이 아니다.</em></p>
+<p>이 글은 2026년 12월 28일 두 공식 저장소를 확인해 정리했다. 확인 시점 별 수는 Humanoit이 약 8,306개, Agent Sprite Forge가 약 9,432개였다. 별 수는 관심도의 지표일 뿐 완성도의 보증은 아니다. 특히 Humanoit은 2026년 12월 15일에 공개된 아주 새 프로젝트다.</p>
+
+<h2>한눈에 비교</h2>
+<table>
+<thead><tr><th>항목</th><th>Humanoit</th><th>Agent Sprite Forge</th></tr></thead>
+<tbody>
+<tr><td>저장소</td><td><a href="https://github.com/azakhary/humanoit">azakhary/humanoit</a></td><td><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a></td></tr>
+<tr><td>무엇인가</td><td>브라우저 기반 오픈소스 3D 캐릭터 편집기</td><td>AI 에이전트용 스킬 모음. 요청을 2D 게임 아트로 변환</td></tr>
+<tr><td>결과물</td><td>조형·헤어·옷·애니메이션을 갖춘 3D 캐릭터, GLB/OBJ 내보내기</td><td>스프라이트 시트·프레임, 맵, 아이콘·소품·효과, 플레이 가능한 HTML 게임</td></tr>
+<tr><td>실행 환경</td><td>데스크톱 Chrome/Edge, 호스팅 편집기 또는 Node.js 22.12 이상 로컬 실행</td><td>Claude Code, Codex, Grok, Antigravity 중 하나. Python 도구 포함</td></tr>
+<tr><td>AI 필요 여부</td><td>편집 자체는 사람이 직접 조작. MCP로 어시스턴트 연결 가능</td><td>필수. 이미지/영상 생성은 사용자가 로그인한 AI 구독이 담당</td></tr>
+<tr><td>라이선스</td><td>원본 코드·문서·텍스처 맵 3종 MIT. 캐릭터 에셋은 별도 약관</td><td>코드·문서 MIT. 생성물은 각 AI 제공자 약관 적용</td></tr>
+</tbody>
+</table>
+
+<h2>Humanoit: MetaHuman, Ornatrix, Marvelous Designer를 한 탭에</h2>
+<p>Humanoit의 README는 자기 위치를 세 가지 유명 도구로 설명한다. 몸과 얼굴 컨트롤은 <strong>MetaHuman Creator</strong>, 가닥 단위 헤어 그루밍은 <strong>Ornatrix</strong>, 패턴 기반 옷 제작은 <strong>Marvelous Designer</strong>를 떠올리게 하고, 그 워크플로를 하나의 오픈소스 3D 편집기에 모았다는 것이다. 만든 사람은 Avetis Zakharyan으로, 혼자 만들었다고 밝히고 있다. 편집기는 Three.js 기반이며 데스크톱 Chrome과 Edge를 대상으로 한다.</p>
+<ul>
+<li><strong>몸·얼굴 조형</strong>: 파라미터와 마커로 비율과 얼굴 특징을 조정한다. 코끝을 끌고 Shift를 눌러 깊이를 바꾸는 식이다. 표정 프리셋으로 결과를 확인할 수 있고, 애니메이션 템플릿으로 스타일라이즈드 캐릭터도 만들 수 있다.</li>
+<li><strong>헤어 그루밍</strong>: 헤어스타일을 고른 뒤 가닥 단위로 빗고 자르고 색을 입힌다. Tint 브러시로 특정 가닥 뭉치에 포인트 컬러를 넣는 식이다.</li>
+<li><strong>옷 제작</strong>: 라이브러리에서 옷을 추가하고 2D 패턴 패널을 편집해 꿰맨 뒤, 천이 몸에 떨어지는 모습을 시뮬레이션으로 확인한다. 몸 비율을 바꾼 뒤 핏을 다시 확인할 수 있어 앱 사이를 오갈 필요가 없다는 것이 핵심 주장이다.</li>
+<li><strong>애니메이션과 측정</strong>: 애니메이션 라이브러리에서 Idle 같은 동작을 재생하고 특정 프레임을 고정해 포즈를 편집할 수 있다. 손가락 길이 같은 신체 측정과 와이어프레임 확인도 들어 있다.</li>
+<li><strong>내보내기</strong>: 편집 가능한 <code>.humanoit</code> 프로젝트, 리깅된 GLB, 애니메이션 리그 GLB, OBJ 표면 모델, 측정 CSV, 뷰포트 PNG, 캐릭터 시트 PNG를 지원한다.</li>
+<li><strong>MCP 연결</strong>: 로컬 MCP 서버가 있어 AI 어시스턴트가 편집기를 조작하는 방향도 열려 있다.</li>
+</ul>
+<h3>사용법</h3>
+<p>가장 빠른 길은 호스팅 편집기 <a href="https://humanoit.dev">humanoit.dev</a>를 데스크톱 Chrome이나 Edge에서 여는 것이다. 로컬 실행은 Node.js 22.12 이상에서 다음 순서다.</p>
+<pre><code>git clone https://github.com/azakhary/humanoit.git
+cd humanoit
+npm ci
+npm run setup:local
+npm run dev</code></pre>
+<p><code>setup:local</code>은 캐릭터 파일을 저장할 위치를 묻고, 게시자 약관을 보여 주고, 동의한 뒤 파일을 내려받아 검사한다. 처음 사용할 때 브라우저가 약 83MB의 캐릭터 데이터를 내려받는다. 로컬 미리보기는 Companion 없이 열리지만, 천 시뮬레이션 같은 네이티브 도구는 별도 로컬 프로그램인 <strong>Companion</strong>을 쓴다. 즉 완전히 가벼운 웹앱은 아니다.</p>
+<h3>장단점</h3>
+<ul>
+<li><strong>장점</strong>: 세 가지 전문 워크플로가 한 프로젝트 안에 있어 파일 이동 없이 조형부터 옷 핏 확인까지 이어진다. GLB/OBJ 내보내기가 있어 다른 3D 도구와 엔진으로 넘길 수 있다. 코드가 MIT라 포크와 개조가 자유롭다.</li>
+<li><strong>단점</strong>: 공개된 지 2주도 안 된 프로젝트라 안정 릴리스가 없고 버그와 호환성 변경을 각오해야 한다. 데스크톱 Chrome/Edge 전용이고, 첫 설정에서 큰 에셋을 내려받으며, 일부 기능은 Companion이 필요하다.</li>
+<li><strong>라이선스 주의</strong>: MIT는 원본 코드와 문서, Soft Porcelain v1 텍스처 맵 3종에 적용된다. 캐릭터 모델과 데이터, 그 밖의 아트워크는 별도 약관을 따른다. 내보낸 캐릭터를 상업용 게임에 넣기 전에 <code>LICENSES.md</code>와 사용한 에셋의 약관을 반드시 확인해야 한다.</li>
+</ul>
+
+<h2>Agent Sprite Forge: 말로 요청하면 2D 게임 아트가 된다</h2>
+<p>Agent Sprite Forge(이하 ASF)는 편집기가 아니라 <strong>에이전트 스킬 모음</strong>이다. Claude Code, Codex, Grok, Antigravity에 설치해 두고 말로 요청하면, 에이전트가 캐릭터 원화를 그리고 동작별 클립을 만들고, 결정적인 Python 도구가 배경 제거, 픽셀 격자 정렬, 크기, 색상, 타이밍, 발 미끄러짐 같은 후처리를 검사하고 고친 뒤 엔진용 파일로 포장한다. README의 표현대로라면 AI 구독 하나면 되고 API 키는 선택 사항이다. 단, Claude Code는 지휘는 잘하지만 그림을 그리지 못해 Codex 같은 파트너가 옆에 필요하다고 명시돼 있다.</p>
+<ul>
+<li><strong>한 장에서 전체 세트</strong>: 승인한 원화 한 장에서 idle, walk, run, attack, jump, hurt 동작을 만든다. HD 스타일과 픽셀 스타일 모두 가능하다.</li>
+<li><strong>말로 만드는 동작</strong>: 영상 클립이나 골격 없이, 이미지 모델이 키 드로잉과 중간 동작을 설계하는 방식도 있다.</li>
+<li><strong>맵과 게임</strong>: 충돌 정보가 있는 맵을 Tiled, Godot 4, LDtk용으로 내보내고, HD-2D 보스전, 깊이감 있는 횡스크롤, 걸어 다닐 수 있는 살아 있는 맵 같은 플레이 가능한 브라우저 게임(HTML 파일 하나)도 만든다.</li>
+<li><strong>진짜 픽셀</strong>: AI 그림을 하나의 격자에 맞춘 1x 스프라이트로 변환하는 픽셀 스타일 도구도 들어 있다.</li>
+<li><strong>내보내기</strong>: PNG 프레임과 타이밍 포함 시트, Aseprite, Godot 4, 웹용 WebM/MP4, 맵용 Tiled/LDtk, 플레이 페이지용 HTML을 지원한다.</li>
+</ul>
+<h3>사용법</h3>
+<p>Claude Code에서는 플러그인으로 설치한다.</p>
+<pre><code>claude plugin marketplace add 0x0funky/agent-sprite-forge --sparse .claude-plugin skills
+claude plugin install agent-sprite-forge@agent-sprite-forge
+python -m pip install "numpy&gt;=1.26" "Pillow&gt;=10.1" "scipy&gt;=1.11"</code></pre>
+<p>Codex, Grok, Antigravity에서는 저장소를 클론해 설치 스크립트를 실행한다.</p>
+<pre><code>git clone https://github.com/0x0funky/agent-sprite-forge.git
+cd agent-sprite-forge
+python -m pip install -r requirements.txt
+python tools/install_skills.py --apply --host codex</code></pre>
+<p>설치 후 새 세션을 열고 원하는 것을 말하면 된다. 예를 들어 <code>$generate2dsprite</code>로 캐릭터 원화를 세 장 보여 달라고 하고, 승인한 한 장을 <code>$video2dsprite</code>로 동작 세트로 바꿔 Godot용으로 내보내는 식이다. 클립 작업에는 ffmpeg 5.1 이상, HD-2D 전투와 횡스크롤에는 Blender 4.2 이상이 필요할 수 있다. 둘 다 무료다. README에는 한국어 문서도 포함돼 있다.</p>
+<h3>장단점</h3>
+<ul>
+<li><strong>장점</strong>: 그림 실력이 없어도 승인 절차를 거치며 게임에 바로 넣을 수 있는 형태로 결과물이 나온다. 후처리를 결정적 도구가 맡아 AI 그림 특유의 흔들림과 격자 어긋남을 잡아 준다. 엔진 내보내기 범위가 넓고, 한국어 README가 있다.</li>
+<li><strong>단점</strong>: 결과 품질과 속도는 사용하는 AI 구독과 모델에 좌우된다. README의 비교표에서도 같은 동작 하나에 구성에 따라 13분에서 101분까지 걸렸다. 손과 얼굴은 도구가 판단하지 못하니 사람이 직접 봐야 하고, 플레이 페이지는 엔진 프로젝트가 아니라 웹 페이지이며 검증 환경도 제한적이라고 스스로 밝히고 있다.</li>
+<li><strong>라이선스 주의</strong>: MIT는 저장소 코드와 문서에만 적용되고, 생성한 그림과 영상은 각 AI 제공자의 약관을 따른다. 소유하지 않은 캐릭터나 인물을 따라 그리게 하거나 프롬프트로 재현하지 말라는 경고도 README에 있다. 상업용 게임에 쓸 그림은 제공자 약관의 상업 이용 조건을 먼저 확인해야 한다.</li>
+</ul>
+
+<h2>둘은 경쟁이 아니라 서로 다른 층이다</h2>
+<p>Humanoit은 사람이 직접 만지는 3D 캐릭터 제작 도구이고, ASF는 에이전트에게 맡기는 2D 아트 파이프라인이다. 3D 게임의 주인공을 세밀하게 빚고 싶다면 Humanoit, 2D 게임의 스프라이트와 맵을 빠르게 양산하고 싶다면 ASF가 맞다. 흥미로운 접점도 있다. Humanoit에는 MCP가 있고 ASF는 에이전트 스킬이라, 둘 다 캐릭터 제작이 에이전트 워크플로 안으로 들어가는 흐름을 보여 준다. 코드만으로 캐릭터를 만드는 <a href="/articles/ai-news/11/">anime-pilot 리뷰</a>에서 본 방향과도 이어진다. 그 캐릭터로 만든 게임은 <a href="/games/anime-pilot/">Anime Pilot Runner</a>에서 플레이할 수 있다.</p>
+<h2>실제로 게임 만들어 본 후기</h2>
+<p>조사만으로 끝내지 않고 Agent Sprite Forge로 게임을 만들어 블로그에 올렸다. Humanoit은 실행하지 않았고, 약관 때문에 게임 제작에서 제외했다.</p>
+<p><strong>Agent Sprite Forge → <a href="/games/sprite-forge-arena/">Sprite Forge Arena</a></strong>. 이미지 생성 라우트(Codex·Grok 등 CLI나 API 키)가 없는 환경이라, ASF의 codeart2d 스킬로 PixelSpec을 렌더링했다. 기사 16프레임(idle·walk·run·jump·fall·attack 3연타·hurt), 슬라임과 박쥐 변형, 젬까지 네 종을 <code>render_pixelspec.py --strict-qc</code>로 뽑았고 전부 strict QC를 통과했다. 도중에 QC가 실제로 반려해 대각선 두께와 검 길이를 고쳐야 했는데, 이게 오히려 신뢰가 갔다. 그림을 못 그리는 환경에서도 결정적 후처리와 검사가 파이프라인의 뼈대라는 걸 확인했다. 스프라이트는 code-drawn이라 이미지 모델 약관 이슈가 없고 캐릭터는 전부 오리지널이다. 게임은 웨이브 아레나로, 3연타 콤보와 밟기, 젬 자석 수집이 된다.</p>
+<p><strong>Humanoit은 제외했다</strong>. 저장소와 라이선스 문서는 실제로 읽었지만 실행은 하지 못했다. 로컬 실행은 약 83MB 캐릭터 데이터 다운로드 전에 퍼블리셔 약관 동의를 요구했고, 캐릭터 모델·데이터는 MIT가 아니라 별도 약관이라 동의와 다운로드를 진행하지 않았다. 광고가 붙은 블로그 게임 페이지에 올리면 상업 사용으로 볼 여지가 있어, Humanoit으로 만든 게임은 게시하지 않기로 했다.</p>
+<h2>상업용으로 쓰기 전 체크리스트</h2>
+<ul>
+<li>Humanoit: 사용한 캐릭터 에셋과 텍스처의 약관을 <code>LICENSES.md</code>에서 확인했는가. 내보낸 GLB에 포함된 에셋까지 확인했는가.</li>
+<li>ASF: 그림을 생성한 AI 제공자의 상업 이용 약관을 확인했는가. 타인의 캐릭터를 재현한 결과물이 섞이지 않았는가.</li>
+<li>공통: 프로젝트가 새롭거나 빠르게 변하는 만큼, 작업 파일과 결과물을 백업하고 버전을 고정했는가.</li>
+<li>공통: 손, 얼굴, 옷 핏, 동작 타이밍처럼 도구가 판단하지 못하는 부분을 사람이 최종 검수했는가.</li>
+</ul>
+<h2>출처</h2>
+<ul>
+<li><a href="https://github.com/azakhary/humanoit">azakhary/humanoit 공식 저장소</a>와 README, 2026년 12월 28일 확인</li>
+<li><a href="https://humanoit.dev">Humanoit 호스팅 편집기</a>, 2026년 12월 28일 확인</li>
+<li><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge 공식 저장소</a>와 README, 2026년 12월 28일 확인</li>
+</ul>
+<p>조사는 공식 저장소와 문서 기준이며, 이후 Agent Sprite Forge로 실제로 게임을 만들어 본 후기를 위에 추가했다. Humanoit은 실행하지 않았고 약관 때문에 제외했다. 기능과 라이선스 조건은 빠르게 바뀔 수 있으니, 실제 사용 전에는 각 저장소의 최신 README와 라이선스 문서를 다시 확인하는 것이 좋다.</p>
+
+</div>
+
+<div data-article-lang="en" lang="en">
+
+<p>Game character tools are getting lighter from two directions at once. One is <strong>Humanoit</strong>: sculpt the body and face, groom hair strand by strand, and sew clothes from 2D patterns, all in one browser tab. The other is <strong>Agent Sprite Forge</strong>: ask an AI agent in words and get 2D characters, moves, maps, and even a playable browser game. Both are collecting GitHub stars quickly, and both are MIT-licensed. The important caveat is also the same for both: <strong>MIT covers the code, not everything you make with the tool.</strong></p>
+<p><img src="/assets/images/articles/ai-news/13/cover.webp" alt="Split illustration: on the left a 3D character editor screen with clothing pattern panels and a sewing machine, on the right the same character as pixel-art sprite frames and a small 2D game map while an AI robot forges sprites with a paintbrush"></p>
+<p><em>The cover image is a generated illustration, not a screenshot of either project.</em></p>
+<p>This post is based on the two official repositories checked on December 28, 2026. At check time Humanoit had about 8,306 stars and Agent Sprite Forge about 9,432. Star counts measure attention, not maturity. Humanoit in particular was published on December 15, 2026, so it is very new.</p>
+
+<h2>Side by side</h2>
+<table>
+<thead><tr><th>Item</th><th>Humanoit</th><th>Agent Sprite Forge</th></tr></thead>
+<tbody>
+<tr><td>Repository</td><td><a href="https://github.com/azakhary/humanoit">azakhary/humanoit</a></td><td><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge</a></td></tr>
+<tr><td>What it is</td><td>Open-source browser-based 3D character editor</td><td>Agent skills that turn requests into 2D game art</td></tr>
+<tr><td>Output</td><td>3D character with sculpting, hair, clothes and animation; GLB/OBJ export</td><td>Sprite sheets and frames, maps, icons, props, effects, playable HTML games</td></tr>
+<tr><td>Runs on</td><td>Desktop Chrome/Edge; hosted editor or local Node.js 22.12+</td><td>Claude Code, Codex, Grok or Antigravity, plus Python tools</td></tr>
+<tr><td>AI required</td><td>No for editing; MCP can connect an assistant</td><td>Yes. Your signed-in AI subscription paints and animates</td></tr>
+<tr><td>License</td><td>Original code, docs and three texture maps under MIT; character assets under separate terms</td><td>Code and docs under MIT; generated output under each AI provider's terms</td></tr>
+</tbody>
+</table>
+
+<h2>Humanoit: MetaHuman, Ornatrix and Marvelous Designer in one tab</h2>
+<p>Humanoit's README positions itself against three well-known tools: body and face controls like <strong>MetaHuman Creator</strong>, strand grooming like <strong>Ornatrix</strong>, and pattern-based clothing like <strong>Marvelous Designer</strong>, brought together in one open-source 3D editor. It was built by Avetis Zakharyan, who says he built it himself. The editor is based on Three.js and targets desktop Chrome and Edge.</p>
+<ul>
+<li><strong>Body and face sculpting</strong>: adjust proportions and facial features with parameters and markers, such as dragging the nose tip and holding Shift to change depth. Expression presets help check the result, and an anime template covers stylized characters.</li>
+<li><strong>Hair grooming</strong>: pick a hairstyle, then comb, trim and tint individual locks, for example adding accent streaks with the Tint brush.</li>
+<li><strong>Garment design</strong>: add clothes from the library, edit the 2D pattern panels, sew them together and simulate the drape. Change the body proportions and re-check the fit without moving files between apps.</li>
+<li><strong>Animation and measurement</strong>: play motions such as Idle from the animation library, freeze a frame to edit the pose, and measure things like finger length with a wireframe guide.</li>
+<li><strong>Export</strong>: editable <code>.humanoit</code> project, rigged GLB, animation-rig GLB, OBJ surface model, measurements CSV, viewport PNG and character-sheet PNG.</li>
+<li><strong>MCP</strong>: a local MCP server lets an AI assistant drive the editor.</li>
+</ul>
+<h3>How to use it</h3>
+<p>The fastest route is the hosted editor at <a href="https://humanoit.dev">humanoit.dev</a> in desktop Chrome or Edge. Locally, with Node.js 22.12 or newer:</p>
+<pre><code>git clone https://github.com/azakhary/humanoit.git
+cd humanoit
+npm ci
+npm run setup:local
+npm run dev</code></pre>
+<p><code>setup:local</code> asks where to save character files, shows the publisher terms, and downloads and checks the files after you agree. The browser downloads about 83 MB of character data on first use. The local preview opens without Companion, but native tools such as cloth simulation use a separate local program called <strong>Companion</strong>, so this is not a lightweight web app.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li><strong>Strengths</strong>: three professional workflows live in one project, from sculpting to fit checks, with GLB/OBJ export into other 3D tools and engines. The MIT code can be forked and modified freely.</li>
+<li><strong>Limits</strong>: the project is less than two weeks old with no stable release, so expect bugs and breaking changes. It needs desktop Chrome or Edge, downloads large assets on first setup, and some features need Companion.</li>
+<li><strong>License caveat</strong>: MIT covers the original code, documentation and three Soft Porcelain v1 texture maps. Character models, data and other artwork carry separate terms. Before putting an exported character into a commercial game, read <code>LICENSES.md</code> and the terms of every asset you used.</li>
+</ul>
+
+<h2>Agent Sprite Forge: ask in words, get 2D game art</h2>
+<p>Agent Sprite Forge (ASF) is not an editor but a set of <strong>agent skills</strong>. Install it into Claude Code, Codex, Grok or Antigravity and describe what you want. The agent paints a master still and per-action clips, then deterministic Python tools check and fix background removal, pixel-grid alignment, size, colors, timing and sliding feet before packaging everything for your engine. One AI subscription is enough and API keys are optional, but Claude Code directs well and cannot paint, so it needs a partner such as Codex beside it.</p>
+<ul>
+<li><strong>A whole set from one still</strong>: approve one picture and get idle, walk, run, attack, jump and hurt, in HD or pixel style.</li>
+<li><strong>Moves from words</strong>: the image model designs key drawings and in-betweens with no video clip and no skeleton.</li>
+<li><strong>Maps and games</strong>: maps with collision for Tiled, Godot 4 and LDtk, plus playable browser games as single HTML files: HD-2D boss battles, side-scrollers with real depth, and living maps you can walk through.</li>
+<li><strong>Real pixels</strong>: tools that turn AI pictures into true 1x sprites on one grid.</li>
+<li><strong>Exports</strong>: PNG frames and timed sheets, Aseprite, Godot 4, WebM/MP4 for the web, Tiled/LDtk for maps, and HTML for playable pages.</li>
+</ul>
+<h3>How to use it</h3>
+<p>In Claude Code, install it as a plugin:</p>
+<pre><code>claude plugin marketplace add 0x0funky/agent-sprite-forge --sparse .claude-plugin skills
+claude plugin install agent-sprite-forge@agent-sprite-forge
+python -m pip install "numpy&gt;=1.26" "Pillow&gt;=10.1" "scipy&gt;=1.11"</code></pre>
+<p>In Codex, Grok or Antigravity, clone and run the installer:</p>
+<pre><code>git clone https://github.com/0x0funky/agent-sprite-forge.git
+cd agent-sprite-forge
+python -m pip install -r requirements.txt
+python tools/install_skills.py --apply --host codex</code></pre>
+<p>Then open a new session and say what you want, for example asking <code>$generate2dsprite</code> for three takes of a master still and <code>$video2dsprite</code> to turn the approved one into a move set exported for Godot. Clips need ffmpeg 5.1 or newer, and HD-2D battles and side-scrollers may need Blender 4.2 or newer; both are free. The README is also available in Korean.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li><strong>Strengths</strong>: you do not need drawing skills, approval steps keep you in control, and deterministic post-processing fixes the wobble and grid drift typical of AI pictures. Engine export coverage is broad.</li>
+<li><strong>Limits</strong>: quality and speed depend on your AI subscription and model. In the README's own comparison, the same move took from 13 to 101 minutes depending on setup. Tools cannot judge hands and faces, so a human must inspect them, and playable pages are web pages rather than engine projects, tested in a limited environment.</li>
+<li><strong>License caveat</strong>: MIT covers the repository code and documentation, not what you generate. Pictures and videos are subject to the AI provider's terms, and the README warns not to trace or prompt for characters or people you do not own. Check the provider's commercial-use terms before shipping art in a paid game.</li>
+</ul>
+
+<h2>Not rivals, different layers</h2>
+<p>Humanoit is a hands-on 3D character tool; ASF is a delegated 2D art pipeline. Pick Humanoit to sculpt a 3D protagonist in detail, and ASF to produce 2D sprites and maps quickly. They also point the same way: Humanoit ships MCP and ASF is agent skills, so character creation is moving inside agent workflows. That connects to the direction in our <a href="/articles/ai-news/11/">anime-pilot review</a>, where a character is built entirely from code; the game made from it is playable as <a href="/games/anime-pilot/">Anime Pilot Runner</a>.</p>
+<h2>Hands-on: building a game with Agent Sprite Forge</h2>
+<p>Instead of stopping at research, we built a game with Agent Sprite Forge and published it on this blog. Humanoit was not run and was excluded from game production because of its terms.</p>
+<p><strong>Agent Sprite Forge → <a href="/games/sprite-forge-arena/">Sprite Forge Arena</a></strong>. With no image-generation route (no Codex/Grok CLI or API key) in this environment, we rendered PixelSpecs through ASF's codeart2d skill: a 16-frame knight (idle, walk, run, jump, fall, three-hit attack, hurt), slime and bat variants, and gems, all passing <code>render_pixelspec.py --strict-qc</code>. QC genuinely rejected early specs, forcing fixes to diagonal thickness and sword length, which built trust: even without a drawing model, deterministic post-processing and checks are the backbone of the pipeline. The sprites are code-drawn, so no image-model terms apply, and every character is original. The game is a wave arena with three-hit combos, stomping, and magnet gem collection.</p>
+<p><strong>Humanoit은 제외했다</strong>. 저장소와 라이선스 문서는 실제로 읽었지만 실행은 하지 못했다. 로컬 실행은 약 83MB 캐릭터 데이터 다운로드 전에 퍼블리셔 약관 동의를 요구했고, 캐릭터 모델·데이터는 MIT가 아니라 별도 약관이라 동의와 다운로드를 진행하지 않았다. 광고가 붙은 블로그 게임 페이지에 올리면 상업 사용으로 볼 여지가 있어, Humanoit으로 만든 게임은 게시하지 않기로 했다.</p>
+<h2>Checklist before commercial use</h2>
+<ul>
+<li>Humanoit: did you check the terms of the character assets and textures in <code>LICENSES.md</code>, including assets embedded in the exported GLB?</li>
+<li>ASF: did you check the commercial-use terms of the AI provider that generated the art, and is any output reproducing someone else's character?</li>
+<li>Both: are your project files and outputs backed up, with versions pinned, given how fast these projects change?</li>
+<li>Both: did a human do the final review of hands, faces, garment fit and motion timing, which the tools cannot judge?</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/azakhary/humanoit">azakhary/humanoit official repository</a> and README, checked December 28, 2026</li>
+<li><a href="https://humanoit.dev">Humanoit hosted editor</a>, checked December 28, 2026</li>
+<li><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky/agent-sprite-forge official repository</a> and README, checked December 28, 2026</li>
+</ul>
+<p>This post is based on the official repositories and documentation, with a hands-on section added after building a game with Agent Sprite Forge. Humanoit was not run and was excluded because of its terms. Features and license terms can change quickly, so re-check the latest README and license files before real use.</p>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="gpt-6.3 astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법 gpt-6.3 astra feels dumber? how to turn chatgpt memory off and on gpt-6.3 astra chatgpt 메모리 chatgpt memory openai codex ai 에이전트 ai news"><a class="card-link" href="/articles/ai-news/28"><div class="card-image"><img src="/assets/images/articles/ai-news/28/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:30:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/28">—</span> reads</span></div><h2 data-site-title data-ko="GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법" data-en="GPT-6.3 Astra Feels Dumber? How to Turn ChatGPT Memory Off and On">GPT-6.3 Astra가 멍청해졌다면 메모리부터 꺼보라는데, 실제로 끄는 법</h2><p>Epic Games CEO Tim Sweeney가 history를 끄니 GPT-6.3 Astra가 다시 똑똑해졌다고 했고, OpenAI Codex 리드 Thibault Sottiaux도 history가 행동에 영향을 준다고 인정했다. 소식글에는 정작 끄는 법이</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="trellis.3: 에이전트가 보고 고치는 3d 생성, 코드는 mit인데 가중치는 아직 없다 trellis.3: agent-driven 3d generation and editing, mit code but no weights yet trellis.3 microsoft 3d 생성 ai 에이전트 게임 에셋 image to 3d 3d generation open source ai news"><a class="card-link" href="/articles/ai-news/27"><div class="card-image"><img src="/assets/images/articles/ai-news/27/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T04:00:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/27">—</span> reads</span></div><h2 data-site-title data-ko="TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다" data-en="TRELLIS.3: Agent-Driven 3D Generation and Editing, MIT Code but No Weights Yet">TRELLIS.3: 에이전트가 보고 고치는 3D 생성, 코드는 MIT인데 가중치는 아직 없다</h2><p>Microsoft Research의 TRELLIS.3는 전체 형상 생성, 표면 정제, 국소 편집, 아웃페인팅, 파츠 합성을 하나의 3.88B 모델로 처리하겠다는 통합 3D 생성 모델이다. 논문과 프로젝트 페이지, MIT 라이선스 추론 코드는 공개됐지만 가중치는</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="crayon humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정 crayon humans tested: model topology, performance, 2,119 animations and license traps crayon humans 3d 캐릭터 오픈소스 게임 에셋 애니메이션 glb vrm lod 3d character editor open source ai news"><a class="card-link" href="/articles/ai-news/26"><div class="card-image"><img src="/assets/images/articles/ai-news/26/cover.webp" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">AI News</span><time datetime="2027-01-02T03:45:00.000Z">2027년 1월 2일</time><span class="read-count"><span data-post-views="/articles/ai-news/26">—</span> reads</span></div><h2 data-site-title data-ko="Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정" data-en="Crayon Humans Tested: Model Topology, Performance, 2,119 Animations and License Traps">Crayon Humans 직접 테스트: 모델 토폴로지와 성능 실측, 애니메이션 2,119개와 라이선스 함정</h2><p>로컬 브라우저에서 도는 오픈소스 3D 캐릭터 에디터 Crayon Humans를 직접 실행해봤다. 의존성 0개, 애니메이션 실측 2,119개, LOD 0~3 익스포트, 에이전트 조종 API까지 확인했다. 다만 익스포트 캐릭터는 CC BY 4.0 크레딧이 필요하고</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>

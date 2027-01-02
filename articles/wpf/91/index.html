@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때 | JUNA PAPA BLOG</title><meta name="robots" content="max-image-preview:large"><meta name="description" content="WPF에서 CommunityToolkit.Mvvm RelayCommand의 CanExecute 조건이 바뀌었는데도 버튼이 비활성으로 남는 이유와 NotifyCanExecuteChangedFor, NotifyCanExecuteChanged()로 해결하는 방법을 "><link rel="canonical" href="https://hiperz.github.io/articles/wpf/91/"><meta property="og:site_name" content="JUNA PAPA BLOG"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때"><meta property="og:description" content="WPF에서 CommunityToolkit.Mvvm RelayCommand의 CanExecute 조건이 바뀌었는데도 버튼이 비활성으로 남는 이유와 NotifyCanExecuteChangedFor, NotifyCanExecuteChanged()로 해결하는 방법을 "><meta property="og:url" content="https://hiperz.github.io/articles/wpf/91/"><meta property="og:type" content="article"><meta property="og:image" content="https://hiperz.github.io/assets/images/articles/wpf/91/cover.webp"><meta property="og:image:alt" content="[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때"><meta property="article:published_time" content="2026-12-28T00:00:00.000Z"><meta property="article:modified_time" content="2026-12-28T00:00:00.000Z"><meta property="article:tag" content="RelayCommand CanExecute not updating"><meta property="article:tag" content="NotifyCanExecuteChangedFor"><meta property="article:tag" content="CommunityToolkit.Mvvm"><meta property="article:tag" content="WPF button disabled"><meta property="article:tag" content="IRelayCommand"><meta property="article:tag" content="CanExecute 갱신"><meta property="article:tag" content="버튼 비활성화"><meta property="article:tag" content="WPF MVVM"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때"><meta name="twitter:description" content="WPF에서 CommunityToolkit.Mvvm RelayCommand의 CanExecute 조건이 바뀌었는데도 버튼이 비활성으로 남는 이유와 NotifyCanExecuteChangedFor, NotifyCanExecuteChanged()로 해결하는 방법을 "><meta name="twitter:image" content="https://hiperz.github.io/assets/images/articles/wpf/91/cover.webp"><link rel="alternate" type="application/rss+xml" title="JUNA PAPA BLOG RSS" href="/rss.xml"><link rel="icon" href="/favicon.ico"><meta name="google-adsense-account" content="ca-pub-5524200163344815"><meta name="color-scheme" content="light dark"><script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('jnpp-theme') || 'light';
+        const lang = localStorage.getItem('lang');
+        document.documentElement.lang =
+          lang === 'ko' || lang === 'en'
+            ? lang
+            : navigator.language.toLowerCase().startsWith('ko')
+              ? 'ko'
+              : 'en';
+      } catch {}
+    </script><link rel="stylesheet" href="/_astro/noto-sans-kr.BcNCmSN7.css"><link rel="stylesheet" href="/_astro/Base.C7hdcvGN.css"></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="Juna Papa Blog 홈"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><nav aria-label="주 메뉴"><div class="article-nav-group"><a href="/article-list">Articles</a><button type="button" class="article-menu-toggle" id="article-menu-toggle" aria-label="글 카테고리" aria-expanded="false" aria-controls="article-menu-panel"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><a href="/live">실시간</a><a href="/article-category-list/story-picks/">Story Picks</a><a href="/tools">Tools</a><a href="/games">Games</a><a href="/markets">Markets</a><a href="/guestbook">Guestbook</a></nav><div class="nav-settings"><button id="site-language" class="language-toggle" type="button" aria-label="언어 전환">한국어 / EN</button><button class="theme" type="button" aria-label="테마 전환">◐</button></div></div><div class="article-menu-panel" id="article-menu-panel" hidden><p class="category-panel-heading">글 카테고리</p><nav class="category-tree" aria-label="글 카테고리"><ul><li class="category-root"><a href="/article-list/" data-category="all"><span>전체 글</span><span class="category-count">106</span></a></li><li class="category-branch"><a href="/article-category-list/csharp/" data-category="csharp"><span>C#</span><span class="category-count">22</span></a></li><li class="category-branch"><a href="/article-category-list/wpf/" aria-current="location" data-category="wpf"><span>WPF</span><span class="category-count">5</span></a></li><li class="category-branch"><a href="/article-category-list/jsts/" data-category="jsts"><span>JavaScript/TypeScript</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/windows/" data-category="windows"><span>Windows</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/sql/" data-category="sql"><span>SQL</span><span class="category-count">7</span></a></li><li class="category-branch"><a href="/article-category-list/daily/" data-category="daily"><span>Daily</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/architecture/" data-category="architecture"><span>Architecture</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/ai-news/" data-category="ai-news"><span>AI News</span><span class="category-count">26</span></a></li><li class="category-branch"><a href="/article-category-list/stocks-semiconductors/" data-category="stocks-semiconductors"><span>Stocks &amp; Semiconductors</span><span class="category-count">1</span></a></li><li class="category-branch"><a href="/article-category-list/story-picks/" data-category="story-picks"><span>웹툰·웹소설·애니 추천</span><span class="category-count">2</span></a></li><li class="category-branch"><a href="/article-category-list/machine-vision/" data-category="machine-vision"><span>머신비전·AI</span><span class="category-count">1</span></a></li></ul></nav><div class="ad-placement sidebar-ad" data-ad-slot="2601223583" data-ad-variant="sidebar"></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때","datePublished":"2026-12-28T00:00:00.000Z","mainEntityOfPage":"https://hiperz.github.io/articles/wpf/91/","dateModified":"2026-12-28T00:00:00.000Z","description":"WPF에서 CommunityToolkit.Mvvm RelayCommand의 CanExecute 조건이 바뀌었는데도 버튼이 비활성으로 남는 이유와 NotifyCanExecuteChangedFor, NotifyCanExecuteChanged()로 해결하는 방법을 ","image":"https://hiperz.github.io/assets/images/articles/wpf/91/cover.webp","author":{"@type":"Person","name":"Juna Papa"}}</script><div class="reading-progress" aria-hidden="true"></div><div class="wrap article-wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/article-list">Articles</a><span>/</span><a href="/article-category-list/wpf">WPF</a></div><header class="article-header"><div class="meta"><span class="tag">WPF</span><time datetime="2026-12-28T00:00:00.000Z">2026년 12월 28일</time><span>23 min read</span><span><b data-post-views="/articles/wpf/91">—</b> reads</span></div><h1 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때" data-en="WPF CommunityToolkit.Mvvm RelayCommand CanExecute Not Updating: Fix the Disabled Button">[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때</h1><p class="deck" data-site-title data-ko="WPF CommunityToolkit.Mvvm RelayCommand CanExecute Not Updating: Fix the Disabled Button" data-en="[WPF/CommunityToolkit.Mvvm] 5. RelayCommand CanExecute가 갱신되지 않아 버튼이 비활성으로 남을 때">WPF CommunityToolkit.Mvvm RelayCommand CanExecute Not Updating: Fix the Disabled Button</p><div class="article-tags"><span>RelayCommand CanExecute not updating</span><span>NotifyCanExecuteChangedFor</span><span>CommunityToolkit.Mvvm</span><span>WPF button disabled</span><span>IRelayCommand</span><span>CanExecute 갱신</span><span>버튼 비활성화</span><span>WPF MVVM</span></div></header><div class="article-layout"><article class="prose"><div data-article-lang="ko" lang="ko">
+
+<p>WPF에서 <code>[RelayCommand(CanExecute = nameof(CanSave))]</code>로 저장 버튼을 만들었는데, 텍스트박스에 값을 입력해도 버튼이 계속 회색(비활성)으로 남아 있는 경우가 있습니다. 디버거로 보면 <code>CanSave()</code>는 이제 <code>true</code>를 반환할 텐데, 버튼만 따라오지 않습니다. 원인은 단순합니다. <strong>커맨드는 CanExecute 조건이 바뀌었다는 것을 스스로 알지 못합니다.</strong> 누군가 "다시 검사해"라고 알려 줘야 합니다.</p>
+<p><img src="/assets/images/articles/wpf/91/cover.webp" alt="WPF 폼에서 비활성 버튼이 활성 버튼으로 바뀌고 ViewModel의 알림이 커맨드로 전달되는 삽화"></p>
+<p><em>이 글을 위해 생성한 표지 삽화입니다. 실제 화면 캡처는 아닙니다.</em></p>
+<p>이 글은 CommunityToolkit.Mvvm 시리즈의 다섯 번째입니다. 프로젝트 구성은 <a href="/articles/wpf/35">1. 프로젝트 생성 후 보일러플레이트 코드 작성하기</a>, 바인딩 기본은 <a href="/articles/wpf/44">2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기</a>, 속성 변경 콜백은 <a href="/articles/wpf/90">3. ObservableProperty의 변경 이벤트 콜백</a>을 먼저 보세요.</p>
+
+<h2>왜 버튼이 그대로인가: CanExecute는 폴링되지 않는다</h2>
+<p>WPF의 <code>Button</code>은 <code>Command</code>에 바인딩될 때 <code>CanExecute</code>를 한 번 호출하고, 그 뒤로는 커맨드의 <code>CanExecuteChanged</code> 이벤트가 발생할 때만 다시 호출합니다. Microsoft 공식 문서도 같은 점을 강조합니다. 커맨드는 <code>CanExecute</code> 메서드나 속성의 반환값이 바뀌었는지 자동으로 알 수 없으며, 개발자가 <code>IRelayCommand.NotifyCanExecuteChanged()</code>를 호출해 재검사를 요청해야 합니다(2026-12-28 확인).</p>
+<p>즉, 아래처럼 조건만 바꿔 놓고 알림을 주지 않으면 버튼은 처음 상태에 머뭅니다.</p>
+<pre><code class="language-csharp">public partial class EditorViewModel : ObservableObject
+{
+    [ObservableProperty]
+    private string name = string.Empty;   // 바뀌어도 SaveCommand는 모름
+
+    [RelayCommand(CanExecute = nameof(CanSave))]
+    private void Save() { /* 저장 */ }
+
+    private bool CanSave() =&gt; !string.IsNullOrWhiteSpace(Name);
+}</code></pre>
+
+<h2>해결 1: NotifyCanExecuteChangedFor (권장)</h2>
+<p>조건에 쓰이는 속성에 <code>[NotifyCanExecuteChangedFor]</code>를 붙이면, 생성된 속성 setter가 값이 바뀔 때마다 해당 커맨드의 <code>NotifyCanExecuteChanged()</code>를 자동으로 호출합니다. 버튼은 그때 <code>CanSave()</code>를 다시 평가해 활성/비활성이 전환됩니다.</p>
+<pre><code class="language-csharp">public partial class EditorViewModel : ObservableObject
+{
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    private string name = string.Empty;
+
+    [RelayCommand(CanExecute = nameof(CanSave))]
+    private void Save() { /* 저장 */ }
+
+    private bool CanSave() =&gt; !string.IsNullOrWhiteSpace(Name);
+}</code></pre>
+<pre><code class="language-xml">&lt;TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" /&gt;
+&lt;Button Content="저장" Command="{Binding SaveCommand}" /&gt;</code></pre>
+<p>여기서 놓치기 쉬운 것이 <code>UpdateSourceTrigger=PropertyChanged</code>입니다. WPF <code>TextBox.Text</code> 바인딩의 기본값은 포커스를 잃을 때(<code>LostFocus</code>) 소스를 갱신하므로, 타이핑하는 동안에는 <code>Name</code> 자체가 바뀌지 않아 알림도 발생하지 않습니다. "입력했는데 버튼이 안 켜진다"의 절반은 이 문제입니다. 자세한 내용은 <a href="/articles/wpf/90">ObservableProperty 변경 이벤트 콜백 글</a>에서 다뤘습니다.</p>
+<p>조건이 여러 속성에 걸려 있으면 각 속성에 모두 붙이고, 하나의 속성이 여러 커맨드에 영향을 주면 속성을 여러 번 쓰거나 이름들을 나열하면 됩니다.</p>
+<pre><code class="language-csharp">[ObservableProperty]
+[NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+[NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
+private string name = string.Empty;</code></pre>
+
+<h2>해결 2: NotifyCanExecuteChanged() 직접 호출</h2>
+<p>조건이 속성이 아니라 외부 상태(파일 존재 여부, 네트워크 연결, 컬렉션 개수 등)에 달려 있으면, 그 상태가 바뀌는 지점에서 직접 알려 줍니다.</p>
+<pre><code class="language-csharp">private void OnItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+{
+    // 컬렉션이 바뀌면 삭제 가능 여부를 다시 검사하게 함
+    DeleteCommand.NotifyCanExecuteChanged();
+}</code></pre>
+<p>생성된 커맨드 속성의 타입은 <code>IRelayCommand</code>이므로 <code>NotifyCanExecuteChanged()</code>를 바로 호출할 수 있습니다. 반대로 커맨드를 <code>ICommand</code> 타입으로만 들고 있으면 이 메서드가 보이지 않으니, 타입을 <code>IRelayCommand</code>로 유지하세요.</p>
+
+<h2>파라미터가 있는 커맨드</h2>
+<p>메서드에 파라미터가 있으면 생성되는 커맨드는 <code>IRelayCommand&lt;T&gt;</code>가 되고, <code>CanExecute</code> 메서드도 같은 파라미터를 받습니다. 선택 항목이 바뀔 때 재검사가 필요하므로, 선택 속성에 알림을 연결하는 패턴이 그대로 적용됩니다.</p>
+<pre><code class="language-csharp">[ObservableProperty]
+[NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
+private Item? selectedItem;
+
+[RelayCommand(CanExecute = nameof(CanDelete))]
+private void Delete(Item? item) { /* 삭제 */ }
+
+private bool CanDelete(Item? item) =&gt; item is not null;</code></pre>
+<pre><code class="language-xml">&lt;Button Content="삭제"
+        Command="{Binding DeleteCommand}"
+        CommandParameter="{Binding SelectedItem}" /&gt;</code></pre>
+
+<h2>비동기 커맨드에서는 버튼이 저절로 비활성화된다</h2>
+<p>메서드가 <code>Task</code>를 반환하면 <code>AsyncRelayCommand</code>가 생성됩니다. 기본값인 <code>AllowConcurrentExecutions = false</code>에서는 실행이 끝나기 전까지 커맨드가 비활성 상태를 알리므로, 저장 중 중복 클릭이 자동으로 막힙니다. 반대로 "실행이 끝났는데도 버튼이 안 켜진다"면, 예외로 작업이 끝나지 않았거나 <code>CanExecute</code> 조건 쪽이 여전히 <code>false</code>인 경우를 의심하세요. 동시 실행을 허용해야 한다면 <code>[RelayCommand(AllowConcurrentExecutions = true)]</code>로 바꿉니다.</p>
+
+<h2>체크리스트: 버튼이 안 켜질 때 순서대로 확인</h2>
+<ol>
+<li><code>CanExecute</code> 메서드가 지금 <code>true</code>를 반환하는가? (브레이크포인트로 확인)</li>
+<li>조건에 쓰이는 모든 <code>[ObservableProperty]</code>에 <code>[NotifyCanExecuteChangedFor]</code>가 붙어 있는가?</li>
+<li>텍스트 입력이라면 바인딩에 <code>UpdateSourceTrigger=PropertyChanged</code>가 있는가?</li>
+<li>조건이 외부 상태라면 상태 변경 지점에서 <code>NotifyCanExecuteChanged()</code>를 호출하는가?</li>
+<li>비동기 커맨드라면 이전 실행이 아직 끝나지 않은 것은 아닌가?</li>
+<li>버튼의 <code>IsEnabled</code>를 따로 바인딩해 커맨드 상태를 덮어쓰고 있지 않은가?</li>
+</ol>
+
+<h2>자주 묻는 질문</h2>
+<h3>CommandManager.InvalidateRequerySuggested()를 써도 되나요?</h3>
+<p>WPF의 <code>CommandManager</code> 재조회로도 버튼이 갱신되긴 하지만, 화면 전체의 모든 커맨드를 다시 검사하는 방식이라 의도가 드러나지 않고 CommunityToolkit.Mvvm의 설계와도 맞지 않습니다. <code>NotifyCanExecuteChangedFor</code>나 <code>NotifyCanExecuteChanged()</code>로 해당 커맨드만 알리는 쪽이 정확합니다.</p>
+<h3>CanExecute를 속성으로 써도 되나요?</h3>
+<p>네. <code>CanExecute = nameof(IsReady)</code>처럼 bool 속성을 지정할 수도 있습니다. 다만 그 속성이 바뀌는 시점에 역시 알림이 필요하므로, 보통은 메서드 + <code>NotifyCanExecuteChangedFor</code> 조합이 관리하기 쉽습니다.</p>
+<h3>ViewModel 간 상태 공유는 어떻게 하나요?</h3>
+<p>다른 ViewModel의 변경이 이 버튼 조건에 영향을 준다면 <a href="/articles/wpf/52">4. WeakReferenceMessenger 사용법</a>처럼 메시지를 받아 <code>NotifyCanExecuteChanged()</code>를 호출하는 구조가 깔끔합니다.</p>
+
+<h2>출처</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/generators/relaycommand" target="_blank" rel="noopener">Microsoft Learn: RelayCommand attribute - Community Toolkits for .NET</a> (2026-12-28 확인)</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/communitytoolkit.mvvm.componentmodel.notifycanexecutechangedforattribute?view=dotnet-comm-toolkit-8.4" target="_blank" rel="noopener">Microsoft Learn: NotifyCanExecuteChangedForAttribute</a> (2026-12-28 확인)</li>
+</ul>
+
+</div>
+<div data-article-lang="en" lang="en">
+
+<p>You create a Save button with <code>[RelayCommand(CanExecute = nameof(CanSave))]</code> in WPF, type into the text box, and the button stays greyed out. In the debugger, <code>CanSave()</code> would now return <code>true</code>, but the button never catches up. The reason is simple: <strong>a command does not know when its CanExecute condition changes.</strong> Something has to tell it to check again.</p>
+<p><img src="/assets/images/articles/wpf/91/cover.webp" alt="Illustration of a disabled WPF button becoming enabled as a ViewModel notification reaches the command"></p>
+<p><em>Cover illustration generated for this post. It is not a real screenshot.</em></p>
+<p>This is part 5 of the CommunityToolkit.Mvvm series. See <a href="/articles/wpf/35">1. Write boilerplate code after creating the project</a> for setup, <a href="/articles/wpf/44">2. Create a ViewModel and bind its member variables to the View</a> for binding basics, and <a href="/articles/wpf/90">3. ObservableProperty Change Event Callbacks</a> for property change callbacks.</p>
+
+<h2>Why the button never updates: CanExecute is not polled</h2>
+<p>A WPF <code>Button</code> calls <code>CanExecute</code> once when it binds to the <code>Command</code>, and after that only when the command raises its <code>CanExecuteChanged</code> event. Microsoft's official documentation states the same point: the command will not automatically be aware of when the return value of the <code>CanExecute</code> method or property has changed, and the developer must call <code>IRelayCommand.NotifyCanExecuteChanged()</code> to request a re-evaluation (checked 2026-12-28).</p>
+<p>So if you only change the condition and never notify, the button keeps its initial state:</p>
+<pre><code class="language-csharp">public partial class EditorViewModel : ObservableObject
+{
+    [ObservableProperty]
+    private string name = string.Empty;   // SaveCommand never hears about changes
+
+    [RelayCommand(CanExecute = nameof(CanSave))]
+    private void Save() { /* save */ }
+
+    private bool CanSave() =&gt; !string.IsNullOrWhiteSpace(Name);
+}</code></pre>
+
+<h2>Fix 1: NotifyCanExecuteChangedFor (recommended)</h2>
+<p>Add <code>[NotifyCanExecuteChangedFor]</code> to every property used by the condition. The generated property setter then calls <code>NotifyCanExecuteChanged()</code> on that command whenever the value changes, and the button re-evaluates <code>CanSave()</code> and enables or disables itself.</p>
+<pre><code class="language-csharp">public partial class EditorViewModel : ObservableObject
+{
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+    private string name = string.Empty;
+
+    [RelayCommand(CanExecute = nameof(CanSave))]
+    private void Save() { /* save */ }
+
+    private bool CanSave() =&gt; !string.IsNullOrWhiteSpace(Name);
+}</code></pre>
+<pre><code class="language-xml">&lt;TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" /&gt;
+&lt;Button Content="Save" Command="{Binding SaveCommand}" /&gt;</code></pre>
+<p>The easy-to-miss part is <code>UpdateSourceTrigger=PropertyChanged</code>. By default, a WPF <code>TextBox.Text</code> binding updates the source only when focus is lost (<code>LostFocus</code>), so while typing, <code>Name</code> itself never changes and no notification fires. Half of all "I typed but the button stayed disabled" cases are exactly this. See <a href="/articles/wpf/90">the ObservableProperty callbacks post</a> for details.</p>
+<p>If the condition depends on several properties, annotate each of them. If one property affects several commands, repeat the attribute or list the names:</p>
+<pre><code class="language-csharp">[ObservableProperty]
+[NotifyCanExecuteChangedFor(nameof(SaveCommand))]
+[NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
+private string name = string.Empty;</code></pre>
+
+<h2>Fix 2: Call NotifyCanExecuteChanged() yourself</h2>
+<p>When the condition depends on external state instead of a property — a file existing, a network connection, a collection count — notify from the place where that state changes:</p>
+<pre><code class="language-csharp">private void OnItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+{
+    // Re-check whether delete is allowed whenever the collection changes
+    DeleteCommand.NotifyCanExecuteChanged();
+}</code></pre>
+<p>The generated command property is typed as <code>IRelayCommand</code>, so <code>NotifyCanExecuteChanged()</code> is directly available. If you keep the command typed only as <code>ICommand</code>, that method is hidden, so keep the <code>IRelayCommand</code> type.</p>
+
+<h2>Commands with a parameter</h2>
+<p>When the method takes a parameter, the generated command becomes <code>IRelayCommand&lt;T&gt;</code> and the <code>CanExecute</code> method receives the same parameter. The selection property still needs to trigger a re-check, so the same pattern applies:</p>
+<pre><code class="language-csharp">[ObservableProperty]
+[NotifyCanExecuteChangedFor(nameof(DeleteCommand))]
+private Item? selectedItem;
+
+[RelayCommand(CanExecute = nameof(CanDelete))]
+private void Delete(Item? item) { /* delete */ }
+
+private bool CanDelete(Item? item) =&gt; item is not null;</code></pre>
+<pre><code class="language-xml">&lt;Button Content="Delete"
+        Command="{Binding DeleteCommand}"
+        CommandParameter="{Binding SelectedItem}" /&gt;</code></pre>
+
+<h2>Async commands disable themselves while running</h2>
+<p>When the method returns a <code>Task</code>, an <code>AsyncRelayCommand</code> is generated. With the default <code>AllowConcurrentExecutions = false</code>, the command reports itself as disabled until the execution finishes, which automatically blocks double-clicks during a save. Conversely, if the button never re-enables after an async run, suspect an execution that never completed due to an exception, or a <code>CanExecute</code> condition that is still <code>false</code>. To allow overlapping runs, use <code>[RelayCommand(AllowConcurrentExecutions = true)]</code>.</p>
+
+<h2>Checklist: when the button will not enable</h2>
+<ol>
+<li>Does the <code>CanExecute</code> method return <code>true</code> right now? (Check with a breakpoint.)</li>
+<li>Does every <code>[ObservableProperty]</code> used by the condition carry <code>[NotifyCanExecuteChangedFor]</code>?</li>
+<li>For text input, does the binding set <code>UpdateSourceTrigger=PropertyChanged</code>?</li>
+<li>If the condition is external state, do you call <code>NotifyCanExecuteChanged()</code> where it changes?</li>
+<li>For an async command, is a previous execution still running?</li>
+<li>Are you also binding the button's <code>IsEnabled</code> separately and overriding the command state?</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Can I use CommandManager.InvalidateRequerySuggested() instead?</h3>
+<p>WPF's <code>CommandManager</code> requery will refresh the button, but it re-checks every command on screen, hides your intent, and does not match the CommunityToolkit.Mvvm design. Notifying the specific command with <code>NotifyCanExecuteChangedFor</code> or <code>NotifyCanExecuteChanged()</code> is precise.</p>
+<h3>Can CanExecute point to a property?</h3>
+<p>Yes, <code>CanExecute = nameof(IsReady)</code> can name a bool property. You still need a notification when that property changes, so a method plus <code>NotifyCanExecuteChangedFor</code> is usually easier to manage.</p>
+<h3>What if another ViewModel controls the condition?</h3>
+<p>Receive a message as in <a href="/articles/wpf/52">4. WeakReferenceMessenger</a> and call <code>NotifyCanExecuteChanged()</code> in the handler. That keeps the ViewModels decoupled.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/generators/relaycommand" target="_blank" rel="noopener">Microsoft Learn: RelayCommand attribute - Community Toolkits for .NET</a> (checked 2026-12-28)</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/api/communitytoolkit.mvvm.componentmodel.notifycanexecutechangedforattribute?view=dotnet-comm-toolkit-8.4" target="_blank" rel="noopener">Microsoft Learn: NotifyCanExecuteChangedForAttribute</a> (checked 2026-12-28)</li>
+</ul>
+
+</div></article><aside class="toc"><div class="toc-block"><p class="eyebrow">ON THIS PAGE</p><nav id="toc-links" aria-label="목차"></nav><a href="/article-list" class="secondary">← 전체 글</a></div><div class="ad-placement rail-ad" data-ad-slot="4823595579" data-ad-variant="rail" hidden></div></aside></div><div class="ad-placement article-ad" data-ad-slot="8617133831" data-ad-format="fluid" data-ad-layout="in-article"></div><section class="related"><div class="section-head"><h2>Related stories<span>.</span></h2></div><div class="post-grid"><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 3. observableproperty의 변경 이벤트 콜백 [wpf/communitytoolkit.mvvm] 3. observableproperty change event callbacks mvvm pattern viewmodel data binding observableproperty callbacks wpf visual studio 변경 이벤트 콜백 propertychanged wpf"><a class="card-link" href="/articles/wpf/90"><div class="card-image"><img src="/assets/images/articles/wpf/90/55i8l_btsLFA8Xyn5_77lXKMF6fghnYGk5sir1W1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.493Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/90">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백" data-en="[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty Change Event Callbacks">[WPF/CommunityToolkit.Mvvm] 3. ObservableProperty의 변경 이벤트 콜백</h2><p>ObservableProperty가 자동 생성하는 OnChanging/OnChanged 콜백과, TextBox 바인딩의 Update Trigger를 PropertyChanged로 바꿔 콜백이 즉시 호출되게 하는 방법을 정리했습니다. English version</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기 [wpf/communitytoolkit.mvvm] 1. write boilerplate code after creating the project visual studio wpf project nuget packages mvvm pattern dependency injection viewmodel viewmodel locator datacontext binding wpf 프로젝트 의존성 주입 보일러플레이트 wpf"><a class="card-link" href="/articles/wpf/35"><div class="card-image"><img src="/assets/images/articles/wpf/35/VTvhj_btrYqLYRGCK_CVGWVkD6S56zMm9m4EJKjK_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/35">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기" data-en="[WPF/CommunityToolkit.Mvvm] 1. Write boilerplate code after creating the project">[WPF/CommunityToolkit.Mvvm] 1. 프로젝트 생성 후 보일러플레이트 코드 작성하기</h2><p>Visual Studio에서 WPF 프로젝트를 만들고 CommunityToolkit.Mvvm과 의존성 주입 패키지를 설치한 뒤, ViewModel Locator와 DataContext 바인딩까지 보일러플레이트 코드를 작성하는 방법을 정리했습니다. English</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article><article class="post-card" data-search="[wpf/communitytoolkit.mvvm] 2. viewmodel을 만들고 멤버 변수를 view에 바인딩하기 [wpf/communitytoolkit.mvvm] 2. create a viewmodel and bind its member variables to the view mvvm pattern viewmodel data binding communitytoolkit.mvvm wpf visual studio 데이터 바인딩 멤버 변수 observableproperty wpf"><a class="card-link" href="/articles/wpf/44"><div class="card-image"><img src="/assets/images/articles/wpf/44/bNdLnZ_btr0JBk4UNZ_MmYZK5kjckFZYzn9uM3Ho1_img.png" alt="" loading="lazy" decoding="async"></div><div class="card-body"><div class="meta"><span class="tag">WPF</span><time datetime="2025-02-04T12:27:35.492Z">2025년 2월 4일</time><span class="read-count"><span data-post-views="/articles/wpf/44">—</span> reads</span></div><h2 data-site-title data-ko="[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기" data-en="[WPF/CommunityToolkit.Mvvm] 2. Create a ViewModel and bind its member variables to the View">[WPF/CommunityToolkit.Mvvm] 2. ViewModel을 만들고 멤버 변수를 View에 바인딩하기</h2><p>CommunityToolkit.Mvvm의 ObservableProperty 특성으로 ViewModel 멤버 변수를 간결하게 선언하고 TextBox 컨트롤에 바인딩하는 방법을 정리했습니다. English version included: creating a Vie</p><span class="read">Read article <span aria-hidden="true">↗</span></span></div></a></article></div></section></div><script type="module" src="/_astro/_id_.astro_astro_type_script_index_0_lang.C50fA9X8.js"></script></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="mark">JP<span>.</span></span><span class="wordmark">JUNA PAPA<span>ENGINEERING JOURNAL</span></span></a><div class="visitor-summary" aria-label="방문자 수"><span>Today <b data-site-count="today">—</b></span><span>Yesterday <b data-site-count="yesterday">—</b></span><span>Total <b data-site-count="total">—</b></span></div><span>© 2027 Juna Papa</span></div></footer><a class="live-ticker" href="/live" aria-label="실시간 소식 보기"><span class="live-ticker-badge"><span class="live-ticker-dot" aria-hidden="true"></span><span data-site-title data-ko="실시간" data-en="LIVE">실시간</span></span><span class="live-ticker-text" id="live-ticker-text" data-items="[{&quot;ko&quot;:&quot;GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전&quot;,&quot;en&quot;:&quot;GPT-6.3 repaired other AI models without retraining, preprint reports - small models only, not peer-reviewed&quot;},{&quot;ko&quot;:&quot;Antigravity 전체 Gemini 할당량 리셋, 1월 2일 오전 7시 48분(KST) 발표 · 주간 새로고침 유지&quot;,&quot;en&quot;:&quot;Gemini quota reset for all Antigravity users, announced 7:48am KST on Jan 2 — weekly refresh unchanged&quot;},{&quot;ko&quot;:&quot;Anthropic 공식 확인, Claude 채팅 제목이 사기 방지 업체 Sift로 2년 반 전송됐다&quot;,&quot;en&quot;:&quot;Anthropic confirms Claude chat titles were sent to fraud vendor Sift for two and a half years&quot;},{&quot;ko&quot;:&quot;Claude iOS 구매 장애 해결 완료, 1월 1일 오후 12시 19분(KST) · 영향 시간은 오전 12시 10분~6시 20분으로 확정&quot;,&quot;en&quot;:&quot;Claude iOS purchase incident resolved at 12:19pm KST on Jan 1, impact window confirmed as 12:10-6:20am KST&quot;},{&quot;ko&quot;:&quot;ChatGPT·Codex 6차 전체 사용량 리셋 실행, 1월 1일 오전 10시 10분(KST) · Tibo \&quot;Enjoy a full usage reset\&quot;&quot;,&quot;en&quot;:&quot;Sixth ChatGPT/Codex full usage reset landed at 10:10am KST on Jan 1 — Tibo: \&quot;Enjoy a full usage reset\&quot;&quot;}]">GPT-6.3, 재학습 없이 다른 AI 수리했다는 사전공개 논문 · 소형 모델만·동료심사 전</span><span class="live-ticker-arrow" aria-hidden="true">→</span></a><script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.CWh2G_nD.js"></script></body></html>
